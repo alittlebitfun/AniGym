@@ -1,0 +1,29 @@
+.moveLevel{
+ display:inline-flex;align-items:center;vertical-align:middle;gap:4px;flex:none;
+ border-radius:7px;font-size:12px;font-weight:700;letter-spacing:0;line-height:1.35;
+ padding:3px 7px;white-space:nowrap;color:#106950;background:#dcf5e9;
+}
+.moveLevel[data-level="2"]{color:#944405;background:#ffebcd}
+.moveLevel[data-level="3"]{color:#a21d45;background:#ffe2e8}
+.schedule .moveInfo{flex:1;min-width:0}
+.schedule li time{margin:0;flex:none;font-variant-numeric:tabular-nums}
+.schedule .levelHint{margin-top:10px;font-size:12px;line-height:1.55}
+.coach .targetText .moveLevel{margin-right:8px;vertical-align:1px}
+.coach .next .moveLevel{margin-left:6px}
+.moveLevel svg{align-self:center;flex:none}
+.moveTitle{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 10px}
+.moveTitle #title{margin:0}
+#options .pick{padding:10px 6px;gap:7px;flex-wrap:wrap}
+#options .moveLevel{font-size:11px;padding:2px 5px}
+@media(max-width:660px),(max-height:510px){
+ .moveLevel{font-size:11px;padding:2px 5px;gap:3px}
+ .moveLevel svg{width:11px;height:11px}
+ .schedule li{gap:7px}
+ .coach .next .moveLevel{margin-left:4px}
+ .moveTitle{margin:5px 0 8px}
+}
+@media(max-width:370px){
+ .schedule .moveLevel svg,#options .moveLevel svg,.next .moveLevel svg{display:none}
+ .schedule li{font-size:13px;gap:6px}
+ .schedule li p{font-size:12px}
+}

@@ -1,0 +1,30 @@
+.bagButton{position:relative;gap:6px}.bagButton i{position:absolute;width:10px;height:10px;left:17px;top:0;border-radius:50%;background:#fa3d3d;border:1.5px solid white}
+.stuck{position:absolute;right:4%;bottom:8%;width:10%;rotate:13deg;filter:drop-shadow(0 2px 0 white) drop-shadow(0 0 3px white)}.stuck svg{width:100%}.stuck:hover{rotate:-5deg}
+dialog.collection{width:min(645px,95vw);max-height:90dvh}dialog.item{width:min(420px,94vw);max-height:94dvh}dialog .between:first-child h2{letter-spacing:.01em}
+.bagline{margin:9px 0;color:#716578;font-size:14px}.bagline strong{color:#352b49}.bagline+.bar{background:#f4e5db;margin-bottom:19px;height:8px}.bagline+.bar i{background:linear-gradient(90deg,#ff9d50,#fc5c64);border-radius:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 12px;margin:14px 0 6px}
+.piece{display:flex;flex-direction:column;gap:5px;justify-content:flex-start;font-size:14px;line-height:1.3}
+.tile,.display{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;width:100%;border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--tile) 62%,white),var(--tile))}
+.tile{aspect-ratio:1.04}.tile:before,.display:before{content:'';position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:#fff7;z-index:-1}
+.piece small{font-size:11px;color:#756c77}.piece strong{margin-top:3px}.piece .lock,.tile b{position:absolute;top:7px;right:7px;display:grid;place-items:center;color:#665c75;background:#fff9;border-radius:22px;padding:4px}.tile b{padding:4px 7px;background:#ff593b;color:white;line-height:1;font-size:11px}
+.tile .loot,.display .loot{width:66%;max-height:91%;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 0 1px white) drop-shadow(0 6px 4px #49383120);rotate:-7deg;transition:transform .18s}
+.tile .print,.display .print{rotate:6deg;max-height:89%;filter:drop-shadow(0 3px 6px #57333026)}
+.display{height:clamp(185px,35svh,320px);margin:16px 0}.display .loot{height:75%;max-width:76%}.display .print{height:90%;rotate:-3deg}.piece:hover .loot{transform:scale(1.07) rotate(6deg)}.locked .tile{background:color-mix(in srgb,var(--tile) 42%,#f9f6f5)}.locked .tile .loot{filter:grayscale(.42);opacity:.72}
+.local{margin-top:16px;display:block;color:#817687;font-size:12px;text-align:center}
+.won{border-radius:23px;background:#fff3e6;padding:19px 14px 12px}.won .tiles{display:flex;justify-content:center;flex-wrap:wrap}.won .piece{width:29%}.won .piece small{display:none}.won .piece strong{font-size:13px}.won h3{font-size:16px}
+.repMeter{position:absolute;top:14px;right:14px;color:#5b3d50;line-height:1.5;font-size:14px;background:#fffc;z-index:2;padding:6px 13px;font-weight:650;font-variant-numeric:tabular-nums;border-radius:32px}
+.targetText{font-size:14px;color:#974230;line-height:1.55;font-weight:600;margin-top:13px}.trainer[data-phase=rest] .targetText{color:#17694d}
+.drop:not([hidden]){z-index:4;position:absolute;bottom:20px;display:flex;background:#fffdf7ec;color:#33264c;font-size:15px;border-radius:18px;align-items:center;gap:10px;box-shadow:0 6px 22px #5e35162b;padding:9px 21px 9px 14px;animation:reward .42s cubic-bezier(.18,.77,.53,1.32)}
+.drop .loot{width:50px;height:50px;rotate:-9deg}.drop b{color:#af4319}
+@keyframes reward{from{transform:scale(.65) translateY(42px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:660px){
+nav{gap:12px}.bagButton span{display:none}.bagButton i{top:8px}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.collection,.item{padding:18px}.piece{font-size:13px}.piece small{font-size:11px}.tile{border-radius:16px}
+.repMeter{top:10px;right:10px;font-size:11px;padding:6px 10px}.targetText{font-size:13px;line-height:1.4;margin-top:6px}
+.coach h2{margin-bottom:7px}.coach .tip{min-height:64px}.stage{height:clamp(220px,calc(100svh - 442px),52svh)}
+.stuck{width:14%;right:3%;bottom:4%}
+}
+@media(max-width:390px){nav{gap:9px}.brand{font-size:19px}.brand img{width:27px}.wrap{width:calc(100% - 26px)}.brand em{font-size:10px}.piece small{font-size:10px}}
+@media(max-width:350px){nav{gap:5px}.brand{font-size:18px}nav a{font-size:11px}.brand img{width:23px}nav .voice svg,.bagButton svg{width:20px}}
+@media(prefers-reduced-motion:reduce){.drop:not([hidden]){animation:none}}

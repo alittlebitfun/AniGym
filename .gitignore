@@ -1,0 +1,24 @@
+.DS_Store
+._*
+.env
+.env.*
+*.key
+*.pem
+*.sqlite*
+*.db*
+*.log
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+*.vrm
+*.wav
+playwright-report/
+test-results/
+
+# Runtime assets and documentation previews are part of the release.
+!/mini/voice-*.mp3
+!/mini/lab/coach.glb
+!/mini/lab/coach-male.glb
+!/docs/home.png
+!/docs/workout.png

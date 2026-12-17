@@ -1,0 +1,52 @@
+header nav.flex{gap:clamp(10px,1.6vw,22px)}
+@media(max-width:970px){nav .history-label,nav .bagButton span,nav .gearEntry span{display:none}}
+@media(max-width:660px){header nav.flex{gap:clamp(3px,1vw,8px)}nav a{font-size:0;gap:0}nav a svg{width:18px;height:18px}nav button{min-width:28px}}
+@media(max-width:376px){header nav.flex{gap:2px}nav button{min-width:25px}.brand em{display:none}}
+@media(max-width:350px){nav a{display:none}}
+.pickCoach h3{margin:20px 0 12px;font-size:15px}
+.pickCoach>div,.diaryTabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pickCoach [data-coach]{flex-direction:column;padding:0 0 12px;border:2px solid transparent;border-radius:20px;background:#f3f1fa}
+.pickCoach svg{width:100%;max-height:155px}
+.pickCoach [aria-pressed=true]{border-color:var(--orange);background:#ffeddf;color:#ac3520}
+.pickCoach [aria-pressed=true] strong:after{content:" ✓"}
+dialog.profile{width:min(94vw,480px);max-height:94dvh;overscroll-behavior:contain;padding:20px;background:#fffdf9}
+.diary{font-size:14px;font-variant-numeric:tabular-nums}
+.diary button{min-height:32px}
+.diary [role=status]:not(:empty){margin-top:8px;color:#a14321}
+.identity,.identity form{display:flex;align-items:center;gap:12px;margin:5px 0 10px}
+.identity b{font-size:16px;overflow-wrap:anywhere}
+.identity button,.dayHead button,.event button,.moreLog{color:#b53b1c;font-weight:600;white-space:nowrap;font-size:13px}
+.diaryTabs{background:#f4f0eb;padding:4px;border-radius:14px}
+.diaryTabs button{height:36px;color:var(--muted);font-weight:600}
+.diaryTabs [aria-pressed=true]{background:white;box-shadow:0 2px 5px #33112210;border-radius:11px;color:var(--ink)}
+.month{margin:13px 0 9px}
+.month b{font-size:17px}
+.month button{background:#f7f3ee;border-radius:12px;font-size:20px;width:34px}
+.month button[data-today]{width:54px;font-size:13px;color:#af381b;background:#fff0e5}
+.monthStats{display:flex;justify-content:space-around;padding:9px 4px;background:#fff2e7;color:#804938;font-size:12px;border-radius:14px}
+.monthStats b,.weightTitle b{font-size:18px;color:#b63f21}
+.days{display:grid;grid-template-columns:repeat(7,1fr);margin:10px 0 2px;gap:3px;justify-items:center}
+.days span{font-size:12px;color:#877e76;line-height:24px}
+.days button{position:relative;width:100%;height:38px;border-radius:12px}
+.days button.today{font-weight:800;color:#b53919}
+.days button.done{background:#ff663e;color:white}
+.days button.partial{background:#ffe0cb;color:#903b1d}
+.days button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.days i{display:block;background:#138d81;border-radius:50%;width:5px;height:5px;position:absolute;bottom:4px;box-shadow:0 0 0 1px white}
+.legend{display:flex;gap:15px;justify-content:center;margin:13px 0;font-size:12px;color:#716662}
+.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:5px;background:#ff663e;margin-right:5px}
+.legend span:nth-child(2):before{background:#ffdbc3}
+.legend span:last-child:before{background:#138d81}
+.dayHead,.event,.diary footer{border-top:1px solid var(--edge);padding:9px 0}
+.event{font-size:13px;gap:4px;min-height:46px}
+.event small,.diary>small,.noLogs,.diary footer{display:block;font-size:12px;color:#736971;margin:4px 0;line-height:1.55}
+.diary footer{text-align:left;margin:8px 0 0;padding-bottom:0}
+.weightTitle{margin:18px 0 10px}
+.trend{border-radius:16px;padding:12px;background:#eaf8f4;color:#287465}
+.trend svg{width:100%;margin:6px 0}
+.diary [data-weight]{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;align-items:end;margin:14px 0 8px}
+.diary label{display:block;min-width:0;font-size:12px;color:#625c68}
+.diary input,.diary [data-weight] button{height:42px;border-radius:12px;font:inherit;min-width:0;font-size:14px;padding:0 9px}
+.diary input{margin-top:5px;border:1px solid #e6ded7;background:white;color:var(--ink);width:100%}
+.diary [data-weight] button{margin:0;font-weight:bold}
+@media(max-width:380px){dialog.profile{padding:15px}.diary [data-weight]{gap:5px}.diary input{padding:0 4px}.event{font-size:12px}}

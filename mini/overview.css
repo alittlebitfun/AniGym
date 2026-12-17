@@ -1,0 +1,95 @@
+.courseCounts,.courseCounts span,.overviewLabel,.duration,.noReviews,.times,.overviewActions,.figures,.muscleKey b,.overviewHead{display:flex;align-items:center}
+.courseCounts{gap:16px;color:var(--muted);font-size:13px;font-weight:500;line-height:1.35;margin-top:12px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.courseCounts span{gap:5px;white-space:nowrap}
+.hearted,[data-like][aria-pressed=true]{color:#dc402b}
+.hearted svg,[data-like][aria-pressed=true] svg{fill:currentColor}
+.hero .courseCounts{position:absolute;bottom:13px;right:18px;background:#fffdf6e8;border-radius:22px;padding:6px 12px;gap:12px;color:#67524a;font-size:12px}
+.emptySaved{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--muted)}
+.overview{width:min(960px,92%);margin:auto;padding:0 0 72px}
+.overviewHead{justify-content:space-between;height:72px;font-size:15px;font-weight:650}
+.overviewHead button:first-child{min-height:40px}
+.overview section{background:white;border:1px solid var(--edge);border-radius:24px;overflow:hidden}
+.courseIntro{display:grid;grid-template-columns:46% 1fr;align-items:stretch}
+.courseIntro .cover{width:100%;height:100%;aspect-ratio:auto;min-height:268px}
+.courseIntro .cover>svg{position:absolute;inset:0;object-fit:cover}
+.introCopy{padding:30px 32px;align-self:center}
+.overviewLabel{font-weight:550;gap:10px;font-size:14px;color:#675e69}
+.overview h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.6px;width:auto;margin:13px 0 8px}
+.overview p{color:#706874;font-size:15px;line-height:1.65}
+.overviewActions{gap:10px;margin-top:24px}
+.overviewActions button{min-height:48px;border-radius:28px;font-weight:700;font-size:16px}
+.overviewActions .primary{flex:1;padding:12px 16px}
+[data-like]{background:#fff;border:1px solid var(--edge);width:116px}
+[data-like] svg{width:19px;height:19px}
+[data-like][aria-pressed=true]{background:#fff2ee;border-color:#ffd5c9}
+.overviewGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:18px 0;align-items:stretch}
+.overviewGrid section,.reviews{padding:24px 26px;width:100%}
+.overview h2{font-size:20px;letter-spacing:-.4px;margin-bottom:18px}
+.anatomy{display:flex;align-items:center;gap:6%;justify-content:center}
+.figures{gap:12px;flex:none}
+.figures figure{margin:0;text-align:center}
+.figures svg{width:100px;color-scheme:only light;forced-color-adjust:none}
+.figures figcaption{font-size:12px;margin-top:5px;color:var(--muted)}
+.muscleKey b{font-size:14px;gap:7px}
+.muscleKey p{font-size:14px;line-height:1.6;margin-top:5px}
+.muscleKey i{width:10px;height:10px;border-radius:50%;background:#fa603b}
+.muscleKey div+div{margin-top:17px}
+.muscleKey div+div i{background:#ffb58d}
+.duration{font-size:27px;font-weight:800;gap:8px;letter-spacing:-.5px;margin-top:24px}
+.duration svg{color:var(--orange)}
+.times{font-size:14px;gap:20px;margin:18px 0 10px;color:#655e69}
+.times b{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
+.durationBar{height:8px;border-radius:6px;overflow:hidden;background:#ffe2d1;margin-bottom:23px}
+.durationBar i{display:block;background:#fb673e;height:100%;border-radius:6px}
+.schedule summary{cursor:pointer;padding:16px 0 3px;border-top:1px solid var(--edge);font-weight:650;font-size:15px}
+.schedule ol{margin:14px 0 0;padding:0;max-height:340px;overflow:auto}
+.schedule li{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 0;font-size:14px;border-top:1px solid var(--edge);font-weight:650}
+.schedule li p,.schedule .courseNote{font-size:13px;font-weight:400}
+.schedule .courseNote{margin-top:14px}
+.schedule li time{margin-left:auto;margin-right:6px}
+.schedule li small{color:#a59ba5}
+.noReviews{justify-content:center;flex-direction:column;gap:10px;padding:15px 0 24px;font-size:14px;color:var(--muted)}
+.noReviews svg{color:#b6afb6}
+.quote{padding:13px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.quote p{margin-top:6px;white-space:pre-wrap}
+@media(max-width:920px){
+ .introCopy{padding:22px}
+ .figures svg{width:80px}
+ .overviewGrid section,.reviews{padding:20px}
+ .courseIntro{grid-template-columns:43% 1fr}
+}
+@media(max-width:740px){
+ .overview{max-width:540px;padding-bottom:calc(102px + env(safe-area-inset-bottom))}
+ .overviewHead{height:58px}
+ .courseIntro,.overviewGrid{display:flex;flex-direction:column}
+ .courseIntro .cover{aspect-ratio:1.67;min-height:0;height:auto}
+ .introCopy{width:100%;padding:18px 19px}
+ .overviewGrid{gap:12px;margin:12px 0;flex-direction:column-reverse}
+ .overview h1{margin:9px 0 6px}
+ .overview h2{font-size:18px;margin-bottom:12px}
+ .overview p{font-size:14px}
+ .overview .courseCounts{margin-top:10px}
+ .overviewActions{position:fixed;bottom:0;left:0;right:0;background:#fffcf8fa;z-index:5;border-top:1px solid var(--edge);padding:12px 5% calc(12px + env(safe-area-inset-bottom))}
+ .duration{font-size:22px;margin:0}
+ .schedule h2{display:none}
+ .times{margin-top:8px}
+ .durationBar{margin-bottom:14px}
+ .schedule summary{padding-top:12px}
+ .overviewGrid section,.reviews{padding:16px 19px}
+ .overview section{border-radius:19px}
+ .figures svg{width:clamp(68px,21vw,96px)}
+ .figures{gap:5px}
+ .muscleKey p{font-size:13px}
+ .hero .courseCounts{font-size:10px;right:9px;bottom:10px;gap:7px;padding:5px 8px}
+ .courseCounts{gap:9px;font-size:11px}
+ .courseCounts span{gap:3px}
+ .courseCounts svg{width:13px;height:13px}
+ .tabs{max-width:100%;overflow:auto;scrollbar-width:none}
+ .tabs button{white-space:nowrap;flex-shrink:0}
+}
+@media(max-width:370px){
+ .anatomy{gap:4%}
+ .overviewGrid section{padding:14px}
+ .card .courseCounts{font-size:10px;gap:6px}
+ .hero .courseCounts svg{display:none}
+}

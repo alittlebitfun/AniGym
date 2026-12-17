@@ -1,5 +1,5 @@
 import {movements,studioExtras} from './movements.js'
-// Relative to the demonstrated variation in Mini. Same exercise, same
+// Relative to the demonstrated variation in AniGym. Same exercise, same
 // difficulty across courses, independent of rounds, rests and course level.
 const levels=new Map([...movements,...studioExtras].map(m=>[String(m.id),m.difficulty]))
 const barsByLevel={'轻松':1,'适中':2,'进阶':3}

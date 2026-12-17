@@ -1,4 +1,4 @@
-// Source identifiers from openGym v1.4.7 catalogue/exercises. Mini-specific cues,
+// Source identifiers from openGym v1.4.7 catalogue/exercises. AniGym-specific cues,
 // timing and projections. A set is automatically paired by the course builder.
 const rows=[]
 function section(category,equipment){

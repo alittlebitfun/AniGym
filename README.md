@@ -1,6 +1,6 @@
-# openGym Mini
+# AniGym · 次元健身房
 
-打开浏览器，挑一节课，跟着动画和中文口令一起练。可以在工位坐着活动肩背，也可以拿起哑铃，按自己的节奏练完一组。
+打开浏览器，挑一节课，跟着二次元教练和中文语音一起练。可以在工位坐着活动肩背，也可以拿起哑铃，按自己的节奏练完一组。
 
 [在线跟练](https://gym.aibitfun.com/mini/) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
 
@@ -17,21 +17,21 @@
 
 ## 与 openGym 的关系
 
-openGym Mini 是受 [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) 启发的中文跟练应用。Mini 是独立开发、维护和发布的非官方项目，可以单独部署，无需 openGym 账号或服务端。
+AniGym（次元健身房）是受 [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) 启发的中文跟练应用。AniGym 是独立开发和维护的非官方项目，可以单独部署，无需 openGym 账号或服务端。
 
-- **动作编号**　Mini 的 100 个动作中，89 个沿用 [openGym v1.4.7 动作目录](https://github.com/DuarteSantos8/openGym/tree/v1.4.7/catalogue/browse) 中的编号。例如，坐姿夹背在两个项目中都是 [`5128`](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/catalogue/exercises/5128.json)。其余 11 个使用 Mini 自定义编号。
-- **训练计划**　Mini 最初的六套计划采用了 openGym 的[计划格式](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/frontend/src/lib/plan-share.js)。现在的[课程编排](mini/courses.js)仍用 `restSec` 和 `nextRestSec` 分别设置组间和换动作时的休息时间。Mini 也保留了[动作提示和旧版进度映射](mini/plan.js)，方便老用户接着练。
-- **代码和内容**　Mini 用原生 JavaScript 实现跟练界面，用 Python 和 SQLite 统计练习与收藏次数。运行时不依赖 openGym 的 React 前端或 Node.js 后端。课程、中文口令、2D 和 3D 动画均为 Mini 单独制作，仓库未收录原项目的运动图片或动画。
+- **动作编号**　AniGym 的 100 个动作中，89 个沿用 [openGym v1.4.7 动作目录](https://github.com/DuarteSantos8/openGym/tree/v1.4.7/catalogue/browse) 中的编号。例如，坐姿夹背在两个项目中都是 [`5128`](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/catalogue/exercises/5128.json)。其余 11 个使用 AniGym 自定义编号。
+- **训练计划**　AniGym 最初的六套计划采用了 openGym 的[计划格式](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/frontend/src/lib/plan-share.js)。现在的[课程编排](mini/courses.js)仍用 `restSec` 和 `nextRestSec` 分别设置组间和换动作时的休息时间。AniGym 也保留了[动作提示和旧版进度映射](mini/plan.js)，方便老用户接着练。
+- **代码和内容**　AniGym 用原生 JavaScript 实现跟练界面，用 Python 和 SQLite 统计练习与收藏次数。运行时不依赖 openGym 的 React 前端或 Node.js 后端。课程、中文口令、2D 和 3D 动画均为 AniGym 单独制作，仓库未收录原项目的运动图片或动画。
 
-感谢 [@DuarteSantos8](https://github.com/DuarteSantos8) 和所有 [openGym 贡献者](https://github.com/DuarteSantos8/openGym/graphs/contributors) 整理并开放动作目录和训练计划格式。有了这份基础，Mini 可以沿用熟悉的动作编号，专注于把每个动作示范清楚、用中文讲明白。
+感谢 [@DuarteSantos8](https://github.com/DuarteSantos8) 和所有 [openGym 贡献者](https://github.com/DuarteSantos8/openGym/graphs/contributors) 整理并开放动作目录和训练计划格式。有了这份基础，AniGym 可以沿用熟悉的动作编号，专注于把每个动作示范清楚、用中文讲明白。
 
 ## 本地运行
 
 需要 Python 3.10+ 和现代浏览器。仓库包含预构建的前端、模型和语音包，启动时无需安装第三方 Python 包或运行 Node.js。
 
 ```sh
-git clone https://github.com/alittlebitfun/openGym-mini.git
-cd openGym-mini
+git clone https://github.com/alittlebitfun/AniGym.git
+cd AniGym
 python3 dev.py
 ```
 

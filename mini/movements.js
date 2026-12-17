@@ -1,4 +1,4 @@
-// Mini authoring source. No imports from courses, players, or renderers.
+// AniGym authoring source. No imports from courses, players, or renderers.
 // Period = seconds per counted effort (one side for alternate movements).
 // Array order within a category is also the order in the 3D studio.
 import {expansion} from './expansion.js'

@@ -87,7 +87,7 @@ function photo(g,id){
  if(g.id==='bloom'){p.el=[[-80,-165],[80,-165]];p.wr=[[-114,-208],[114,-208]]}
  const date=new Date(bag.dates[g.id]||Date.now()).toLocaleDateString('zh-CN').replaceAll('/','.')
  return `<rect x="5" y="6" width="290" height="338" rx="8" fill="#fffefa"/><svg x="18" y="19" width="264" height="256" viewBox="0 0 264 256"><g transform="scale(1 1.5)">${scenery(scene,id)}</g><g transform="translate(136 290) scale(1.22)">${body(id,p,0)}</g></svg>
- <g fill="#383045" font-family="sans-serif"><text x="23" y="305" font-size="19" font-weight="700">${g.name}</text><text x="23" y="327" font-size="12" fill="#716274">openGym Mini　·　${date}</text></g>
+ <g fill="#383045" font-family="sans-serif"><text x="23" y="305" font-size="19" font-weight="700">${g.name}</text><text x="23" y="327" font-size="12" fill="#716274">AniGym 次元健身房 · ${date}</text></g>
  ${sticker()?'<g transform="translate(218 249) rotate(10) scale(.63)">'+sticker()+'</g>':'<path d="M248 316C205 291 236 278 248 295C264 278 288 297 248 316" fill="#fa755f"/>'}`
 }
 let ix=0
@@ -116,5 +116,5 @@ export async function download(g){
  await img.decode()
  const cvs=document.createElement('canvas');cvs.width=1200;cvs.height=1400
  cvs.getContext('2d').drawImage(img,0,0)
- const a=document.createElement('a');a.href=cvs.toDataURL('image/png');a.download='Mini-'+g.name+'.png';a.click()
+ const a=document.createElement('a');a.href=cvs.toDataURL('image/png');a.download='AniGym-'+g.name+'.png';a.click()
 }

@@ -63,7 +63,7 @@ for m in a['materials']:
     if any(k in m['name'] for k in ['_Body_','_Tops_','_Hair_','Shoes_']) or (male and '_Bottoms_' in m['name']):m['pbrMetallicRoughness'].pop('baseColorTexture',None)
 title=a['extensions']['VRM']['meta']['title']
 a.pop('extensions');a.pop('extensionsUsed',None)
-a['asset']={'version':'2.0','copyright':title+' / pixiv VRoid Studio - CC0 1.0; adapted for openGym Mini'}
+a['asset']={'version':'2.0','copyright':title+' / pixiv VRoid Studio - CC0 1.0; adapted for AniGym'}
 # Compact the buffers and keep only referenced glTF data.
 views=[];access=[];images=[];textures=[];chunks=bytearray();seen={}
 def ref(obj,k,table,output,visit):

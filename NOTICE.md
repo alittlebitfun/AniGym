@@ -1,10 +1,10 @@
 # 来源说明
 
-Copyright © 2026 alittlebitfun and openGym Mini contributors
+Copyright © 2026 alittlebitfun and AniGym contributors
 
 ## 课程与动作
 
-Mini 参考 [DuarteSantos8/openGym v1.4.7 的动作目录](https://github.com/DuarteSantos8/openGym/tree/v1.4.7/catalogue/browse) 和计划格式。上游代码采用 [AGPL v3.0](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/LICENSE)。本仓库使用 Mini 编排的课程、中文口令、SVG 绘制和骨骼动画，不包含上游的 Gym visual 图片、视频或动画。详见[上游媒体说明](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/README.md#license)。
+AniGym 参考 [DuarteSantos8/openGym v1.4.7 的动作目录](https://github.com/DuarteSantos8/openGym/tree/v1.4.7/catalogue/browse) 和计划格式。上游代码采用 [AGPL v3.0](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/LICENSE)。本仓库使用 AniGym 编排的课程、中文口令、SVG 绘制和骨骼动画，不包含上游的 Gym visual 图片、视频或动画。详见[上游媒体说明](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/README.md#license)。
 
 ## 3D 渲染与模型
 

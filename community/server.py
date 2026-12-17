@@ -1,4 +1,4 @@
-"""Anonymous Mini course counters. No dependency on the OpenGym accounts DB."""
+"""Anonymous AniGym course counters. No dependency on the OpenGym accounts DB."""
 import hashlib
 import json
 import os

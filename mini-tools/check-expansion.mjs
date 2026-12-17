@@ -24,7 +24,7 @@ try{
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{
    if(m.type()!=='error')return
-   // Mini deliberately disallows third-party scripts. Report the optional
+   // AniGym deliberately disallows third-party scripts. Report the optional
    // CDN analytics beacon separately, without suppressing app or GL errors.
    if(m.text().startsWith("Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/")&&m.text().includes('Content Security Policy')){
     console.warn('CDN analytics blocked by CSP')

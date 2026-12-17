@@ -135,7 +135,7 @@ const desk=[
  ...phase('站姿',set('3411',30),set('0791',60),set('4395',30))
 ]
 // 5063 follows the OpenGym seated chin tuck. The 920x items are
-// Mini-only relaxation cues, with no resisted or repeated jaw movement.
+// AniGym-only relaxation cues, with no resisted or repeated jaw movement.
 const chin=[
  ...warm(set('5128',30)),
  ...phase('头颈控制',set('5063',40),set('9201',40),set('5063',40)),

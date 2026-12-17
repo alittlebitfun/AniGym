@@ -1,4 +1,4 @@
-"""Loopback-only preview of Mini with its same-origin course counters."""
+"""Loopback-only preview of AniGym with its same-origin course counters."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit

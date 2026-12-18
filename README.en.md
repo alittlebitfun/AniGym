@@ -24,6 +24,8 @@ Each coach has 249 spoken cues per language. Mix hairstyles, tops, bottoms and s
 
 Our goal is to let everyone train with a character they love. Developers can adapt [character templates](mini-tools/characters.md) for original or licensed designs. Direct uploads of images, Live2D and VRM characters are not available yet.
 
+Curious where the idea came from? Read [how Ring Fit Adventure inspired a two-minute routine](https://gym.aibitfun.com/mini/blog/en/anime-fitness-games/), [what you can change about a coach](https://gym.aibitfun.com/mini/blog/en/avatar-customization/) and [how to compare the same exercise in 2D and 3D](https://gym.aibitfun.com/mini/blog/en/2d-vs-3d-fitness/).
+
 ## Run locally
 
 You need Python 3.10 or later and a modern browser. The repository includes the frontend, models and voice packs.

@@ -31,7 +31,9 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 **我们的愿景是让每个人都能和自己喜欢的角色一起运动。** 目前内置两位教练，2D 模式可以混搭发型、上衣、下装和鞋子，完成训练还能解锁饰品和拍立得。
 
-开发者可以按[角色模板](mini-tools/characters.md)适配原创或已获授权的角色。当前没有一键上传图片、Live2D 或 VRM 模型生成教练的功能。中英日三语指南提供课程和动作说明，播放器界面与配音为中文。
+开发者可以按[角色模板](mini-tools/characters.md)适配原创或已获授权的角色。当前没有一键上传图片、Live2D 或 VRM 模型生成教练的功能。在首页齿轮里切换语言，界面和配音会一起切到中文、英文或日文。
+
+想知道我们为什么做这个？可以看看[从《健身环大冒险》到两分钟打怪课](https://gym.aibitfun.com/mini/blog/zh/anime-fitness-games/)。想给教练换造型，先看[2D 换装能改到哪一步](https://gym.aibitfun.com/mini/blog/zh/avatar-customization/)，再看[同一个动作在 2D 和 3D 里怎么演示](https://gym.aibitfun.com/mini/blog/zh/2d-vs-3d-fitness/)。
 
 ## 与 openGym 的关系
 

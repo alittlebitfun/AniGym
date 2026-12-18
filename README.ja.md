@@ -24,6 +24,8 @@ AniGym（次元健身房）は、ブラウザで使える無料のオープン�
 
 目指すのは、誰もが自分の推しと一緒に運動できる場所です。開発者は[キャラクターテンプレート](mini-tools/characters.md)を使い、オリジナルキャラクターや利用許諾を得たキャラクターを組み込めます。現時点では画像、Live2D、VRMの直接読み込みには対応していません。
 
+開発のきっかけは[『リングフィット アドベンチャー』から考えた2分間のメニュー](https://gym.aibitfun.com/mini/blog/ja/anime-fitness-games/)で紹介しています。[着せ替えで変えられるところ](https://gym.aibitfun.com/mini/blog/ja/avatar-customization/)や[同じ種目を2Dと3Dで見比べる方法](https://gym.aibitfun.com/mini/blog/ja/2d-vs-3d-fitness/)もご覧ください。
+
 ## ローカルで起動する
 
 Python 3.10以上とブラウザがあれば起動できます。フロントエンド、モデル、音声はリポジトリに含まれています。

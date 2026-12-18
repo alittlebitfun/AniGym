@@ -1,6 +1,6 @@
 # AniGym · 次元健身房
 
-> Free, open-source browser workouts with two anime coaches, 19 preset workouts and 100 exercises. The player controls are in Chinese. Voice coaching and workout guides are available in Chinese, English and Japanese.
+> Free, open-source browser workouts with two anime coaches, 19 preset workouts and 100 exercises. The player interface, voice coaching and workout guides are available in Chinese, English and Japanese.
 
 ## First-party references
 

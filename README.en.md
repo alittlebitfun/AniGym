@@ -6,7 +6,7 @@
 
 AniGym is a free, open-source fitness app that runs in your browser. Pick one of two anime coaches, follow a timed routine, or study a movement from different angles. No account or app download required.
 
-[Browse 19 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://gym.aibitfun.com/mini/?voice=en) · [3D studio](https://gym.aibitfun.com/mini/lab/)
+[Browse 19 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://gym.aibitfun.com/mini/?lang=en) · [3D studio](https://gym.aibitfun.com/mini/lab/)
 
 ![AniGym anime coach on a running track](mini/guide/media/share-en.jpg)
 
@@ -16,11 +16,11 @@ AniGym is a free, open-source fitness app that runs in your browser. Pick one of
 - **Want a quiet workout?** [13 minutes of low-impact cardio](https://gym.aibitfun.com/mini/guide/en/workouts/step/) needs no equipment or jumping.
 - **Learning a new move?** Open the [dumbbell curl](https://gym.aibitfun.com/mini/guide/en/moves/9101/) and rotate the 3D demo to see where the elbows stay.
 
-The guides are available in English, Japanese and Simplified Chinese. **[Start with English audio](https://gym.aibitfun.com/mini/?voice=en)** or choose a language under **Voice** on a workout page. Player controls are in Chinese. Select a workout and press **开始跟练** to begin. Switch between 2D and 3D without losing your place. 3D requires WebGL 2.
+The guides are available in English, Japanese and Simplified Chinese. **[Start in English](https://gym.aibitfun.com/mini/?lang=en)** or use the gear on the home page to choose **Settings → Language**. This changes the interface and coach audio together. Select a workout and press **Start workout** to begin. Switch between 2D and 3D without losing your place. 3D requires WebGL 2.
 
 ## Meet the coaches
 
-Each coach has 249 spoken cues per language. Mix hairstyles, tops, bottoms and shoes in 2D. Complete workouts to unlock accessories and collectible photos. Use **自定义课程** to choose exercises, adjust their order, change the duration and set rest intervals.
+Each coach has 249 spoken cues per language. Mix hairstyles, tops, bottoms and shoes in 2D. Complete workouts to unlock accessories and collectible photos. Use **Custom** to choose exercises, adjust their order, change the duration and set rest intervals.
 
 Our goal is to let everyone train with a character they love. Developers can adapt [character templates](mini-tools/characters.md) for original or licensed designs. Direct uploads of images, Live2D and VRM characters are not available yet.
 

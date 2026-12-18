@@ -1,3 +1,4 @@
+import {t,locale} from './i18n.js'
 import {gear} from './gear.js'
 import {body} from './body.js'
 import {scenery} from './art.js'
@@ -85,9 +86,9 @@ function photo(g,id){
  if(g.id==='night'){p.wr=[[-25,-116],[-7,-98]];p.el=[[-67,-70],[49,-51]];p.hands=['relax','relax']}
  if(g.id==='sea'){p.wr=[[-44,-108],[43,-109]];p.el=[[-63,-53],[59,-52]];p.hands=['open','open']}
  if(g.id==='bloom'){p.el=[[-80,-165],[80,-165]];p.wr=[[-114,-208],[114,-208]]}
- const date=new Date(bag.dates[g.id]||Date.now()).toLocaleDateString('zh-CN').replaceAll('/','.')
+ const date=new Date(bag.dates[g.id]||Date.now()).toLocaleDateString(locale).replaceAll('/','.')
  return `<rect x="5" y="6" width="290" height="338" rx="8" fill="#fffefa"/><svg x="18" y="19" width="264" height="256" viewBox="0 0 264 256"><g transform="scale(1 1.5)">${scenery(scene,id)}</g><g transform="translate(136 290) scale(1.22)">${body(id,p,0)}</g></svg>
- <g fill="#383045" font-family="sans-serif"><text x="23" y="305" font-size="19" font-weight="700">${g.name}</text><text x="23" y="327" font-size="12" fill="#716274">AniGym 次元健身房 · ${date}</text></g>
+ <g fill="#383045" font-family="sans-serif"><text x="23" y="305" font-size="19" font-weight="700">${t(g.name)}</text><text x="23" y="327" font-size="12" fill="#716274">AniGym ${t('次元健身房')} · ${date}</text></g>
  ${sticker()?'<g transform="translate(218 249) rotate(10) scale(.63)">'+sticker()+'</g>':'<path d="M248 316C205 291 236 278 248 295C264 278 288 297 248 316" fill="#fa755f"/>'}`
 }
 let ix=0
@@ -97,16 +98,16 @@ export function art(g,locked=false){
 }
 export function card(g){
  const has=owned(g)
- return `<button class="piece ${has?'':'locked'}" style="--tile:${g.bg}" data-look="${g.id}"><div class="tile">${art(g,!has)}${!has?'<span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>':worn(g)?'<b>使用中</b>':unseen(g)?'<b>新</b>':''}</div><strong>${g.name}</strong><small>${has?g.type:g.rule}</small></button>`
+ return `<button class="piece ${has?'':'locked'}" style="--tile:${g.bg}" data-look="${g.id}"><div class="tile">${art(g,!has)}${!has?'<span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>':worn(g)?`<b>${t('使用中')}</b>`:unseen(g)?`<b>${t('新')}</b>`:''}</div><strong>${t(g.name)}</strong><small>${has?t(g.type):t(g.rule)}</small></button>`
 }
 export function gallery(){
- return `<div class="bagline between"><span>已经收集</span><strong>${gifts.filter(owned).length} / ${gifts.length}</strong></div><div class="bar"><i style="width:${100*gifts.filter(owned).length/gifts.length}%"></i></div><div class="tiles">${gifts.map(card).join('')}</div><small class="local">按跟练计时解锁 · 保存在当前浏览器</small>`
+ return `<div class="bagline between"><span>${t('已经收集')}</span><strong>${gifts.filter(owned).length} / ${gifts.length}</strong></div><div class="bar"><i style="width:${100*gifts.filter(owned).length/gifts.length}%"></i></div><div class="tiles">${gifts.map(card).join('')}</div><small class="local">${t('按跟练计时解锁 · 保存在当前浏览器')}</small>`
 }
 export function detail(g){
  const c=courses.find(x=>x.id===g.course),has=owned(g),photoCard=g.type==='拍立得'
- return `<div class="display" style="--tile:${g.bg}">${art(g)}</div><div class="bagline between"><strong>${g.type}</strong><span>${has?'已解锁 · '+new Date(bag.dates[g.id]).toLocaleDateString('zh-CN'):score(g)+' / '+g.need}</span></div><p>${g.rule}${has?g.type==='贴纸'?'。贴上后，拍立得和首页都会带上它。':g.type==='发饰'?'。给教练戴上，跟练时也能看见。':'。在道具箱选一张贴纸，可以装饰你的拍立得。':''}</p>
- ${!has?`<button class="primary" data-try="${c.id}">跟练 · ${c.title}</button>`:photoCard?'<button class="primary" data-download>保存拍立得</button>':`<button class="primary" data-equip="${g.id}">${worn(g)?'取下':g.type==='贴纸'?'贴上贴纸':'给教练戴上'}</button>`}
- <button class="soft" data-op="bag">回到道具箱</button>`
+ return `<div class="display" style="--tile:${g.bg}">${art(g)}</div><div class="bagline between"><strong>${t(g.type)}</strong><span>${has?`${t('已解锁')} · `+new Date(bag.dates[g.id]).toLocaleDateString(locale):score(g)+' / '+g.need}</span></div><p>${t(g.rule)}${has?g.type==='贴纸'?t('。贴上后，拍立得和首页都会带上它。'):g.type==='发饰'?t('。给教练戴上，跟练时也能看见。'):t('。在道具箱选一张贴纸，可以装饰你的拍立得。'):''}</p>
+ ${!has?`<button class="primary" data-try="${c.id}">${t('跟练')} · ${t(c.title)}</button>`:photoCard?`<button class="primary" data-download>${t('保存拍立得')}</button>`:`<button class="primary" data-equip="${g.id}">${worn(g)?t('取下'):g.type==='贴纸'?t('贴上贴纸'):t('给教练戴上')}</button>`}
+ <button class="soft" data-op="bag">${t('回到道具箱')}</button>`
 }
 export async function download(g){
  if(!g||!owned(g)||g.type!=='拍立得')return
@@ -116,5 +117,5 @@ export async function download(g){
  await img.decode()
  const cvs=document.createElement('canvas');cvs.width=1200;cvs.height=1400
  cvs.getContext('2d').drawImage(img,0,0)
- const a=document.createElement('a');a.href=cvs.toDataURL('image/png');a.download='AniGym-'+g.name+'.png';a.click()
+ const a=document.createElement('a');a.href=cvs.toDataURL('image/png');a.download='AniGym-'+t(g.name)+'.png';a.click()
 }

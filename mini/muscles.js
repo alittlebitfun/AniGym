@@ -1,3 +1,4 @@
+import {t,pick} from './i18n.js'
 import {movement} from './movements.js'
 // Order regions by active seconds, discounting the warm-up.
 export const names={serratus:'前锯肌',upper:'斜方肌与菱形肌',glutes:'臀肌',hip:'髋周肌群',quad:'股四头肌',shoulder:'三角肌',rear:'三角肌后束',ham:'大腿后侧',cuff:'肩袖',abs:'腹部核心',neck:'颈部',chest:'胸肌',side:'腹斜肌',spine:'脊柱周围肌群',calf:'小腿',lat:'背阔肌',biceps:'肱二头肌',triceps:'肱三头肌',jaw:'下颌与咬肌'}
@@ -30,7 +31,7 @@ function figure(back,tone){
  part('',back?'M65 228Q70 242 65 259L64 282L56 282L51 258L57 253L60 262Q66 251 65 228Z':'M59 228L65 228Q67 246 64 260L64 281L60 281Z')+
  part('','M55 283L64 283L66 298Q64 303 46 302Q41 301 48 294Z')
  const half=upper+arm+leg
- return `<figure><svg viewBox="0 0 150 308" aria-hidden="true" stroke="#fff" stroke-linejoin="round" stroke-width="1.15">${head}${half}<g transform="translate(150 0) scale(-1 1)">${half}</g></svg><figcaption>${back?'背面':'正面'}</figcaption></figure>`
+ return `<figure><svg viewBox="0 0 150 308" aria-hidden="true" stroke="#fff" stroke-linejoin="round" stroke-width="1.15">${head}${half}<g transform="translate(150 0) scale(-1 1)">${half}</g></svg><figcaption>${back?t('背面'):t('正面')}</figcaption></figure>`
 }
 export function muscles(c){
  const score={}
@@ -45,5 +46,5 @@ export function muscles(c){
   labels[main?0:1].push(names[k])
  }
  return `<div class="anatomy"><div class="figures">${figure(false,tone)}${figure(true,tone)}</div>
- <div class="muscleKey">${labels.map((list,i)=>list.length?`<div><b><i></i>${i?'同时参与':'重点部位'}</b><p>${list.join('、')}</p></div>`:'').join('')}</div></div>`
+ <div class="muscleKey">${labels.map((list,i)=>list.length?`<div><b><i></i>${i?t('同时参与'):t('重点部位')}</b><p>${list.map(t).join(pick('、',', ','・'))}</p></div>`:'').join('')}</div></div>`
 }

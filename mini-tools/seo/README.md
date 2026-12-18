@@ -1,6 +1,6 @@
 # 三语指南 · Multilingual guides · 多言語ガイド
 
-The player controls are in Chinese. Guide links set the voice language with the voice query parameter (zh, en or ja). The guides under `/mini/guide/{zh,en,ja}/` use ordinary HTML links, standalone illustrations, and localized descriptions. They work without client JavaScript. Each translation links to its two counterparts, the Chinese player and the relevant exercise or routine. The guide URLs are stable across changes to the page titles.
+Guide links set the interface and coaching language via `?lang=zh`, `?lang=en` or `?lang=ja`. The legacy voice parameter is supported for old links. Edit `interface.txt` for interface copy and rebuild the catalog alongside the guides. The guides under `/mini/guide/{zh,en,ja}/` use ordinary HTML links, standalone illustrations, and localized descriptions. They work without client JavaScript. Each translation links to its two counterparts, the matching player and the relevant exercise or routine. The guide URLs are stable across changes to the page titles.
 
 ## Build and check
 

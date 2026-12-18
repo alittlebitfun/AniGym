@@ -1,7 +1,11 @@
 {
   "name": "AniGym",
   "repository": "https://github.com/alittlebitfun/AniGym",
-  "playerLanguage": "zh-CN",
+  "playerLanguages": [
+    "zh-CN",
+    "en",
+    "ja"
+  ],
   "voiceLanguages": [
     "zh-CN",
     "en-US",
@@ -13,7 +17,7 @@
     {
       "lang": "zh-CN",
       "title": "二次元健身指南｜19 节居家跟练课与 100 个动作 | AniGym",
-      "description": "AniGym 次元健身房是一款免费开源的网页跟练应用。选一位动漫教练，跟着中文、英文或日文口令和 2D、3D 示范在家运动。无需注册或下载。 在设置或课程页切换跟练语音。",
+      "description": "AniGym 次元健身房是一款免费开源的网页跟练应用。选一位动漫教练，跟着中文、英文或日文口令和 2D、3D 示范在家运动。无需注册或下载。 在首页齿轮设置中切换语言，界面和教练语音会同步更新。",
       "url": "https://gym.aibitfun.com/mini/guide/zh/",
       "faq": [
         [
@@ -22,7 +26,7 @@
         ],
         [
           "如何切换教练语音？",
-          "在设置或课程详情的「跟练语音」里选择中文、English 或日本語。两位教练都能用三种语言讲动作、数次数、提示换边和休息。浏览器会记住你的选择。"
+          "在首页齿轮设置的「语言」里选择中文、English 或日本語。两位教练都能用三种语言讲动作、数次数、提示换边和休息。浏览器会记住你的选择。"
         ],
         [
           "一定要用器械吗？",
@@ -993,7 +997,7 @@
     {
       "lang": "en",
       "title": "Anime workout guide: 19 home workouts and 100 exercises | AniGym",
-      "description": "AniGym is a free, open-source fitness app with two anime coaches. Follow English voice cues at home or explore 2D and 3D exercise demos. No sign-up or app download. English audio is selected when you open the player here. Controls are in Chinese.",
+      "description": "AniGym is a free, open-source fitness app with two anime coaches. Follow English voice cues at home or explore 2D and 3D exercise demos. No sign-up or app download. Opens in English. Use Settings to change the interface and coach audio together.",
       "url": "https://gym.aibitfun.com/mini/guide/en/",
       "faq": [
         [
@@ -1002,7 +1006,7 @@
         ],
         [
           "Can I work out with English voice coaching?",
-          "Yes. Both coaches explain exercises, count reps and cue side changes and breaks in English, Japanese or Mandarin Chinese. Choose Voice on the workout page or in settings. This browser remembers your choice."
+          "Yes. Both coaches explain exercises, count reps and cue side changes and breaks in English, Japanese or Mandarin Chinese. Open Settings and choose Language to change both the interface and the audio. This browser remembers your choice."
         ],
         [
           "Do I need equipment?",
@@ -1010,7 +1014,7 @@
         ],
         [
           "Can I build a routine?",
-          "Select 自定义课程 (Custom workouts) in the player, choose exercises, and change their order, duration and sets. Routines, training history and weight entries stay in this browser. The site counts practices and favorites for preset workouts separately."
+          "Select Custom in the player, choose exercises, and change their order, duration and sets. Routines, training history and weight entries stay in this browser. The site counts practices and favorites for preset workouts separately."
         ],
         [
           "How is AniGym related to openGym?",
@@ -1973,7 +1977,7 @@
     {
       "lang": "ja",
       "title": "アニメキャラと自宅で筋トレ｜19のメニューと100種目 | AniGym",
-      "description": "AniGym は、2人のアニメコーチと一緒に運動できる無料のオープンソースアプリです。自宅で日本語の音声に合わせて体を動かしたり、2D・3Dのお手本で動きを確認したりできます。登録もインストールも不要です。 ここから開くと日本語の音声で始まります。操作画面は中国語です。",
+      "description": "AniGym は、2人のアニメコーチと一緒に運動できる無料のオープンソースアプリです。自宅で日本語の音声に合わせて体を動かしたり、2D・3Dのお手本で動きを確認したりできます。登録もインストールも不要です。 日本語で開きます。ホームの設定で画面と音声をまとめて変更できます。",
       "url": "https://gym.aibitfun.com/mini/guide/ja/",
       "faq": [
         [
@@ -1982,7 +1986,7 @@
         ],
         [
           "日本語の音声ガイドはありますか？",
-          "はい。2人のコーチが日本語・英語・中国語で動きを説明し、回数を数え、左右の切り替えや休憩をお知らせします。設定またはメニュー詳細の「Voice」で選んだ言語はブラウザに保存されます。"
+          "はい。2人のコーチが日本語・英語・中国語で動きを説明し、回数を数え、左右の切り替えや休憩をお知らせします。ホームの設定で選んだ言語はブラウザに保存されます。"
         ],
         [
           "器具がなくても始められますか？",
@@ -1990,7 +1994,7 @@
         ],
         [
           "自分用のメニューを作れますか？",
-          "「自定义课程」から種目を選び、順番、時間、セット数を調整できます。作成したメニューや運動履歴、体重の記録はこのブラウザに保存されます。既定メニューの実施回数とお気に入り数はサイト側で別途集計します。"
+          "「カスタム」から種目を選び、順番、時間、セット数を調整できます。作成したメニューや運動履歴、体重の記録はこのブラウザに保存されます。既定メニューの実施回数とお気に入り数はサイト側で別途集計します。"
         ],
         [
           "openGym との関係は？",

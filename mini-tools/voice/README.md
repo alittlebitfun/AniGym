@@ -1,6 +1,6 @@
 # Coach audio
 
-Playback uses the shipped MP3s. No synthesis service, API key or model download is needed at runtime. Use `?voice=en`, `?voice=ja` or `?voice=zh` on the player URL. The setting is stored on this browser. It does not override mute.
+Playback uses the shipped MP3s. No synthesis service, API key or model download is needed at runtime. Use `?lang=en`, `?lang=ja` or `?lang=zh` on the player URL. This single setting controls both the interface and coach audio. It persists in this browser. It does not override mute.
 
 ## Editing the recordings
 

@@ -1,3 +1,4 @@
+import {t} from './i18n.js'
 import {body} from './body.js'
 import {knot} from './dragon.js'
 import {templates,templateFor,skinFor,slots,readMale,coachKey,loadGear,cleanGear,fittingPose} from './characters.js'
@@ -16,19 +17,21 @@ export function changeCoach(next){
 export function settings(modal,dialog,changed){
  const options=templates.map((template,i)=>{
   const kit={male:template.male,...cleanGear(null,template.male)}
-  return `<button data-coach="${template.id}" aria-pressed="${male===template.male}"><svg viewBox="-76 -245 152 171" aria-hidden="true">${fittingPreview(kit,0,'','pick'+i)}</svg><strong>${template.label}</strong></button>`
+  return `<button data-coach="${template.id}" aria-pressed="${male===template.male}"><svg viewBox="-76 -245 152 171" aria-hidden="true">${fittingPreview(kit,0,'','pick'+i)}</svg><strong>${t(template.label)}</strong></button>`
  }).join('')
- modal('设置',`<section class="pickCoach"><h3>跟练教练</h3><div>${options}</div>
- <p>点击切换教练，分别保留两位教练的搭配。</p>
- <button class="soft" data-op="gear">运动装备</button>
- <button class="soft" data-op="profile">用户档案</button></section>`,'settings')
+ modal(t('设置'),`<section class="pickCoach">
+ <label class="languagePicker"><span>${t('语言')}</span><select data-language aria-describedby="languageHelp"><option value="zh" lang="zh-CN">中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select></label>
+ <p id="languageHelp">${t('界面和教练语音会一起切换。')}</p><h3>${t('跟练教练')}</h3><div>${options}</div>
+ <p>${t('点击切换教练，分别保留两位教练的搭配。')}</p>
+ <button class="soft" data-op="gear">${t('运动装备')}</button>
+ <button class="soft" data-op="profile">${t('用户档案')}</button></section>`,'settings')
  dialog.querySelectorAll('[data-coach]').forEach(b=>b.onclick=()=>{
   const saved=changeCoach(b.dataset.coach===templateFor(true).id)
   dialog.close()
   changed(saved)
  })
 }
-export const entry=`<button class="gearEntry" data-op="gear" aria-label="运动装备" title="运动装备"><svg width="25" height="25" viewBox="0 0 28 28" stroke-linejoin="round" stroke-width="1.55" stroke="#383e84"><path fill="#91a7fa" d="M9 4 2 8l3 7 3-1v10h12V14l3 1 3-7-7-4q-5 6-10 0Z"/><path d="M9 4Q14 14 19 4M8 21h12" stroke="#e5efff" fill="none"/><path d="M14 11h3l-2 3h2l-5 5 1-4h-2z" fill="white" stroke="none"/></svg><span>运动装备</span></button>`
+export const entry=()=>`<button class="gearEntry" data-op="gear" aria-label="${t('运动装备')}" title="${t('运动装备')}"><svg width="25" height="25" viewBox="0 0 28 28" stroke-linejoin="round" stroke-width="1.55" stroke="#383e84"><path fill="#91a7fa" d="M9 4 2 8l3 7 3-1v10h12V14l3 1 3-7-7-4q-5 6-10 0Z"/><path d="M9 4Q14 14 19 4M8 21h12" stroke="#e5efff" fill="none"/><path d="M14 11h3l-2 3h2l-5 5 1-4h-2z" fill="white" stroke="none"/></svg><span>${t('运动装备')}</span></button>`
 const names=['正面','侧面','背面']
 const icons={
  spark:`<svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#ff6b8f"/><path d="M15 6h9l-7 9h6L10 27l4-10H9Z" fill="white"/></svg>`,
@@ -38,19 +41,19 @@ const icons={
 const slotNames=Object.keys(slots)
 function stage({skins}){
  const kits=skins.map(({label,theme},i)=>
-  `<button data-kit="${i}" data-palette="${theme}">${icons[theme]}${label}</button>`).join('')
+  `<button data-kit="${i}" data-palette="${theme}">${icons[theme]}${t(label)}</button>`).join('')
  const options=slotNames.map(k=>{
   const choices=skins.map(({parts,theme},i)=>{
    const {name,color}=parts[k]
-   return `<button data-slot="${k}" data-blue="${i}" data-palette="${theme}" aria-pressed="false"><i style="--swatch:${color}"></i>${name}</button>`
+   return `<button data-slot="${k}" data-blue="${i}" data-palette="${theme}" aria-pressed="false"><i style="--swatch:${color}"></i>${t(name)}</button>`
   }).join('')
-  return `<div class="kitRow" role="group" aria-label="${slots[k]}"><strong style="grid-row:span ${Math.ceil(skins.length/3)}">${slots[k]}</strong>${choices}</div>`
+  return `<div class="kitRow" role="group" aria-label="${t(slots[k])}"><strong style="grid-row:span ${Math.ceil(skins.length/3)}">${t(slots[k])}</strong>${choices}</div>`
  }).join('')
- return `<section class="fitting"><div class="dais"><svg class="mannequin" role="img" viewBox="-130 -249 260 498"></svg><div class="angles">${names.map((v,i)=>`<button data-turn="${i}">${v}</button>`).join('')}</div></div>
-<div class="pieces"><div class="kitLabel">整套换装</div><div class="kits">
+ return `<section class="fitting"><div class="dais"><svg class="mannequin" role="img" viewBox="-130 -249 260 498"></svg><div class="angles">${names.map((v,i)=>`<button data-turn="${i}">${t(v)}</button>`).join('')}</div></div>
+<div class="pieces"><div class="kitLabel">${t('整套换装')}</div><div class="kits">
 ${kits}</div>
-<div class="kitLabel">自由搭配</div>${options}
-<button data-save-kit class="primary">保存搭配</button></div></section>`
+<div class="kitLabel">${t('自由搭配')}</div>${options}
+<button data-save-kit class="primary">${t('保存搭配')}</button></div></section>`
 }
 export function fittingPreview(kit,turn=0,accessory='',id='gearPreview'){
  const p=fittingPose(kit,turn,accessory)
@@ -61,12 +64,12 @@ export function showGear(modal,dialog,accessory,save){
  let view=0
  const template=templateFor(male)
  const styles=template.skins.map(s=>s.value)
- modal('运动装备',stage(template),'gearRoom')
+ modal(t('运动装备'),stage(template),'gearRoom')
  dialog.scrollTop=0
  const scene=dialog.querySelector('.fitting')
  function refresh(){
   const model=scene.querySelector('.mannequin')
-  model.setAttribute('aria-label',names[view]+'试穿效果')
+  model.setAttribute('aria-label',t(names[view])+t('试穿效果'))
   model.innerHTML=fittingPreview(draft,view,accessory)
   const chosen=slotNames.map(k=>draft[k]).find(value=>value!==styles[0])
   const {theme}=skinFor(template,chosen)

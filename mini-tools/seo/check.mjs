@@ -39,11 +39,11 @@ for(const url of urls){
   assert(catalog.pages.some(row=>row.url===url&&row.title===title))
   if(kind==='moves'){
    assert(library.some(m=>m.id===id))
-   assert(html.includes(`href="/mini/lab/?move=${id}"`))
+   assert(html.includes(`href="/mini/lab/?move=${id}&amp;lang=${lang}"`))
   }
   if(kind==='workouts'){
    const course=courses.find(c=>c.id.toLowerCase()===id)
-   assert(html.includes(`href="/mini/?course=${course.id}&amp;voice=${lang}"`))
+   assert(html.includes(`href="/mini/?course=${course.id}&amp;lang=${lang}"`))
    assert.equal(nodes[0].mainEntity.itemListElement.length,course.count)
   }
  }

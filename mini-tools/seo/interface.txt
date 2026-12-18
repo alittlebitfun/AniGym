@@ -1,0 +1,517 @@
+语言|Language|言語
+界面和教练语音会一起切换。|Changes both the interface and coach audio.|画面とコーチの音声が一緒に切り替わります。
+设置|Settings|設定
+跟练教练|Workout coach|コーチ
+女教练|Female coach|女性コーチ
+男教练|Male coach|男性コーチ
+点击切换教练，分别保留两位教练的搭配。|Choose your coach. Each coach keeps their own outfit.|タップしてコーチを変更。衣装はコーチごとに保存されます。
+运动装备|Outfits|着せ替え
+用户档案|Profile|プロフィール
+道具箱|Rewards|アイテム
+关闭|Close|閉じる
+关闭语音提示|Mute coach|音声をオフ
+开启语音提示|Unmute coach|音声をオン
+次元健身房|Anime Fitness|次元ジム
+AniGym GitHub 开源仓库（新标签页打开）|AniGym on GitHub (opens in a new tab)|GitHubでAniGymを開く（新しいタブ）
+在 GitHub 查看 AniGym 源代码|View AniGym on GitHub|GitHubでソースコードを見る
+打开 openGym|Open openGym|openGymを開く
+课程与动作指南|Workout and exercise guide|メニュー・種目ガイド
+图文课程表|Workout guide|メニューの解説
+选课方式|Browse workouts|メニューを探す
+精选课程|Featured|おすすめ
+主题推荐|Themes|テーマ
+自定义课程|Custom|カスタム
+课程分类|Workout categories|メニューの種類
+全部|All|すべて
+器械|Equipment|器具
+力量|Strength|筋トレ
+有氧|Cardio|有酸素
+放松|Relax|ほぐす
+收藏|Favorites|お気に入り
+AniGym 次元健身房 · 二次元教练陪你运动|AniGym · Work out with an anime coach|AniGym · アニメコーチと一緒に運動
+无需注册，在浏览器里跟着中文、英文或日文口令和 2D、3D 动作示范训练。|Follow 2D and 3D demos with voice coaching in Chinese, English or Japanese. No sign-up required.|登録不要。日本語・英語・中国語の音声と2D・3Dのお手本でトレーニングできます。
+19 节居家课程|19 home workouts|19の自宅メニュー
+100 个动作图解|100 exercise guides|100種目の図解
+角色与常见问题|Characters and FAQ|キャラクター・よくある質問
+量力而行，出现疼痛或头晕请暂停练习。|Go at your own pace. Stop if you feel pain or dizziness.|無理をせず、痛みやめまいを感じたら中止してください。
+上次未完成|In progress|前回の続き
+今日推荐|Today’s pick|今日のおすすめ
+继续跟练|Resume|再開
+查看课程|View workout|詳細を見る
+结束本次|End workout|終了する
+换一节|Shuffle|別のメニュー
+相关课程|Related workouts|関連メニュー
+还没有收藏的课程。打开课程概览，点爱心就能收藏。|Tap the heart on a workout page to save it here.|メニュー詳細でハートを押すと、ここに表示されます。
+我的贴纸|My sticker|マイステッカー
+查看|View |詳細
+，强度|, level: |、強度
+多种器械|Mixed equipment|複数の器具
+自定义|Custom|カスタム
+组间休息|Rest|休憩
+设置组间休息，|Rest duration, |休憩時間、
+按课程|Default|既定
+用于所有主课的组间休息和换动作时间，拉伸不变。设置保存在此浏览器。|Sets the break between exercises and sets for every workout. Cooldowns stay the same. Saved in this browser.|全メニューの種目間・セット間の休憩に適用します。ストレッチは変わりません。このブラウザに保存されます。
+常用时长|Presets|よく使う時間
+自定义组间休息秒数|Rest time in seconds|休憩時間（秒）
+秒|s|秒
+分|min |分
+分钟|min|分
+组|sets|セット
+节|workouts|件
+次练习|plays|回練習
+已收藏|Saved|登録済み
+每次跟练完成一组后计入练习，收藏显示当前总数|Each workout counts after the first set. Favorites show the current total.|1セット終えると練習回数に加算されます。お気に入りは現在の合計です。
+请输入 5 到 180 之间的整数|Enter a whole number from 5 to 180.|5〜180の整数を入力してください。
+本次休息还剩|Rest remaining: |残り休憩
+已休够，保存后进入下一组|Rest complete. Save to start the next set.|休憩終了。保存すると次のセットが始まります。
+下次休息|Next break: |次の休憩
+本节没有剩余休息，设置对下节课生效|No breaks left. Changes apply to the next workout.|この後の休憩はありません。次のメニューから適用されます。
+（短休息会精简语音）| (Short breaks use shorter cues.)|（短い休憩では音声も短くなります）
+浏览器未能保存，仅本页有效|Couldn’t save. This change only applies to this page.|保存できませんでした。このページのみ有効です。
+请允许浏览器保存收藏|Allow browser storage to save favorites.|お気に入りの保存を許可してください。
+本机保存失败，请检查浏览器存储|Check browser storage and try again.|ブラウザの保存設定を確認してください。
+已取消收藏|Removed from favorites|お気に入りから削除しました
+已收藏，可在首页「收藏」中查看|Saved to Favorites on the home page.|ホームのお気に入りに保存しました
+收藏未同步，请检查网络后重试|Couldn’t sync. Check your connection and try again.|同期できませんでした。通信状態を確認してください。
+本节课暂无精选评论|No featured reviews yet.|まだピックアップされた感想はありません。
+返回选课|Workouts|メニューに戻る
+仅保存在当前浏览器|Saved in this browser only|このブラウザにのみ保存
+开始跟练|Start workout|トレーニング開始
+训练部位|Target areas|対象部位
+课程安排|Schedule|スケジュール
+动作|Active|運動
+休息|Rest|休憩
+动作清单|Exercises|種目一覧
+动作难度按示范时的协调、支撑和负重要求划分，实际感受会随重量和节奏变化。|Difficulty reflects the coordination, support and load shown. Your pace and weights may change how it feels.|難易度はお手本の動き、支え方、負荷が基準です。重さやペースで感じ方は変わります。
+备注|Note|メモ
+精选评论|Featured reviews|みんなの感想
+动作难度|Difficulty|難易度
+正面|Front|正面
+背面|Back|背面
+侧面|Side|側面
+推荐|Auto|おすすめ
+同时参与|Also involved|補助部位
+重点部位|Main focus|主な部位
+侧重头颈姿势，不能定点减脂。|Focuses on neck posture, not spot fat loss.|首と頭の姿勢の練習です。部分痩せはできません。
+疼痛、张口受限或卡住时请停练就医。|Stop and seek medical advice if your jaw hurts, locks or won’t open fully.|痛みや引っかかり、口の開けにくさがあれば中止し、受診してください。
+已切换教练|Coach changed|コーチを変更しました
+切换仅本次有效|Coach changed for this session|今回のみコーチを変更しました
+搭配已保存|Outfit saved|衣装を保存しました
+已换装，当前浏览器无法保存|Outfit changed. This browser couldn’t save it.|着替えましたが保存できませんでした
+已开启语音提示|Coach audio on|音声オン
+已静音|Muted|ミュート中
+换一节课？|Switch workouts?|メニューを変更しますか？
+开始新课程将替换上次未完成的进度。|Starting a new workout replaces your unfinished session.|新しいメニューを始めると前回の途中経過が消えます。
+开始新课程|Start new workout|新しく始める
+结束上次训练？|End the previous workout?|前回のトレーニングを終了しますか？
+将清除上次的暂停进度，已保存的记录不受影响。|This clears your paused session. Saved history stays intact.|中断中の進捗を消去します。保存済みの履歴は残ります。
+结束训练|End workout|終了する
+取消|Cancel|キャンセル
+保存|Save|保存
+当前浏览器中找不到这节课|Workout not found in this browser.|このブラウザにメニューが見つかりません。
+退出训练|Exit workout|トレーニングを終了
+上一步|Previous|前へ
+下一步|Next|次へ
+第一侧|First side|片側から
+换另一侧|Switch sides|反対側へ
+牙齿留缝|Keep teeth apart|歯を離す
+舌尖轻放|Rest your tongue|舌先を軽く置く
+自然呼吸|Breathe naturally|自然に呼吸
+轻触上腭|Touch the palate gently|上あごに軽く触れる
+上下牙分开|Keep teeth apart|上下の歯を離す
+准备开始|Get ready|準備
+放松呼吸|Breathe slowly|呼吸を整える
+拉伸中|Stretching|ストレッチ中
+热身中|Warming up|ウォームアップ
+跟练中|In progress|運動中
+已暂停|Paused|一時停止中
+休息一下|Take a break|ひと休み
+下一组|Next set|次のセット
+即将开始|Coming up|まもなく開始
+第一步|First up|最初の種目
+接下来|Up next|次の種目
+最后一组，放松呼吸|Last set. Keep breathing.|最後のセットです。呼吸を忘れずに。
+动画示范| demo|の動き
+已高亮|On|表示中
+高亮|Highlight|強調
+高亮发力部位|Highlight muscles: |筋肉を強調
+全身|Full body|全身
+继续|Resume|再開
+暂停|Pause|一時停止
+次呼吸|breaths|呼吸
+吸气 · 抬胸|Inhale · Lift chest|吸う・胸を開く
+呼气 · 拱背|Exhale · Round back|吐く・背中を丸める
+轻轻后移|Tuck gently|軽く引く
+停留|Hold|キープ
+慢慢回位|Release slowly|ゆっくり戻す
+动作预览|Preview|お手本
+下组示范|Next set|次のお手本
+示范|Demo|お手本
+静态保持|Hold|キープ
+剩余|Left|残り
+次|reps|回
+轮|rounds|周
+步|steps|歩
+拉伸完成，辛苦啦！|Stretch complete. Great work!|ストレッチ完了。お疲れさま！
+已结束拉伸|Stretch ended|ストレッチを終了しました
+已退出，未记录训练。|Exited without saving a workout.|記録せず終了しました。
+先逐渐放慢节奏，等呼吸平稳再拉伸。|Slow down and let your breathing settle before stretching.|少しずつペースを落とし、呼吸が整ってからストレッチしましょう。
+今天这节练完啦！|Workout complete!|トレーニング完了！
+本次训练结束|Workout ended|トレーニング終了
+已保存在本机|Saved on this device|この端末に保存済み
+当前浏览器未能保存记录|Couldn’t save in this browser|このブラウザに保存できませんでした
+用时（含休息）|Time including rest|休憩を含む時間
+完成组数|Sets completed|完了セット数
+要不要再拉伸一下？|Ready for a stretch?|ストレッチもしますか？
+开始拉伸|Start stretching|ストレッチ開始
+跳过，回首页|Skip and go home|スキップしてホームへ
+新礼物已放入道具箱|New rewards unlocked|アイテムを獲得しました
+结束拉伸？|End stretch?|ストレッチを終了しますか？
+主课成绩不受影响。|Your workout record will stay saved.|トレーニングの記録は残ります。
+继续拉伸|Resume stretch|続ける
+结束拉伸|End stretch|終了する
+暂停一下？|Taking a break?|ひと休みしますか？
+回到首页可以稍后继续，结束训练会记录已经练习的时间。|Go home to resume later, or end the workout to log your time.|ホームに戻ると後で再開できます。終了すると運動時間を記録します。
+继续训练|Resume workout|再開する
+回首页，稍后继续|Go home and resume later|ホームに戻り後で再開
+站姿舒展|Standing stretch|立ってストレッチ
+坐姿肩背与腿后侧舒展|Seated shoulder and hamstring stretch|座って肩・背中・もも裏を伸ばす
+肩颈舒展|Neck and shoulder stretch|肩・首のストレッチ
+肩背舒展|Shoulder and back stretch|肩・背中のストレッチ
+小腿和腿后侧拉伸|Calf and hamstring stretch|ふくらはぎ・もも裏のストレッチ
+靠近墙面|Near a wall|壁のそば
+保持躺姿|Stay lying down|横になったまま
+椅子和墙面|Chair and wall|椅子・壁
+练习头颈姿势，不能局部减脂。头晕或疼痛就停。|Practice neck posture. Stop if you feel dizzy or have pain.|首の姿勢を整えます。痛みやめまいを感じたら中止してください。
+疼痛、张口受限或下颌卡住，请停练并及时就医。|Stop and seek medical advice for pain, jaw locking or limited opening.|痛みやあごの引っかかり、口の開けにくさがあれば中止し、受診してください。
+铺好瑜伽垫，手腕或膝盖不适就暂停。|Set out your mat. Pause if your wrists or knees hurt.|マットを敷き、手首や膝に違和感があれば休みましょう。
+找一面稳固的墙，活动到舒服的幅度即可。|Use a sturdy wall and stay in a comfortable range.|安定した壁で無理のない範囲で動きましょう。
+用稳固、没有滚轮的椅子，后半段会起身扶椅练习。|Use a sturdy chair without wheels. Stand and hold it in the second half.|キャスターのない安定した椅子を使います。後半は立って椅子につかまります。
+备好一对哑铃，第一轮用轻重量熟悉动作。|Start with a pair of light dumbbells to learn the moves.|軽めのダンベルを2個用意し、動きに慣れましょう。
+找一面稳固的墙，检查轻阻力长弹力带有无裂口。|Use a solid wall. Check your long, light band for tears.|丈夫な壁を使い、軽い負荷の長いバンドに亀裂がないか確認します。
+在墙边备好哑铃、长弹力带和垫子。每组留两次余力。|Set up dumbbells, a band and a mat by a wall. Leave two reps in reserve.|壁際にダンベル・バンド・マットを用意し、あと2回できる余力を残します。
+清空脚边和头顶空间。不方便跳就改做侧点开合，最后一轮慢下来。|Clear space around you. Try step jacks instead of jumping. Slow down at the end.|足元と頭上を空け、跳べないときは横にステップ。最後はゆっくり。
+用能说完整句子的速度练，最后一轮逐渐放慢。|Keep a conversational pace and slow down in the final round.|会話できるペースで動き、最後は徐々にゆっくり。
+先小幅蹲起，站姿练完再上垫。|Start with shallow squats. Move to your mat after standing exercises.|浅いスクワットから始め、立ち種目の後はマットへ。
+在墙边铺好垫子，长毛巾放在垫子上。|Lay out a mat and a long towel by a wall.|壁際にマットと長いタオルを用意しましょう。
+稳固的椅子靠墙放，旁边留出铺垫的空间。|Place a sturdy chair against a wall with room for a mat nearby.|椅子を壁につけ、隣にマットを敷く場所を空けます。
+备好长毛巾和垫子。侧桥时先稳住肩膀，再抬髋。|Use a long towel and mat. Stabilize your shoulder before lifting your hips.|タオルとマットを用意。肩を安定させてから腰を上げます。
+准备好|Get ready: |準備：
+活动空间|clear some space|周囲のスペース
+热身|Warm-up|準備運動
+唤醒|Activation|活性化
+肩背|Shoulders & back|肩・背中
+舒展|Stretch|ストレッチ
+胸椎|Thoracic spine|胸椎
+仰卧|On your back|仰向け
+支撑|Support|支持
+循环|Circuit|サーキット
+减速|Slow down|減速
+间歇|Interval|インターバル
+臀部|Glutes|お尻
+侧桥|Side plank|サイドプランク
+推拉|Push & pull|押す・引く
+上背|Upper back|上背部
+髋伸|Hip extension|股関節伸展
+抗伸展|Core stability|体幹の安定
+控制|Control|コントロール
+推力|Push|プッシュ
+划船|Row|ロウ
+蹲起|Squat|スクワット
+单腿|Single leg|片脚
+活动|Mobility|可動域
+平衡|Balance|バランス
+脊柱流动|Spinal flow|背骨の動き
+调息|Breathing|呼吸
+肩胛控制|Shoulder control|肩甲骨の動き
+头颈控制|Neck control|首の動き
+舌位|Tongue position|舌の位置
+坐姿|Seated|座位
+站姿|Standing|立位
+地面|Floor|マット
+面部与颈部|Face & neck|顔・首
+肱二头肌|Biceps|上腕二頭筋
+背阔肌|Lats|広背筋
+菱形肌|Rhomboids|菱形筋
+股四头肌|Quads|大腿四頭筋
+臀大肌|Gluteus maximus|大殿筋
+三角肌后束|Rear delts|三角筋後部
+肩袖外旋肌群|Shoulder external rotators|肩の外旋筋群
+上斜方肌|Upper traps|僧帽筋上部
+三角肌前束|Front delts|三角筋前部
+三角肌中束|Side delts|三角筋中部
+三角肌|Deltoids|三角筋
+肱三头肌|Triceps|上腕三頭筋
+肱肌|Brachialis|上腕筋
+大腿后侧|Hamstrings|もも裏
+臀肌|Glutes|殿筋
+小腿后侧|Calves|ふくらはぎ
+大腿|Thighs|太もも
+肩部|Shoulders|肩
+臀中肌|Gluteus medius|中殿筋
+斜方肌中下束|Mid and lower traps|僧帽筋中下部
+臀腿|Glutes & legs|お尻・脚
+小腿|Calves|ふくらはぎ
+小腿肌群|Calves|ふくらはぎ
+大腿肌群|Thighs|太もも
+髋屈肌|Hip flexors|股関節屈筋群
+斜方肌|Traps|僧帽筋
+肩胛周围肌群|Scapular muscles|肩甲骨周辺
+髋周肌群|Hip muscles|股関節周辺
+腓肠肌|Gastrocnemius|腓腹筋
+比目鱼肌|Soleus|ヒラメ筋
+前锯肌|Serratus anterior|前鋸筋
+下斜方肌|Lower traps|僧帽筋下部
+胸大肌|Pectorals|大胸筋
+臀小肌|Gluteus minimus|小殿筋
+大腿后侧肌群|Hamstrings|もも裏
+小腿后侧腓肠肌|Gastrocnemius|腓腹筋
+踝周肌群|Ankle muscles|足首周辺
+肩袖|Rotator cuff|回旋筋腱板
+胸肌|Chest|胸筋
+大腿内侧|Inner thighs|内もも
+髋部稳定肌群|Hip stabilizers|股関節の安定筋
+腹部核心|Core|腹部・体幹
+腹斜肌|Obliques|腹斜筋
+颈部深层屈肌|Deep neck flexors|深頸屈筋群
+下颌与咬肌|Jaw & masseter|あご・咬筋
+舌与下颌|Tongue & jaw|舌・あご
+两侧咬肌|Masseters|両側の咬筋
+中斜方肌|Mid traps|僧帽筋中部
+斜方肌中部|Mid traps|僧帽筋中部
+肩胛稳定肌群|Scapular stabilizers|肩甲骨の安定筋
+大腿后侧腘绳肌|Hamstrings|ハムストリングス
+脊柱周围肌群|Spinal muscles|脊柱周辺
+膈肌|Diaphragm|横隔膜
+腹部肌群|Abs|腹筋群
+冈下肌|Infraspinatus|棘下筋
+小圆肌|Teres minor|小円筋
+上背肌群|Upper back|上背部
+腹直肌|Rectus abdominis|腹直筋
+腹部|Abs|腹部
+腹横肌|Transverse abdominis|腹横筋
+背肌|Back|背筋
+肩袖肌群|Rotator cuff|回旋筋腱板
+背伸肌|Back extensors|背筋群
+斜方肌与菱形肌|Traps & rhomboids|僧帽筋・菱形筋
+颈部|Neck|首
+胸臂|Chest & arms|胸・腕
+肩膀|Shoulders|肩
+我的课程|My workouts|マイメニュー
+每组时长|Set duration|セット時間
+组数|Sets|セット数
+秒 / 侧|s / side|秒 / 左右
+草稿暂时无法保存在本机，请检查浏览器存储空间|Draft not saved. Check browser storage.|下書きを保存できません。保存容量を確認してください。
+新建课程|New workout|新規作成
+编辑|Edit|編集
+删除|Delete|削除
+动作库|Exercises|種目一覧
+搜索动作|Search exercises|種目を検索
+搜动作、肌肉或器械|Exercise, muscle, gear|種目・筋肉・器具
+动作分类|Category|カテゴリー
+器械条件|Equipment|器具
+难度|Level|難易度
+重置|Reset|リセット
+给课程取个名字|Name your workout|メニューに名前をつける
+课程名称|Workout name|メニュー名
+草稿和课程仅保存在当前浏览器|Drafts and workouts stay in this browser.|下書きとメニューはこのブラウザだけに保存されます。
+关闭课程编排|Close builder|編集を閉じる
+添加|Add |追加
+更多动作 · 还剩|Show more · Remaining:|もっと見る・残り
+个|items|件
+没有符合条件的动作，试试其他关键词或重置筛选。|No matches. Try another search or reset filters.|種目が見つかりません。キーワードを変えるか条件をリセットしてください。
+编辑课程|Edit workout|メニュー編集
+取消编辑|Cancel|キャンセル
+清空|Clear|クリア
+保存修改|Save changes|変更を保存
+保存课程|Save workout|メニューを保存
+还没添加动作|No exercises yet|種目がありません
+上移|Move up |上へ
+下移|Move down |下へ
+移除|Remove |削除
+左右各一组|One set per side|左右各1セット
+选择动作，编排你的第一节课|Build your first workout|自分のメニューを作ろう
+点击动作添加到这里，再调整顺序、组数和时长。|Tap exercises to add them, then adjust the order, sets and duration.|種目をタップして追加し、順番・セット数・時間を調整します。
+含休息|Rest included:|休憩込み
+继续选动作|Add more|種目を追加
+编排课程|Build workout|メニュー編集
+这节课已被删除|Workout deleted|削除済みのメニューです
+练习| workout|の練習
+未能保存，请检查浏览器存储空间|Couldn’t save. Check browser storage.|保存容量を確認してください。
+更新课程？|Update workout?|メニューを更新しますか？
+这节课有未完成的跟练。保存修改会清除这次进度，保留历史记录。|Saving clears the paused session but keeps your history.|保存すると中断中の進捗は消去されます。履歴は残ります。
+替换当前草稿？|Replace draft?|下書きを置き換えますか？
+尚未保存的编排会被替换，已保存的课程不受影响。|This replaces your draft. Saved workouts stay intact.|下書きを置き換えます。保存したメニューは残ります。
+替换草稿|Replace draft|置き換える
+已添加|Added: |追加しました
+删除课程？|Delete workout?|メニューを削除しますか？
+本机的这节课和对应暂停进度会被删除，运动日历中的记录会保留。|Deletes this workout and paused progress. Calendar history will remain.|メニューと途中経過を削除します。カレンダーの履歴は残ります。
+删除课程|Delete workout|削除する
+未能删除，请稍后再试|Couldn’t delete. Try again.|削除できませんでした。もう一度お試しください。
+课程已删除|Workout deleted|削除しました
+个动作|exercises|種目
+组，主要练习|sets · Focus: |セット・対象
+训练记录|History|トレーニング履歴
+训练记录仅保存在当前浏览器。|Your history stays in this browser.|履歴はこのブラウザだけに保存されます。
+已完成|Completed|完了
+部分完成|Partial|途中
+拉伸|Stretch|ストレッチ
+还没有训练记录|No workouts yet|まだ履歴がありません
+从首页选一节喜欢的课，跟着做就好。|Choose a workout from the home page.|ホームでメニューを選んで始めましょう。
+最近|Last|直近
+次记录|entries|件
+体重走势，最低|Weight trend, low|体重の推移・最小
+千克，最高|kg, high|kg・最大
+千克|kg|kg
+保存失败，请检查浏览器存储权限或剩余空间。|Couldn’t save. Check browser permissions and storage.|保存できませんでした。ブラウザの設定と空き容量を確認してください。
+今天|Today|今日
+，运动|, workouts:|、運動
+，有体重记录|, weight logged|、体重記録あり
+上个月|Previous month|前月
+下个月|Next month|翌月
+天运动|days active|日運動
+节完成|completed|回完了
+体重记录|Weight log|体重記録
+＋ 记体重|＋ Log weight|＋ 体重を記録
+这一天还没有训练记录|No workouts on this date|この日の記録はありません
+查看训练记录|View history|履歴を見る
+最近体重|Latest weight|最新の体重
+暂无记录|No entries|記録なし
+日期|Date|日付
+记录日期|Entry date|記録日
+体重|Weight|体重
+更新|Update|更新
+每天一条，选择已有日期可以修改。|One entry per day. Select a date to edit it.|1日1件です。日付を選ぶと編集できます。
+确认删除|Confirm|削除する
+修改|Edit|編集
+昵称|Nickname|ニックネーム
+输入昵称|Enter nickname|ニックネームを入力
+修改昵称|Edit name|名前を変更
+运动日历|Calendar|運動カレンダー
+仅保存在当前浏览器。共用设备可见，清除网站数据后会丢失。|Stored in this browser. Visible on shared devices and erased when site data is cleared.|このブラウザのみで保存。共用端末では他の人にも見え、サイトデータを消すと失われます。
+我的运动档案|My profile|マイプロフィール
+已保存到本机|Saved on this device|端末に保存しました
+发型|Hair|髪型
+上衣|Top|トップス
+下装|Pants|ボトムス
+运动鞋|Shoes|シューズ
+龙角银发|Silver horns|銀髪と角
+龙翼上衣|Wings|竜の翼
+龙尾长裤|Dragon tail|竜のしっぽ
+星云紫|Nebula|星雲紫
+GPT 龙娘|GPT Dragon|GPT 竜娘
+元气闪电|Spark|スパーク
+紫色马尾|Ponytail|ポニーテール
+闪电背心|Bolt tank|タンク
+拼色长裤|Two-tone|ツートーン
+珊瑚粉|Coral|コーラル
+DeepSeek 娘|DeepSeek|DeepSeek
+蓝鲸长发|Blue waves|青いロング
+深海外套|Deep sea|深海
+鲸尾长裤|Whale tail|クジラの尾
+浪花白|Sea foam|波しぶき
+疾风闪电|Storm|ストーム
+墨紫短发|Short violet|紫ショート
+闪电短袖|Bolt tee|Tシャツ
+DeepSeek 男版|DeepSeek|DeepSeek
+黑发眼镜|Glasses|黒髪メガネ
+蓝色西装|Blue suit|青いスーツ
+蓝色西裤|Blue pants|青いパンツ
+黑皮鞋|Leather|革靴
+GPT 龙骑|GPT Rider|GPT 竜騎士
+整套换装|Outfits|コーデ一式
+自由搭配|Mix and match|自由に組み合わせる
+保存搭配|Save outfit|衣装を保存
+试穿效果| preview|の試着
+发饰|Hair accessory|髪飾り
+贴纸|Sticker|ステッカー
+拍立得|Snapshot|写真
+启程星星|Starter star|はじまりの星
+完成任意一组动作|Finish one set|1セット完了
+舒展小猫|Stretchy cat|のび猫
+完成 2 组坐姿夹背|2 sets of seated shoulder blade squeezes|肩甲骨寄せを2セット
+第一张合影|First photo|初めての写真
+完整跟完任意一节课|Finish a workout|メニューを1つ完了
+好梦月牙|Sweet dreams|三日月
+完成 1 组仰卧收下巴|1 set of supine chin tucks|仰向けであご引き1セット
+樱花发卡|Cherry blossom|桜のピン
+完成 2 组双脚臀桥|2 sets of glute bridges|ヒップリフト2セット
+月色晚安|Moonlight|月明かり
+完整跟完睡前肩颈放松|Finish the bedtime stretch|寝る前のストレッチを完了
+踏风小鞋|Wind shoes|風の靴
+累计完成 3 组原地踏步|3 sets of marching in place|足踏みを計3セット
+海风练习日|Sea breeze|海風
+完整跟完低冲击全身有氧|Finish low-impact cardio|全身有酸素運動を完了
+元气桃子|Peach power|元気な桃
+完成 2 组徒手深蹲|2 sets of bodyweight squats|自重スクワット2セット
+闪电能量|Lightning|稲妻
+完成 2 组靠墙俯卧撑|2 sets of wall push-ups|壁腕立て伏せ2セット
+春日限定|Spring|春限定
+完整跟完 3 种不同课程|Finish 3 different workouts|3種類のメニューを完了
+小小冠军|Champion|チャンピオン
+累计完整跟练 5 节课|Finish 5 workouts|計5回メニューを完了
+解锁了|Unlocked|獲得
+使用中|In use|使用中
+新|New|新着
+已经收集|Collected|収集済み
+按跟练计时解锁 · 保存在当前浏览器|Earned through workouts · Saved in this browser|トレーニングで獲得・このブラウザに保存
+已解锁|Unlocked|獲得済み
+。贴上后，拍立得和首页都会带上它。|. Stickers appear on snapshots and the home page.|。ステッカーは写真とホームに表示されます。
+。给教练戴上，跟练时也能看见。|. Your coach can wear this during workouts.|。コーチに着けると運動中にも表示されます。
+。在道具箱选一张贴纸，可以装饰你的拍立得。|. Choose a sticker to decorate your snapshot.|。ステッカーで写真を飾れます。
+跟练|Train|練習
+保存拍立得|Save snapshot|写真を保存
+取下|Remove|外す
+贴上贴纸|Apply sticker|ステッカーを貼る
+给教练戴上|Equip|着ける
+回到道具箱|Back to rewards|アイテムに戻る
+已经戴好啦|Equipped|着けました
+已经贴好啦|Sticker applied|貼りました
+已取下|Removed|外しました
+保存失败，请稍后再试|Couldn’t save. Try again.|保存できませんでした。もう一度お試しください。
+3D 示范，拖动旋转，双指或滚轮缩放|3D demo. Drag to rotate and pinch or scroll to zoom.|3D見本。ドラッグで回転、ピンチかホイールで拡大縮小
+示范模式|Demo mode|表示モード
+视角|Camera|視点
+加载 3D 中 · 2D 继续播放|Loading 3D · 2D continues|3Dを読み込み中・2D再生中
+3D 暂时不可用，已继续用 2D 示范|3D unavailable. Continuing in 2D.|3Dを読み込めないため2Dで続けます
+更多示范|More demos|その他のお手本
+另一侧|Other side|反対側
+动作示范|Demo|お手本
+播放|Play|再生
+附加示范|Extra demo|追加のお手本
+如有疼痛或卡住，请停止并就医。|Stop and seek medical advice if you feel pain or locking.|痛みや引っかかりがあれば中止し、受診してください。
+无法加载 3D。请刷新重试，或返回课程使用 2D 示范。|Couldn’t load 3D. Reload or go back for 2D demos.|3Dを読み込めません。再読み込みするか、メニューの2Dをご利用ください。
+双臂弯举|Two-arm curl|両腕カール
+站姿提踵|Standing calf raise|立位のかかと上げ
+站姿夹背|Standing scapular squeeze|立位の肩甲骨寄せ
+手臂侧平举|Lateral raise|腕の横上げ
+从斜侧看前臂靠近上臂的过程。暂停后可以放大观察肘的位置。|Use an angled view to watch the forearm curl. Pause and zoom in on the elbow.|斜めから腕の曲がり方を見て、一時停止で肘を拡大しましょう。
+从背面观察小腿后侧的高亮区域，转到侧面看脚跟的升降。|View the highlighted calves from behind and heel movement from the side.|後ろからふくらはぎ、横からかかとの上下を確認します。
+从背面观察肩胛之间的区域，转到侧面看手肘向后移动。|Look between the shoulder blades from behind. Turn sideways to follow the elbows.|後ろから肩甲骨の間、横から肘の動きを見ます。
+正面观察双臂抬起的高度，斜侧面看肩膀外侧的发力区域。|Check arm height from the front and shoulder engagement from an angle.|正面から腕の高さ、斜めから肩の外側を確認します。
+屈肘|Curl|曲げる
+放下|Lower|下ろす
+提起|Lift|上げる
+回落|Lower|下ろす
+向后收|Squeeze|寄せる
+还原|Release|戻す
+抬臂|Raise|上げる
+← 返回课程|← Workouts|← メニューへ
+3D 试验版|3D beta|3Dベータ
+肌群高亮|Muscles|筋肉を強調
+3D 训练示范。拖动或用方向键旋转，滚轮缩放|3D demo. Drag or use the arrow keys to rotate. Scroll to zoom.|3D見本。ドラッグまたは矢印キーで回転、ホイールで拡大縮小
+正在准备教练模型…|Loading coach…|コーチを読み込み中…
+放大|Zoom in|拡大
+缩小|Zoom out|縮小
+还原视角|Reset view|視点を戻す
+单次动作进度|Exercise progress|動作の進捗
+动作拆解|Exercise breakdown|動きの解説
+选择动作|Choose exercise|種目を選択
+换边|Switch sides|反対側
+拖动模型旋转，双指或滚轮缩放。暂停后拖动进度条，逐段观察动作。|Drag to rotate. Pinch or scroll to zoom. Pause and scrub to study the movement.|ドラッグで回転、ピンチかホイールで拡大縮小。停止してバーを動かすと動きを確認できます。
+动作图解|Exercise guides|種目ガイド
+色块示意目标肌群，亮度随动作阶段变化，不代表实测肌肉活动。|Highlights illustrate target muscles, not measured activity.|色は対象筋の目安で、実測値ではありません。
+模型与许可|Models and licenses|モデルとライセンス
+基于 pixiv 的|Adapted from pixiv’s|pixivの
+与|and|と
+（CC0）改制 ·| (CC0) ·|（CC0）を改変 ·

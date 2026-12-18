@@ -1,3 +1,4 @@
+import {t,pick,lang,list,muscleText} from './i18n.js'
 import {movements,movement} from './movements.js'
 import {define} from './courses.js'
 import {names} from './muscles.js'
@@ -36,7 +37,13 @@ export const library=movements.map(m=>{
 const indexed=new Map(library.map(m=>[m.id,m]))
 export function findMoves({query='',tag='',part='',gear='',level=''}){
  const terms=query.trim().split(/\s+/).map(normalize)
- return library.filter(m=>(!tag||m.tags.includes(tag))&&(!part||m.parts.includes(part))&&(!gear||m.gear.includes(gear))&&(!level||m.difficulty===level)&&terms.every(term=>m.search.includes(term)))
+ const matches=m=>{
+  if(!query||lang==='zh')return terms.every(term=>m.search.includes(term))
+  const labels=[t(m.name),muscleText(m.muscle),t(m.difficulty),...m.tags.map(t),...m.parts.map(t),...m.gear.map(t)]
+  const words=normalize(labels.join(' '))
+  return terms.every(term=>m.search.includes(term)||words.includes(term))
+ }
+ return library.filter(m=>(!tag||m.tags.includes(tag))&&(!part||m.parts.includes(part))&&(!gear||m.gear.includes(gear))&&(!level||m.difficulty===level)&&matches(m))
 }
 // Only whole repetitions. Match both sides before ending a timed set.
 export function durations(id){
@@ -85,9 +92,9 @@ export function compile(recipe){
   return Array.from({length:both?sets:1},()=>({id,sec,sets:both?2:sets,restSec:15,nextRestSec:15}))
  })
  const level=levels[Math.max(...moves.map(m=>levels.indexOf(m.difficulty)))]
- const targets=[...new Set(moves.map(m=>m.part))].join('、')
- const course=define(id,name.trim()||moves[0].name+'练习','自定义',level,equipment.join('、')||'无器械','peach',null,'',items)
- course.desc=rows.length+' 个动作 · '+course.count+' 组，主要练习'+targets+'。'
+ const targets=list([...new Set(moves.map(m=>m.part))])
+ const course=define(id,name.trim()||t(moves[0].name)+t('练习'),'自定义',level,equipment.join('、')||'无器械','peach',null,'',items)
+ course.desc=rows.length+' '+t('个动作')+' · '+course.count+' '+t('组，主要练习')+targets+pick('。','.','。')
  course.custom=true
  course.cooldown=moves.every(m=>m.gear.includes('椅子'))?'seated':moves.some(m=>m.gear.includes('垫子'))?'mat':'standing'
  if(moves.some(m=>m.group==='jaw'))course.note='疼痛、张口受限或卡住时请停练就医。'
@@ -99,5 +106,5 @@ export function localCourse(id){
  return r&&compile(r)
 }
 export function recordTitle(row,getCourse){
- return escapeText(isLocal(row.id)?row.title||getCourse(row.id)?.title||'自定义课程':getCourse(row.id).title)
+ return escapeText(isLocal(row.id)?row.title||getCourse(row.id)?.title||t('自定义课程'):t(getCourse(row.id).title))
 }

@@ -1,3 +1,4 @@
+import {lang as language} from './i18n.js'
 import {phrases} from './lines.js'
 import {clips as femaleClips} from './clips.js'
 import {maleClips} from './male-clips.js'
@@ -5,15 +6,7 @@ import {gear} from './gear.js'
 import {translations} from './i18n-lines.js'
 import {voicePacks} from './i18n-clips.js'
 const locales={zh:'zh-CN',en:'en-US',ja:'ja-JP'}
-let language='zh'
 export const voiceLanguage=()=>language
-export function setVoiceLanguage(lang){
- if(!Object.hasOwn(locales,lang)||lang===language)return
- silence()
- language=lang
- banks.clear()
- requests.clear()
-}
 const messages=()=>language==='zh'?phrases:translations[language]
 const selected=()=>language==='zh'?(gear().male?maleClips:femaleClips):voicePacks[language][gear().male?'male':'female']
 const pack=k=>(language==='zh'?'':language+'-')+(gear().male?'male-':'')+k

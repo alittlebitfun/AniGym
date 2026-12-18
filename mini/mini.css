@@ -186,7 +186,42 @@ svg.star,.cover>svg,[data-coach]>svg,svg.mannequin,svg#motion,
 .start-guide h1{font-size:24px}
 .start-guide>a{margin:10px 16px 0 0}
 @media(max-width:660px){.guideBar{gap:14px;font-size:12px}.detailGuide{justify-content:center}}
-.voicePicker{display:flex;align-items:center;gap:14px;margin:14px 0 4px;font-size:14px;font-weight:600;color:#524766}
-.voicePicker select{font:inherit;padding:8px 12px;background:white;color:#483d5e;border:1px solid #dfd8e9;border-radius:12px;min-height:40px;cursor:pointer}
-.pickCoach .voicePicker{justify-content:space-between}
-@media(max-width:660px){.voicePicker{justify-content:center}}
+.languagePicker{display:flex;align-items:center;gap:14px;margin:14px 0 4px;font-size:14px;font-weight:600;color:#524766}
+.languagePicker select{font:inherit;padding:8px 12px;background:white;color:#483d5e;border:1px solid #dfd8e9;border-radius:12px;min-height:40px;cursor:pointer}
+.pickCoach .languagePicker{justify-content:space-between}
+@media(max-width:660px){.languagePicker{justify-content:center}}
+.languagePicker{justify-content:space-between;font-size:16px}
+#languageHelp{margin-top:5px;font-size:13px;color:var(--muted)}
+html:not(:lang(zh)) :is(.copy h1,.card-info h3,.coach h2,.top strong,.introCopy h1,.themeCopy h3){overflow-wrap:anywhere;letter-spacing:normal;white-space:normal;text-wrap:balance}
+html:not(:lang(zh)) .copy{width:54%}
+html:not(:lang(zh)) .copy h1{max-width:100%;font-size:clamp(24px,3.1vw,42px);line-height:1.1}
+html:not(:lang(zh)) .copy .desc{font-size:14px}
+html:not(:lang(zh)) :is(.card-info .facts,.tabs,.selector,.courseCounts){flex-wrap:wrap;white-space:normal}
+html:not(:lang(zh)) .card-info>div{min-width:0}
+html:not(:lang(zh)) .copy .meta{flex-wrap:wrap;margin:13px 0 18px}
+html:not(:lang(zh)) .copy .meta span{white-space:normal}
+html:not(:lang(zh)) :is(.repMeter,.focus){max-width:94%;font-size:12px}
+html:not(:lang(zh)) .coach .tip{line-height:1.45}
+html:not(:lang(zh)) .librarySwitch{gap:15px}
+@media(max-width:900px){
+ html:not(:lang(zh)) .copy .desc{display:none}
+ html:not(:lang(zh)) .cta .primary{padding:12px 15px}
+ html:not(:lang(zh)) .copy .meta span:last-child{display:none}
+}
+@media(max-width:660px){
+ html:not(:lang(zh)) .hero:not([hidden]){height:auto;min-height:275px;display:flex;align-items:center}
+ html:not(:lang(zh)) .hero .copy{position:relative;top:auto;left:auto;transform:none;width:50%;max-width:50%;margin:19px 0 16px 5%}
+ html:not(:lang(zh)) .copy h1{width:100%;font-size:clamp(18px,5vw,27px)}
+ html:not(:lang(zh)) .librarySwitch{gap:10px}
+ html:not(:lang(zh)) .librarySwitch button{font-size:clamp(13px,3.6vw,16px)}
+ html:not(:lang(zh)) .card-info .play,html:not(:lang(zh)) .brand em{display:none}
+ html:not(:lang(zh)) .tabs button{font-size:12px;padding:6px 8px}
+ html:not(:lang(zh)) .top{flex-wrap:wrap;padding:9px 0;gap:6px}
+ html:not(:lang(zh)) .top strong{font-size:13px}
+ html:not(:lang(zh)) .phase{font-size:12px;max-width:61%}
+ html:not(:lang(zh)) .coach h2{font-size:19px}
+ html:not(:lang(zh)) .hero .meta{gap:5px;font-size:11px}
+ html:not(:lang(zh)) .hero .cta button{font-size:13px;padding:8px}
+ html:not(:lang(zh)) .hero .courseCounts{font-size:10px;gap:4px}
+}
+@media(max-width:380px){html:not(:lang(zh)) .courseHeading{flex-wrap:wrap}}

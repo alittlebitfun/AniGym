@@ -1,3 +1,4 @@
+import {t,pick,locale,lang,courseTitle,gearText,muscleText,phaseText,setLanguage} from './i18n.js'
 import {composer} from './composer.js'
 import {localCourse,isLocal,escapeText,recordTitle} from './custom.js'
 import {movements} from './movements.js'
@@ -8,7 +9,7 @@ import {showProfile} from './profile.js'
 import {entry,showGear,settings} from './gear.js'
 import * as bag from './gifts.js'
 import {coach,progress} from './coaching.js'
-import {voiceLanguage,setVoiceLanguage,prime,enableAudio,warm,chime,play,duration,silence as hush} from './voice.js'
+import {prime,enableAudio,warm,chime,play,duration,silence as hush} from './voice.js'
 import {courses,themes,suggestedCourse,group,stretchFor,resumeFor,withRest,retimeRest} from './courses.js'
 import {bounds,frame,heroBody,horizon,thumb} from './art.js'
 const $=s=>document.querySelector(s)
@@ -33,27 +34,20 @@ const get=(k,def)=>{try{return JSON.parse(localStorage.getItem('ogMini.'+k))??de
 function put(k,x){try{localStorage.setItem('ogMini.'+k,JSON.stringify(x));return true}catch{return false}}
 let resultRecord=null
 let sound=get('voice',true),focus=get('highlight',false),selected=0,filter='全部',session=null,timer,raf,lock,msgTimer,viewed
-const pageURL=new URL(location.href)
-const requested=pageURL.searchParams.get('voice')
-setVoiceLanguage(get('voiceLang','zh'))
-if(['zh','en','ja'].includes(requested)){
- setVoiceLanguage(requested)
- put('voiceLang',requested)
- pageURL.searchParams.delete('voice')
- history.replaceState(history.state,'',pageURL)
-}
-function voicePicker(){
- const row=document.createElement('label')
- row.className='voicePicker'
- row.innerHTML=`<span>跟练语音 · Voice</span><select aria-label="跟练语音 / Audio / 音声"><option value="zh">中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select>`
- const select=row.querySelector('select')
- select.value=voiceLanguage()
+function showSettings(){
+ settings(modal,pop,saved=>{hush();home();if(sound)prime();toast(saved?t('已切换教练'):t('切换仅本次有效'))})
+ const select=pop.querySelector('[data-language]')
+ select.value=lang
  select.onchange=()=>{
-  setVoiceLanguage(select.value)
-  put('voiceLang',select.value)
+  if(lang===select.value)return
+  hush()
+  setLanguage(select.value)
+  pop.close()
+  home()
+  showSettings()
+  pop.querySelector('[data-language]').focus()
   if(sound){enableAudio();speak('voice')}
  }
- return row
 }
 const viewFromURL=()=>{
  const v=new URLSearchParams(location.search).get('view')
@@ -71,13 +65,13 @@ bag.init(getLog())
 if(sound)prime()
 const fmt=s=>[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')
 function toast(text){$('#toast').textContent=text;clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('#toast').textContent='',2700)}
-function soundButton(){return `<button class="voice" aria-label="${sound?'关闭':'开启'}语音提示" title="${sound?'关闭':'开启'}语音提示" data-op="sound">${icon(sound?'sound':'mute',22)}</button>`}
+function soundButton(){return `<button class="voice" aria-label="${sound?t('关闭语音提示'):t('开启语音提示')}" title="${sound?t('关闭语音提示'):t('开启语音提示')}" data-op="sound">${icon(sound?'sound':'mute',22)}</button>`}
 function bagButton(){
- return '<button aria-label="道具箱" data-op="bag" class="bagButton"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#93382a" stroke-width="1.65" stroke-linejoin="round"><path d="M12 9C2 9 5 0 10 4L14 9L18 4C23 0 26 9 16 9" stroke="#e45e37" stroke-width="2.5"/><rect x="4" y="11" width="20" height="14" rx="3" fill="#ff8656"/><rect x="2" y="9" width="24" height="6" rx="2" fill="#ffb263"/><path d="M11 9h6v16h-6z" fill="#fff1b6"/></svg><span>道具箱</span>'+(bag.unseen()?'<i></i>':'')+'</button>'
+ return `<button aria-label="${t('道具箱')}" data-op="bag" class="bagButton"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#93382a" stroke-width="1.65" stroke-linejoin="round"><path d="M12 9C2 9 5 0 10 4L14 9L18 4C23 0 26 9 16 9" stroke="#e45e37" stroke-width="2.5"/><rect x="4" y="11" width="20" height="14" rx="3" fill="#ff8656"/><rect x="2" y="9" width="24" height="6" rx="2" fill="#ffb263"/><path d="M11 9h6v16h-6z" fill="#fff1b6"/></svg><span>${t('道具箱')}</span>`+(bag.unseen()?'<i></i>':'')+'</button>'
 }
 function showBag(){
  if(pop.open)pop.close()
- modal('道具箱',bag.gallery(),'collection')
+ modal(t('道具箱'),bag.gallery(),'collection')
  pop.scrollTop=0
 }
 function inspect(id){
@@ -85,7 +79,7 @@ function inspect(id){
  if(!g)return
  viewed=g;bag.mark(g)
  if(pop.open)pop.close()
- modal(g.name,bag.detail(g),'item')
+ modal(t(g.name),bag.detail(g),'item')
  pop.scrollTop=0
  const btn=$('.bagButton')
  if(btn)btn.outerHTML=bagButton()
@@ -97,7 +91,7 @@ function claim(ids){
  const g=bag.item(ids[0])
  const tip=$('.drop')
  if(!tip)return
- tip.innerHTML=bag.art(g)+'<span>解锁了 <b>'+g.name+'</b></span>'
+ tip.innerHTML=bag.art(g)+`<span>${t('解锁了')} <b>`+t(g.name)+'</b></span>'
  tip.hidden=false
  clearTimeout(s.hide)
  s.hide=setTimeout(()=>tip.hidden=true,2800)
@@ -109,10 +103,11 @@ if(!validRest(restSeconds))restSeconds=null
 const planned=c=>withRest(c,restSeconds)
 const courseTime=c=>{
  const sec=planned(c).total
- return sec%60?Math.floor(sec/60)+'分'+sec%60+'秒':sec/60+' 分钟'
+ if(lang==='en')return sec%60?Math.floor(sec/60)+'m '+sec%60+'s':sec/60+' min'
+ return sec%60?Math.floor(sec/60)+t('分')+sec%60+t('秒'):sec/60+` ${t('分钟')}`
 }
 function restButton(){
- return `<button class="restButton" data-op="restSettings" aria-haspopup="dialog" aria-label="设置组间休息，${restSeconds==null?'按课程':restSeconds+' 秒'}">${icon('clock',16)}<span>组间休息${restSeconds==null?'':' '+restSeconds+'秒'}</span></button>`
+ return `<button class="restButton" data-op="restSettings" aria-haspopup="dialog" aria-label="${t('设置组间休息，')}${restSeconds==null?t('按课程'):restSeconds+` ${t('秒')}`}">${icon('clock',16)}<span>${t('组间休息')}${restSeconds==null?'':' '+restSeconds+t('秒')}</span></button>`
 }
 function savedProgress(){
  const saved=resumeFor(get('resume',null))
@@ -129,28 +124,28 @@ function restSettings(){
  const old=s?.step.rest?s.step.sec:null
  const left=s?.ready?s.firstLeft:s?.left
  let draft=restSeconds
- modal('组间休息',`<p>用于所有主课的组间休息和换动作时间，拉伸不变。设置保存在此浏览器。</p>
+ modal(t('组间休息'),`<p>${t('用于所有主课的组间休息和换动作时间，拉伸不变。设置保存在此浏览器。')}</p>
  <form id="restForm">
- <div class="restOptions" role="group" aria-label="常用时长">${restPresets.map(n=>`<button type="button" data-seconds="${n??''}">${n==null?'按课程':n+' 秒'}</button>`).join('')}</div>
- <label class="customRest">自定义<input type="number" name="seconds" inputmode="numeric" min="5" max="180" step="1" placeholder="5–180" aria-label="自定义组间休息秒数">秒</label>
+ <div class="restOptions" role="group" aria-label="${t('常用时长')}">${restPresets.map(n=>`<button type="button" data-seconds="${n??''}">${n==null?t('按课程'):n+` ${t('秒')}`}</button>`).join('')}</div>
+ <label class="customRest">${t('自定义')}<input type="number" name="seconds" inputmode="numeric" min="5" max="180" step="1" placeholder="5–180" aria-label="${t('自定义组间休息秒数')}">${t('秒')}</label>
  <div class="restSummary" aria-live="polite"></div>
- <button class="primary" type="submit">保存</button></form>`,'restDialog')
+ <button class="primary" type="submit">${t('保存')}</button></form>`,'restDialog')
  const form=$('#restForm'),input=form.elements.seconds,summary=$('.restSummary')
  function preview(){
   const valid=draft===null||validRest(draft)
   for(const b of form.querySelectorAll('[data-seconds]'))b.setAttribute('aria-pressed',String(b.dataset.seconds===(draft==null?'':String(draft))))
   form.querySelector('[type=submit]').disabled=!valid
-  if(!valid){summary.textContent='请输入 5 到 180 之间的整数';return}
-  if(!base){summary.textContent='自定义课程 · 组间休息 '+(draft??15)+' 秒';return}
+  if(!valid){summary.textContent=t('请输入 5 到 180 之间的整数');return}
+  if(!base){summary.textContent=`${t('自定义课程')} · ${t('组间休息')} `+(draft??15)+` ${t('秒')}`;return}
   const plan=withRest(base,draft)
   if(old!=null){
    const after=retimeRest(plan,s.index,left,old)
-   summary.textContent=after.index===s.index?'本次休息还剩 '+Math.ceil(after.left)+' 秒':'已休够，保存后进入下一组'
+   summary.textContent=after.index===s.index?`${t('本次休息还剩')} `+Math.ceil(after.left)+` ${t('秒')}`:t('已休够，保存后进入下一组')
   }else if(s){
    const next=plan.steps.slice(s.index+1).find(x=>x.rest)
-   summary.textContent=next?'下次休息 '+next.sec+' 秒':'本节没有剩余休息，设置对下节课生效'
-  }else summary.textContent=base.title+' · '+fmt(plan.total)
-  if(draft!=null&&draft<15)summary.textContent+='（短休息会精简语音）'
+   summary.textContent=next?`${t('下次休息')} `+next.sec+` ${t('秒')}`:t('本节没有剩余休息，设置对下节课生效')
+  }else summary.textContent=courseTitle(base)+' · '+fmt(plan.total)
+  if(draft!=null&&draft<15)summary.textContent+=t('（短休息会精简语音）')
  }
  form.onclick=e=>{
   const b=e.target.closest('[data-seconds]')
@@ -188,7 +183,7 @@ function restSettings(){
    }
    updateCoach();clock();paint();persist()
   }
-  if(!saved)toast('浏览器未能保存，仅本页有效')
+  if(!saved)toast(t('浏览器未能保存，仅本页有效'))
  }
 }
 let detail=null,editor=null
@@ -213,20 +208,14 @@ function openCourse(c,push=true){
  const saved=savedProgress()
  const resume=saved?.id===c.id&&Date.now()-saved.ts<86400000
  app.innerHTML=overview(planned(c),{grade,icon,courseTime,fmt,resume,restButton})
- const picker=voicePicker()
- app.querySelector('.overviewActions')?.after(picker)
  if(!c.custom && courses.some(o=>o.id===c.id)){
-  const slug='workouts/'+c.id.toLowerCase()+'/'
   const links=document.createElement('div')
   links.className='guideBar detailGuide'
-  for(const [lang,text] of [['zh','图文课程表'],['en','English'],['ja','日本語']]){
-   const a=document.createElement('a')
-   a.href='/mini/guide/'+lang+'/'+slug
-   a.lang=lang
-   a.textContent=text
-   links.append(a)
-  }
-  picker.after(links)
+  const a=document.createElement('a')
+  a.href='/mini/guide/'+lang+'/workouts/'+c.id.toLowerCase()+'/'
+  a.textContent=t('图文课程表')
+  links.append(a)
+  app.querySelector('.overviewActions')?.after(links)
  }
  window.scrollTo(0,0)
  refresh()
@@ -244,28 +233,28 @@ function home(){
  clearDetail()
  refresh()
  cancelAnimationFrame(raf)
- app.innerHTML=`<header><div class="wrap between"><a class="brand" href="/mini/"><img src="/mini/mark.svg" alt=""><b>AniGym</b><em>次元健身房</em></a><nav class="flex">${entry}${bagButton()}${soundButton()}<button aria-label="用户档案" title="用户档案" data-op="profile">${icon('profile',22)}<span class="history-label">用户档案</span></button><button aria-label="设置" title="设置" data-op="settings">${icon('settings',21)}</button><i class="divider"></i><a class="repoLink" href="https://github.com/alittlebitfun/AniGym" target="_blank" rel="noopener noreferrer" aria-label="AniGym GitHub 开源仓库（新标签页打开）" title="在 GitHub 查看 AniGym 源代码">GitHub ${icon('link',16)}</a></nav></div></header>
- <main class="wrap"><div class="guideBar"><a href="/mini/guide/zh/">课程与动作指南</a><a href="/mini/guide/en/" lang="en">English</a><a href="/mini/guide/ja/" lang="ja">日本語</a></div><section class="hero"></section><div class="selector between"><div class="courseHeading flex"><div class="librarySwitch flex" role="group" aria-label="选课方式"><button data-library="featured" aria-controls="courseGrid">精选课程</button><button data-library="themes" aria-controls="courseGrid">主题推荐</button><button data-library="custom" aria-controls="courseGrid">自定义课程</button></div>${restButton()}</div><div class="tabs flex" role="group" aria-label="课程分类">${['全部','进阶','器械','力量','有氧','放松','收藏'].map(k=>`<button data-filter="${k}">${k}</button>`).join('')}</div></div><div class="grid" id="courseGrid"></div><footer><div class="learnMore"><strong>AniGym 次元健身房 · 二次元教练陪你运动</strong><p>无需注册，在浏览器里跟着中文、英文或日文口令和 2D、3D 动作示范训练。</p><a href="/mini/guide/zh/#workouts">19 节居家课程</a> · <a href="/mini/guide/zh/#moves">100 个动作图解</a> · <a href="/mini/guide/zh/#faq">角色与常见问题</a></div>量力而行，出现疼痛或头晕请暂停练习。</footer></main>`
+ app.innerHTML=`<header><div class="wrap between"><a class="brand" href="/mini/"><img src="/mini/mark.svg" alt=""><b>AniGym</b><em>${t('次元健身房')}</em></a><nav class="flex">${entry()}${bagButton()}${soundButton()}<button aria-label="${t('用户档案')}" title="${t('用户档案')}" data-op="profile">${icon('profile',22)}<span class="history-label">${t('用户档案')}</span></button><button aria-label="${t('设置')}" title="${t('设置')}" data-op="settings">${icon('settings',21)}</button><i class="divider"></i><a class="repoLink" href="https://github.com/alittlebitfun/AniGym" target="_blank" rel="noopener noreferrer" aria-label="${t('AniGym GitHub 开源仓库（新标签页打开）')}" title="${t('在 GitHub 查看 AniGym 源代码')}">GitHub ${icon('link',16)}</a></nav></div></header>
+ <main class="wrap"><div class="guideBar"><a href="/mini/guide/${lang}/">${t('课程与动作指南')}</a></div><section class="hero"></section><div class="selector between"><div class="courseHeading flex"><div class="librarySwitch flex" role="group" aria-label="${t('选课方式')}"><button data-library="featured" aria-controls="courseGrid">${t('精选课程')}</button><button data-library="themes" aria-controls="courseGrid">${t('主题推荐')}</button><button data-library="custom" aria-controls="courseGrid">${t('自定义课程')}</button></div>${restButton()}</div><div class="tabs flex" role="group" aria-label="${t('课程分类')}">${['全部','进阶','器械','力量','有氧','放松','收藏'].map(k=>`<button data-filter="${k}">${t(k)}</button>`).join('')}</div></div><div class="grid" id="courseGrid"></div><footer><div class="learnMore"><strong>${t('AniGym 次元健身房 · 二次元教练陪你运动')}</strong><p>${t('无需注册，在浏览器里跟着中文、英文或日文口令和 2D、3D 动作示范训练。')}</p><a href="/mini/guide/${lang}/#workouts">${t('19 节居家课程')}</a> · <a href="/mini/guide/${lang}/#moves">${t('100 个动作图解')}</a> · <a href="/mini/guide/${lang}/#faq">${t('角色与常见问题')}</a></div>${t('量力而行，出现疼痛或头晕请暂停练习。')}</footer></main>`
  showHero();grid()
 }
 function grade(c){
- return '<span class="grade '+(c.level==='进阶'?'hard':c.level==='适中'?'medium':'easy')+'">'+icon('level',14)+c.level+'</span>'
+ return '<span class="grade '+(c.level==='进阶'?'hard':c.level==='适中'?'medium':'easy')+'">'+icon('level',14)+t(c.level)+'</span>'
 }
 function themeCard(c){
  const label=courseTime(c)
  const related=c.related.map(id=>{
   const other=getCourse(id)
-  return `<button class="relatedCourse" data-course="${id}" aria-label="查看${other.title}，${courseTime(other)}，强度${other.level}，${other.gear}"><b>${other.title}<small>${other.level} · ${other.gear}</small></b><span>${courseTime(other)}</span>${icon('play',13)}</button>`
+  return `<button class="relatedCourse" data-course="${id}" aria-label="${t('查看')} ${t(other.title)} · ${courseTime(other)} · ${t(other.level)} · ${t(other.gear)}"><b>${t(other.title)}<small>${t(other.level)} · ${t(other.gear)}</small></b><span>${courseTime(other)}</span>${icon('play',13)}</button>`
  }).join('')
- return `<article class="themeCard" id="theme-${c.id}" data-theme="${c.id}" aria-label="${c.title}">
-  <button class="themeMain" data-course="${c.id}" aria-describedby="theme-desc-${c.id}" aria-label="查看${c.title}，${label}，强度${c.level}，${c.gear}">
+ return `<article class="themeCard" id="theme-${c.id}" data-theme="${c.id}" aria-label="${courseTitle(c)}">
+  <button class="themeMain" data-course="${c.id}" aria-describedby="theme-desc-${c.id}" aria-label="${t('查看')} ${courseTitle(c)} · ${label} · ${t(c.level)} · ${gearText(c.gear)}">
    <div class="cover">${thumb(c)}<span class="badge flex">${icon('clock',14)}${label}</span></div>
    <div class="themeCopy">
-    <div class="between"><h3>${c.title}</h3><span class="play">${icon('play',16)}</span></div>
-    <p id="theme-desc-${c.id}">${c.desc}${c.note||''}</p><div class="facts flex">${grade(c)}${c.gear}</div>${counters(c.id)}
+    <div class="between"><h3>${courseTitle(c)}</h3><span class="play">${icon('play',16)}</span></div>
+    <p id="theme-desc-${c.id}">${t(c.desc)}${t(c.note)||''}</p><div class="facts flex">${grade(c)}${gearText(c.gear)}</div>${counters(c.id)}
    </div>
   </button>
-  <details class="related" ${matchMedia('(min-width: 821px)').matches?' open':''}><summary>相关课程 · ${c.related.length} 节 <i></i></summary>${related}</details>
+  <details class="related" ${matchMedia('(min-width: 821px)').matches?' open':''}><summary>${t('相关课程')} · ${c.related.length} ${t('节')} <i></i></summary>${related}</details>
  </article>`
 }
 function grid(){
@@ -291,8 +280,8 @@ function grid(){
   return
  }
  const visible=courses.filter((c,i)=>filter==='收藏'?liked(c.id):!c.related&&(filter==='全部'?i!==selected:filter==='器械'?/哑铃|弹力带/.test(c.gear):filter==='进阶'?c.level==='进阶':c.type===filter))
- $('.grid').innerHTML=visible.map(c=>`<button class="card" data-course="${c.id}" aria-label="查看${c.title}，${courseTime(c)}，强度${c.level}"><div class="cover">${thumb(c)}<span class="badge flex">${icon('clock',14)}${courseTime(c)}</span></div><div class="card-info between"><div><h3 class="${c.title.length>8?'long-title':''}">${c.title}</h3><div class="facts flex">${grade(c)}${c.gear}</div>${counters(c.id)}</div><span class="play">${icon('play',16)}</span></div></button>`).join('')
- if(!visible.length)area.innerHTML='<p class="emptySaved">还没有收藏的课程。打开课程概览，点爱心就能收藏。</p>'
+ $('.grid').innerHTML=visible.map(c=>`<button class="card" data-course="${c.id}" aria-label="${t('查看')} ${courseTitle(c)} · ${courseTime(c)} · ${t(c.level)}"><div class="cover">${thumb(c)}<span class="badge flex">${icon('clock',14)}${courseTime(c)}</span></div><div class="card-info between"><div><h3 class="${courseTitle(c).length>8?'long-title':''}">${courseTitle(c)}</h3><div class="facts flex">${grade(c)}${gearText(c.gear)}</div>${counters(c.id)}</div><span class="play">${icon('play',16)}</span></div></button>`).join('')
+ if(!visible.length)area.innerHTML=`<p class="emptySaved">${t('还没有收藏的课程。打开课程概览，点爱心就能收藏。')}</p>`
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('on',b.dataset.filter===filter);b.setAttribute('aria-pressed',b.dataset.filter===filter)})
 }
 function showHero(){
@@ -304,12 +293,12 @@ function showHero(){
  const resume=cached&&Array.isArray(cached.done)&&Number.isFinite(cached.spent)&&Number.isInteger(cached.index)&&getCourse(cached.id)&&cached.index>=0&&cached.index<getCourse(cached.id).steps.length&&Number.isFinite(cached.left)&&Date.now()-cached.ts<86400000
  if(resume){c=getCourse(cached.id);if(!c.custom)selected=courses.indexOf(c)}
  $('.hero').innerHTML=`${horizon()}<svg class="star" aria-hidden="true" viewBox="-163 -253 326 318">${heroBody(0,bag.accessory())}</svg>
- ${c.custom?'':counters(c.id)}<div class="copy"><div class="eyebrow flex">${icon('sun',19)}${resume?'上次未完成':'今日推荐'}</div><h1 data-local="${!!c.custom}" class="${c.title.length>6?'long':''}">${c.custom?escapeText(c.title):c.title.replace(' · ','<i class="sep"> · </i><span>').replace(/(<span>.*)$/,'$1</span>')}<svg class="underline" viewBox="0 0 170 17" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14Q73 -5 165 9" fill="none" stroke="#ff9660" stroke-width="6.5" stroke-linecap="round"/></svg></h1>
- <p class="desc">${c.custom?'自定义课程 · '+c.count+' 组':c.desc}</p>
- <div class="meta flex"><span>${icon('clock',17)}${courseTime(c)}</span>${grade(c)}<span>${icon('mat',18)}${c.custom&&c.gear.length>9?'多种器械':c.gear}</span></div>
- <div class="cta flex"><button class="primary" data-course="${c.id}" data-resume="${!!resume}">${icon('play',18)}${resume?'继续跟练':'查看课程'}</button><button class="switcher" data-op="${resume?'abandon':'shuffle'}">${icon('shuffle',16)}${resume?'结束本次':'换一节'}</button></div></div>`
+ ${c.custom?'':counters(c.id)}<div class="copy"><div class="eyebrow flex">${icon('sun',19)}${resume?t('上次未完成'):t('今日推荐')}</div><h1 data-local="${!!c.custom}" class="${courseTitle(c).length>6?'long':''}">${c.custom?escapeText(courseTitle(c)):courseTitle(c).replace(' · ','<i class="sep"> · </i><span>').replace(/(<span>.*)$/,'$1</span>')}<svg class="underline" viewBox="0 0 170 17" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14Q73 -5 165 9" fill="none" stroke="#ff9660" stroke-width="6.5" stroke-linecap="round"/></svg></h1>
+ <p class="desc">${c.custom?`${t('自定义课程')} · `+c.count+` ${t('组')}`:t(c.desc)}</p>
+ <div class="meta flex"><span>${icon('clock',17)}${courseTime(c)}</span>${grade(c)}<span>${icon('mat',18)}${c.custom&&c.gear.length>9?t('多种器械'):gearText(c.gear)}</span></div>
+ <div class="cta flex"><button class="primary" data-course="${c.id}" data-resume="${!!resume}">${icon('play',18)}${resume?t('继续跟练'):t('查看课程')}</button><button class="switcher" data-op="${resume?'abandon':'shuffle'}">${icon('shuffle',16)}${resume?t('结束本次'):t('换一节')}</button></div></div>`
  const star=$('.star')
- if(bag.sticker())$('.hero').insertAdjacentHTML('beforeend','<button aria-label="我的贴纸" class="stuck" data-op="bag"><svg viewBox="0 0 120 120">'+bag.sticker()+'</svg></button>')
+ if(bag.sticker())$('.hero').insertAdjacentHTML('beforeend',`<button aria-label="${t('我的贴纸')}" class="stuck" data-op="bag"><svg viewBox="0 0 120 120">`+bag.sticker()+'</svg></button>')
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  let last=0
  function bounce(ms){
@@ -320,12 +309,12 @@ function showHero(){
 }
 function modal(title,content,css=''){
  pop.className=css
- pop.innerHTML=`<div class="between"><h2>${title}</h2><button class="round" aria-label="关闭" data-op="close">${icon('close')}</button></div>${content}`
+ pop.innerHTML=`<div class="between"><h2>${title}</h2><button class="round" aria-label="${t('关闭')}" data-op="close">${icon('close')}</button></div>${content}`
  pop.showModal()
 }
 function log(){
  const entries=getLog()
- modal('训练记录','<p>训练记录仅保存在当前浏览器。</p>'+ (entries.length?entries.slice(0,60).map(r=>`<div class="rec between"><div><strong>${recordTitle(r,getCourse)}</strong><br><small>${new Date(r.when).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} · ${r.complete?'已完成':'部分完成'}</small></div><b>${fmt(r.seconds)}${r.stretchSeconds?'<br><small>拉伸 +'+fmt(r.stretchSeconds)+'</small>':''}</b></div>`).join(''):'<h3>还没有训练记录</h3><p>从首页选一节喜欢的课，跟着做就好。</p>'))
+ modal(t('训练记录'),`<p>${t('训练记录仅保存在当前浏览器。')}</p>`+ (entries.length?entries.slice(0,60).map(r=>`<div class="rec between"><div><strong>${recordTitle(r,getCourse)}</strong><br><small>${new Date(r.when).toLocaleString(locale,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} · ${r.complete?t('已完成'):t('部分完成')}</small></div><b>${fmt(r.seconds)}${r.stretchSeconds?`<br><small>${t('拉伸')} +`+fmt(r.stretchSeconds)+'</small>':''}</b></div>`).join(''):`<h3>${t('还没有训练记录')}</h3><p>${t('从首页选一节喜欢的课，跟着做就好。')}</p>`))
 }
 function audible(){if(sound)enableAudio()}
 function ding(hz,span){if(sound)chime(hz,span)}
@@ -338,8 +327,8 @@ function release(){lock?.release().catch(()=>{});lock=null}
 const idsFor=include=>movements.filter(include).map(m=>m.id)
 const pairs=idsFor(m=>m.side==='set'),switchAtHalf=idsFor(m=>m.side==='half'),circles=idsFor(m=>m.reverse)
 const groups={jaw:'下颌',back:'背部',core:'核心',legs:'下肢',shoulders:'肩部',neck:'肩颈',arms:'手臂',chest:'胸臂',glutes:'髋臀',calf:'小腿',thigh:'臀腿'}
-const timeWord=n=>n%60===0?n/60+'分钟':n+'秒'
-const side=s=>pairs.includes(s.id)?(s.n===1?'第一侧':'换另一侧'):''
+const timeWord=n=>n%60===0?n/60+pick('分钟',' min','分'):n+pick('秒',' s','秒')
+const side=s=>pairs.includes(s.id)?(s.n===1?t('第一侧'):t('换另一侧')):''
 function start(c,restore){
  if(session)return
  clearDetail()
@@ -351,8 +340,8 @@ function start(c,restore){
  const resume=saved&&saved.id===c.id&&list[saved.index]&&saved.left>0
  const index=resume?saved.index:0
  session={c,list,index,practiceKey:resume&&saved.practiceKey||nonce(),ready:true,paused:false,done:resume?saved.done||[]:[],spent:resume?saved.spent:0,firstLeft:resume?saved.left:null,prizes:resume&&Array.isArray(saved.prizes)?saved.prizes.filter(bag.item):[]}
- app.innerHTML=`<main class="trainer"><div class="top flex"><button data-op="exit" class="round" aria-label="退出训练">${icon('close')}</button><strong>${escapeText(c.title)}</strong><span class="remain"></span>${c.stretch?'':restButton()}${soundButton()}</div><div class="bar"><i></i></div><div class="session"><div class="demonstration"><div class="stage">${surface}<button class="focus" aria-pressed="false" data-op="focus"></button><svg id="motion" role="img"></svg><div class="repMeter"></div><div class="faceGuide" hidden></div><div class="drop" role="status" hidden></div></div>${toolbar}</div>
- <div class="coach"><div class="phase"></div><h2></h2><div class="clock"></div><div class="targetText"></div><p class="tip"></p><div class="next"></div><div class="controls"><button class="round" data-op="prev" aria-label="上一步">${icon('prev')}</button><button data-op="pause" class="primary"></button><button class="round" data-op="next" aria-label="下一步">${icon('next')}</button></div></div></div></main>`
+ app.innerHTML=`<main class="trainer"><div class="top flex"><button data-op="exit" class="round" aria-label="${t('退出训练')}">${icon('close')}</button><strong>${escapeText(courseTitle(c))}</strong><span class="remain"></span>${c.stretch?'':restButton()}${soundButton()}</div><div class="bar"><i></i></div><div class="session"><div class="demonstration"><div class="stage">${surface()}<button class="focus" aria-pressed="false" data-op="focus"></button><svg id="motion" role="img"></svg><div class="repMeter"></div><div class="faceGuide" hidden></div><div class="drop" role="status" hidden></div></div>${toolbar()}</div>
+ <div class="coach"><div class="phase"></div><h2></h2><div class="clock"></div><div class="targetText"></div><p class="tip"></p><div class="next"></div><div class="controls"><button class="round" data-op="prev" aria-label="${t('上一步')}">${icon('prev')}</button><button data-op="pause" class="primary"></button><button class="round" data-op="next" aria-label="${t('下一步')}">${icon('next')}</button></div></div></div></main>`
  window.scrollTo(0,0)
  // Keep the view choice within this workout, including pauses and set changes.
  session.visual=connect($('.stage'),paint,false,value=>{
@@ -419,52 +408,52 @@ function faceGuide(id){
  <path fill="#fd9399" stroke="#bf5c6b" stroke-width="1.3" d="M9 46Q28 29 47 32${tongue?'Q61 31 70 22Q78 19 76 27Q72 45 54 50':'Q65 34 74 42Q77 48 57 51'}Q36 55 9 49Z"/>
  <path d="M22 41Q33 34 45 36" fill="none" stroke="#ffc6bc" stroke-width="3" stroke-linecap="round"/>
  <g transform="translate(${tongue?'73 21':'88 37.5'})" fill="#008c83"><circle r="8" opacity=".26"/><circle r="4" stroke="white" stroke-width="1.5"/></g>
- </svg><b>${tongue?'轻触上腭':'上下牙分开'}</b>`
+ </svg><b>${tongue?t('轻触上腭'):t('上下牙分开')}</b>`
 }
 function updateCoach(){
  const s=session,w=s.step,preview=w.rest?s.list[s.index+1]:w
  const index=s.list.slice(0,s.index+1).filter(x=>!x.rest).length
- const status=s.ready?'准备开始':w.rest?'放松呼吸':s.c.stretch?'拉伸中':w.warmup?'热身中':w.phase||'跟练中'
+ const status=s.ready?t('准备开始'):w.rest?t('放松呼吸'):s.c.stretch?t('拉伸中'):w.warmup?t('热身中'):phaseText(w.phase)||t('跟练中')
  const later=s.list.slice(s.index+1).find(x=>!x.rest)
  s.preview=preview
  faceGuide(preview.id)
  $('#motion').classList.toggle('closeup',preview.id==='5063'||!!relaxed[preview.id])
  $('.trainer').dataset.phase=w.rest?'rest':'work'
- $('.phase').textContent=(s.paused?'已暂停':status)+' · '+index+' / '+s.c.count+' 组'
- $('.coach h2').textContent=w.rest&&!s.ready?'休息一下':w.name
+ $('.phase').textContent=(s.paused?t('已暂停'):status)+' · '+index+' / '+s.c.count+` ${t('组')}`
+ $('.coach h2').textContent=w.rest&&!s.ready?t('休息一下'):t(w.name)
  const v=coach(preview.id)
  const target=$('.targetText')
- target.textContent=w.rest?'下一组 · '+preview.name+'　':''
+ target.textContent=w.rest?`${t('下一组')} · `+t(preview.name)+'　':''
  target.insertAdjacentHTML('beforeend',levelBadge(preview.id))
- target.append(v.muscle)
+ target.append(muscleText(v.muscle))
  const setup={
-  chin:'练习头颈姿势，不能局部减脂。头晕或疼痛就停。',
-  jaw:'疼痛、张口受限或下颌卡住，请停练并及时就医。',
-  yoga:'铺好瑜伽垫，手腕或膝盖不适就暂停。',
-  posture:'找一面稳固的墙，活动到舒服的幅度即可。',
-  desk:'用稳固、没有滚轮的椅子，后半段会起身扶椅练习。',
-  dumbbells:'备好一对哑铃，第一轮用轻重量熟悉动作。',
-  band:'找一面稳固的墙，检查轻阻力长弹力带有无裂口。',
-  combo:'在墙边备好哑铃、长弹力带和垫子。每组留两次余力。',
-  interval:'清空脚边和头顶空间。不方便跳就改做侧点开合，最后一轮慢下来。',
-  step:'用能说完整句子的速度练，最后一轮逐渐放慢。',
-  lower:'先小幅蹲起，站姿练完再上垫。',
-  A:'在墙边铺好垫子，长毛巾放在垫子上。',
-  B:'稳固的椅子靠墙放，旁边留出铺垫的空间。',
-  C:'备好长毛巾和垫子。侧桥时先稳住肩膀，再抬髋。'
+  chin:t('练习头颈姿势，不能局部减脂。头晕或疼痛就停。'),
+  jaw:t('疼痛、张口受限或下颌卡住，请停练并及时就医。'),
+  yoga:t('铺好瑜伽垫，手腕或膝盖不适就暂停。'),
+  posture:t('找一面稳固的墙，活动到舒服的幅度即可。'),
+  desk:t('用稳固、没有滚轮的椅子，后半段会起身扶椅练习。'),
+  dumbbells:t('备好一对哑铃，第一轮用轻重量熟悉动作。'),
+  band:t('找一面稳固的墙，检查轻阻力长弹力带有无裂口。'),
+  combo:t('在墙边备好哑铃、长弹力带和垫子。每组留两次余力。'),
+  interval:t('清空脚边和头顶空间。不方便跳就改做侧点开合，最后一轮慢下来。'),
+  step:t('用能说完整句子的速度练，最后一轮逐渐放慢。'),
+  lower:t('先小幅蹲起，站姿练完再上垫。'),
+  A:t('在墙边铺好垫子，长毛巾放在垫子上。'),
+  B:t('稳固的椅子靠墙放，旁边留出铺垫的空间。'),
+  C:t('备好长毛巾和垫子。侧桥时先稳住肩膀，再抬髋。')
  }
- const caution=s.ready&&!s.index&&!s.c.stretch?(setup[s.c.id]||'准备好'+(s.c.gear==='无器械'?'活动空间':s.c.gear)+'。'):v.caution
- $('.tip').textContent=(side(preview)?side(preview)+'。':'')+(s.ready?caution+v.cue:v.cue+caution)
- $('.next').textContent=w.rest?'即将开始　'+preview.name+' · '+timeWord(preview.sec):s.ready?(s.index?'继续　':'第一步　')+(w.rest?'休息':w.name)+' · '+timeWord(Math.ceil(s.firstLeft||w.sec)):later?'接下来　'+(s.list[s.index+1].rest?'休息 '+s.list[s.index+1].sec+' 秒　·　':'')+later.name:'最后一组，放松呼吸'
+ const caution=s.ready&&!s.index&&!s.c.stretch?(setup[s.c.id]||t('准备好')+(s.c.gear==='无器械'?t('活动空间'):gearText(s.c.gear)) +pick('。','. ','。')):v.caution
+ $('.tip').textContent=(side(preview)?side(preview)+pick('。','. ','。'):'')+(lang==='zh'?(s.ready?caution+v.cue:v.cue+caution):((s.ready&&!s.index&&!s.c.stretch?caution+' ':'')+t(v.cue)))
+ $('.next').textContent=w.rest?`${t('即将开始')}　`+t(preview.name)+' · '+timeWord(preview.sec):s.ready?(s.index?`${t('继续')}　`:`${t('第一步')}　`)+(w.rest?t('休息'):t(w.name))+' · '+timeWord(Math.ceil(s.firstLeft||w.sec)):later?`${t('接下来')}　`+(s.list[s.index+1].rest?`${t('休息')} `+s.list[s.index+1].sec+` ${t('秒')}　·　`:'')+t(later.name):t('最后一组，放松呼吸')
  if(!s.ready&&!w.rest&&later) $('.next').insertAdjacentHTML('beforeend',levelBadge(later.id))
  const [x,y,width,height]=bounds(preview.id).split(' ').map(Number)
  $('#motion').setAttribute('viewBox',[x,y-6,width,height+6].join(' '))
- $('#motion').setAttribute('aria-label',preview.name+'动画示范')
- $('.focus').innerHTML=icon('target',16)+(groups[group(preview.id)]||'全身')+(focus?' · 已高亮':' · 高亮')
+ $('#motion').setAttribute('aria-label',t(preview.name)+t('动画示范'))
+ $('.focus').innerHTML=icon('target',16)+(t(groups[group(preview.id)])||t('全身'))+(focus?` · ${t('已高亮')}`:` · ${t('高亮')}`)
  $('.focus').setAttribute('aria-pressed',String(focus))
- $('.focus').setAttribute('aria-label','高亮发力部位 '+groups[group(preview.id)])
+ $('.focus').setAttribute('aria-label',`${t('高亮发力部位')} `+t(groups[group(preview.id)]))
  $('[data-op=prev]').disabled=s.index===0
- $('[data-op=pause]').innerHTML=s.paused?icon('play')+'继续':icon('pause')+'暂停'
+ $('[data-op=pause]').innerHTML=s.paused?icon('play')+t('继续'):icon('pause')+t('暂停')
 }
 // Expressions follow the session clock. They never imply the user was observed.
 const stillFace=matchMedia('(prefers-reduced-motion: reduce)')
@@ -487,17 +476,17 @@ function paint(){
  const elapsed=previewing?s.artTime%v.sec:s.len-s.left
  const m=progress(id,elapsed,v.sec)
  const mirrored=pairs.includes(id)&&v.n%2===0||m.mirror
- if(!s.visual.frame(id,m.time,coach(id).period,mirrored,focus,v.name)){
+ if(!s.visual.frame(id,m.time,coach(id).period,mirrored,focus,t(v.name))){
   $('#motion').style.transform=mirrored?'scaleX(-1)':''
   $('#motion').innerHTML=frame(id,m.time,focus?group(id):'',bag.accessory(),expression(s))
  }
  const meter=$('.repMeter')
  const unit=coach(id).unit
- const n=unit==='呼吸'?'次呼吸':unit
+ const n=unit==='呼吸'?t('次呼吸'):t(unit)
  const reps=Math.min(m.total,Math.max(m.done,s.counted||0))
- const breath=id==='4580'?(m.time%10<5?'吸气 · 抬胸':'呼气 · 拱背'):''
- const chin=id==='5063'?(m.time%8<3?'轻轻后移':m.time%8<5?'停留':'慢慢回位')+' · '+reps+'/'+m.total:''
- const label=previewing?(s.ready?'动作预览':'下组示范'):chin||relaxed[id]||breath|| (m.total?'示范　'+reps+' / '+m.total+' '+n:'静态保持')
+ const breath=id==='4580'?(m.time%10<5?t('吸气 · 抬胸'):t('呼气 · 拱背')):''
+ const chin=id==='5063'?(m.time%8<3?t('轻轻后移'):m.time%8<5?t('停留'):t('慢慢回位'))+' · '+reps+'/'+m.total:''
+ const label=previewing?(s.ready?t('动作预览'):t('下组示范')):chin||t(relaxed[id])||breath|| (m.total?`${t('示范')}　`+reps+' / '+m.total+' '+n:t('静态保持'))
  if(meter.textContent!==label)meter.textContent=label
 }
 function draw(ms){
@@ -510,7 +499,7 @@ function draw(ms){
 function clock(){
  const s=session,x=Math.ceil(s.left),r=s.list.slice(s.index+1).reduce((v,i)=>v+i.sec,0)+(s.ready?(s.firstLeft||s.step.sec):x)
  $('.clock').textContent=fmt(x)
- $('.remain').textContent='剩余 '+fmt(Math.ceil(r))
+ $('.remain').textContent=`${t('剩余')} `+fmt(Math.ceil(r))
  $('.bar i').style.width=(1-r/s.c.total)*100+'%'
 }
 function tick(){
@@ -583,50 +572,50 @@ function finish(){
   resultRecord=null
   home()
   if(complete){ding(960,.25);speak('end')}
-  toast(complete?'拉伸完成，辛苦啦！':'已结束拉伸')
+  toast(complete?t('拉伸完成，辛苦啦！'):t('已结束拉伸'))
   return
  }
  if(complete)claim(bag.completeCourse(c.id))
  const prizes=session.prizes.map(bag.item).filter(Boolean)
  end()
- if(!seconds||!done.length&&seconds<5){home();toast('已退出，未记录训练。');return}
+ if(!seconds||!done.length&&seconds<5){home();toast(t('已退出，未记录训练。'));return}
  resultRecord={id:c.id,...(c.custom?{title:c.title,cooldown:c.cooldown}:{}),when:Date.now(),seconds,complete}
  const saved=put('history',[resultRecord,...getLog()])
  if(saved&&complete)recommend()
  const stretch=stretchFor(c.id,c.cooldown)
- const recovery=c.type==='有氧'||c.id==='combo'?'先逐渐放慢节奏，等呼吸平稳再拉伸。':''
- const title=complete?'今天这节练完啦！':'本次训练结束'
+ const recovery=c.type==='有氧'||c.id==='combo'?t('先逐渐放慢节奏，等呼吸平稳再拉伸。'):''
+ const title=complete?t('今天这节练完啦！'):t('本次训练结束')
  ding(960,.25);speak('stretch')
- app.innerHTML=`<main class="result"><svg viewBox="-200 -265 400 530" aria-hidden="true">${heroBody(0,bag.accessory(),complete?'joy':'smile')}</svg><h2>${title}</h2><p class="detail">${escapeText(c.title)} · ${saved?'已保存在本机':'当前浏览器未能保存记录'}</p><div class="stats"><span><b>${fmt(seconds)}</b>用时（含休息）</span><span><b>${done.length} / ${c.count}</b>完成组数</span></div>
+ app.innerHTML=`<main class="result"><svg viewBox="-200 -265 400 530" aria-hidden="true">${heroBody(0,bag.accessory(),complete?'joy':'smile')}</svg><h2>${title}</h2><p class="detail">${escapeText(courseTitle(c))} · ${saved?t('已保存在本机'):t('当前浏览器未能保存记录')}</p><div class="stats"><span><b>${fmt(seconds)}</b>${t('用时（含休息）')}</span><span><b>${done.length} / ${c.count}</b>${t('完成组数')}</span></div>
  <section class="stretchOffer" aria-labelledby="stretchAsk">
- <h3 id="stretchAsk">要不要再拉伸一下？</h3>
- <p>${stretch.title} · ${stretch.total/60} 分钟 · ${stretch.gear}</p>
+ <h3 id="stretchAsk">${t('要不要再拉伸一下？')}</h3>
+ <p>${t(stretch.title)} · ${stretch.total/60} ${t('分钟')} · ${t(stretch.gear)}</p>
  ${recovery?'<small>'+recovery+'</small>':''}
- <div><button class="primary" data-op="stretch">开始拉伸</button><button class="soft" data-op="home">跳过，回首页</button></div>
+ <div><button class="primary" data-op="stretch">${t('开始拉伸')}</button><button class="soft" data-op="home">${t('跳过，回首页')}</button></div>
  </section>
- ${prizes.length?'<div class="won"><h3>新礼物已放入道具箱</h3><div class="tiles">'+prizes.map(bag.card).join('')+'</div></div>':''}</main>`
+ ${prizes.length?`<div class="won"><h3>${t('新礼物已放入道具箱')}</h3><div class="tiles">`+prizes.map(bag.card).join('')+'</div></div>':''}</main>`
  window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  if(b.dataset.look){inspect(b.dataset.look);return}
- if(b.dataset.equip){bag.equip(bag.item(b.dataset.equip));pop.close();home();toast(bag.worn(bag.item(b.dataset.equip))?(bag.item(b.dataset.equip).type==='发饰'?'已经戴好啦':'已经贴好啦'):'已取下');return}
- if(b.hasAttribute('data-download')){bag.download(viewed).catch(()=>toast('保存失败，请稍后再试'));return}
+ if(b.dataset.equip){bag.equip(bag.item(b.dataset.equip));pop.close();home();toast(bag.worn(bag.item(b.dataset.equip))?(bag.item(b.dataset.equip).type==='发饰'?t('已经戴好啦'):t('已经贴好啦')):t('已取下'));return}
+ if(b.hasAttribute('data-download')){bag.download(viewed).catch(()=>toast(t('保存失败，请稍后再试')));return}
  if(b.dataset.try){pop.close();b.dataset.course=b.dataset.try}
  if(b.dataset.like){favorite(b,toast);return}
  if(b.dataset.course){
   const c=getCourse(b.dataset.course)
-  if(!c){home();toast('当前浏览器中找不到这节课');return}
+  if(!c){home();toast(t('当前浏览器中找不到这节课'));return}
   if(b.dataset.resume==='true')start(c,true)
   else openCourse(c)
   return
  }
  if(b.dataset.begin){
   const c=getCourse(b.dataset.begin),saved=savedProgress()
-  if(!c){home();toast('当前浏览器中找不到这节课');return}
+  if(!c){home();toast(t('当前浏览器中找不到这节课'));return}
   const pending=saved&&getCourse(saved.id)&&Date.now()-saved.ts<86400000
   if(pending&&saved.id!==c.id){
-   modal('换一节课？','<p>开始新课程将替换上次未完成的进度。</p><button class="primary" data-op="replace" data-id="'+c.id+'">开始新课程</button><button class="soft" data-op="close">取消</button>')
+   modal(t('换一节课？'),`<p>${t('开始新课程将替换上次未完成的进度。')}</p><button class="primary" data-op="replace" data-id="`+c.id+`">${t('开始新课程')}</button><button class="soft" data-op="close">${t('取消')}</button>`)
    return
   }
   start(c,!!pending);return
@@ -646,27 +635,24 @@ document.addEventListener('click',e=>{
  switch(b.dataset.op){
  case 'courses':if(history.state?.overview)history.back();else{home();window.scrollTo(0,0)}break
  case 'restSettings':restSettings();break
- case 'settings':
-  settings(modal,pop,saved=>{hush();home();if(sound)prime();toast(saved?'已切换教练':'切换仅本次有效')})
-  pop.querySelector('.pickCoach').prepend(voicePicker())
-  break
+ case 'settings':showSettings();break
  case 'profile':pop.close();showProfile({modal,pop,getLog,getCourse,fmt,get,put,toast});break
- case 'gear':pop.close();showGear(modal,pop,bag.accessory(),saved=>{home();toast(saved?'搭配已保存':'已换装，当前浏览器无法保存')});break
+ case 'gear':pop.close();showGear(modal,pop,bag.accessory(),saved=>{home();toast(saved?t('搭配已保存'):t('已换装，当前浏览器无法保存'))});break
  case 'bag':showBag();break
- case 'sound': sound=!sound;put('voice',sound);b.outerHTML=soundButton();if(sound){audible();ding();speak('voice')}else hush();toast(sound?'已开启语音提示':'已静音');break
+ case 'sound': sound=!sound;put('voice',sound);b.outerHTML=soundButton();if(sound){audible();ding();speak('voice')}else hush();toast(sound?t('已开启语音提示'):t('已静音'));break
  case 'replace':pop.close();start(getCourse(b.dataset.id),false);break
  case 'log':pop.close();log();break
  case 'close':pop.close();break
  case 'shuffle':selected=(selected+1)%(courses.length-themes.length);showHero();grid();break
- case 'abandon':modal('结束上次训练？','<p>将清除上次的暂停进度，已保存的记录不受影响。</p><button class="primary" data-op="forget">结束上次训练</button><button class="soft" data-op="close">取消</button>');break
+ case 'abandon':modal(t('结束上次训练？'),`<p>${t('将清除上次的暂停进度，已保存的记录不受影响。')}</p><button class="primary" data-op="forget">${t('结束训练')}</button><button class="soft" data-op="close">${t('取消')}</button>`);break
  case 'forget':put('resume',null);recommend();pop.close();showHero();grid();break
  case 'exit':
   pause(true)
   if(session.c.stretch){
-   modal('结束拉伸？','<p>主课成绩不受影响。</p><button class="primary" data-op="continue">继续拉伸</button><button class="soft" data-op="stop">结束拉伸</button>')
+   modal(t('结束拉伸？'),`<p>${t('主课成绩不受影响。')}</p><button class="primary" data-op="continue">${t('继续拉伸')}</button><button class="soft" data-op="stop">${t('结束拉伸')}</button>`)
    break
   }
-  modal('暂停一下？','<p>回到首页可以稍后继续，结束训练会记录已经练习的时间。</p><button class="primary" data-op="continue">继续训练</button><button class="soft" data-op="later">回首页，稍后继续</button><button class="soft" data-op="stop">结束训练</button>');break
+  modal(t('暂停一下？'),`<p>${t('回到首页可以稍后继续，结束训练会记录已经练习的时间。')}</p><button class="primary" data-op="continue">${t('继续训练')}</button><button class="soft" data-op="later">${t('回首页，稍后继续')}</button><button class="soft" data-op="stop">${t('结束训练')}</button>`);break
  case 'continue':pop.close();pause(false);break
  case 'later':pop.close();persist();clearInterval(timer);cancelAnimationFrame(raf);session.visual.close();session=null;home();break
  case 'stop':pop.close();finish();break

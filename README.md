@@ -8,7 +8,7 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 [19 节课程](https://gym.aibitfun.com/mini/guide/zh/#workouts) · [100 个动作图解](https://gym.aibitfun.com/mini/guide/zh/#moves) · [English guide](https://gym.aibitfun.com/mini/guide/en/) · [日本語ガイド](https://gym.aibitfun.com/mini/guide/ja/)
 
-[在线跟练](https://gym.aibitfun.com/mini/) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
+[在线跟练](https://aibitfun.com/anigym) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
 
 ![首页展示今日推荐和不同器械、强度的课程](docs/home.png)
 

@@ -6,7 +6,7 @@
 
 AniGym（次元健身房）は、ブラウザで使える無料のオープンソースのフィットネスアプリです。2人のアニメコーチから選び、着せ替えや音声付きの2D・3Dのお手本で自宅トレーニングを楽しめます。「座って肩甲骨寄せ」を2セット終えると猫のステッカーを獲得。練習したメニューと時間はブラウザのカレンダーで振り返れます。登録・インストールは不要です。
 
-[19のメニュー](https://gym.aibitfun.com/mini/guide/ja/#workouts) · [100種目の図解](https://gym.aibitfun.com/mini/guide/ja/#moves) · [トレーニングを開く](https://gym.aibitfun.com/mini/ja/) · [3Dスタジオ](https://gym.aibitfun.com/mini/lab/)
+[19のメニュー](https://gym.aibitfun.com/mini/guide/ja/#workouts) · [100種目の図解](https://gym.aibitfun.com/mini/guide/ja/#moves) · [トレーニングを開く](https://aibitfun.com/anigym?lang=ja) · [3Dスタジオ](https://gym.aibitfun.com/mini/lab/)
 
 ![ランニングトラックに立つAniGymのアニメコーチ](mini/guide/media/share-ja.jpg)
 
@@ -16,7 +16,7 @@ AniGym（次元健身房）は、ブラウザで使える無料のオープン�
 - **自宅で静かに運動したいときに**　[ジャンプなしの有酸素運動13分](https://gym.aibitfun.com/mini/guide/ja/workouts/step/)は器具も不要です。
 - **フォームを確認したいときに**　[ダンベルカール](https://gym.aibitfun.com/mini/guide/ja/moves/9101/)の3D見本を横から見て、肘の位置を確認してみましょう。
 
-ガイドは日本語・英語・簡体字中国語で読めます。**[日本語で始める](https://gym.aibitfun.com/mini/ja/)** を開くか、ホームの歯車から「設定 → 言語」で日本語を選んでください。画面と音声が同時に切り替わります。メニューを選んで「トレーニング開始」を押すとスタートします。途中で2Dと3Dを切り替えても、タイマーはそのまま進みます。3D表示にはWebGL 2が必要です。
+ガイドは日本語・英語・簡体字中国語で読めます。**[日本語で始める](https://aibitfun.com/anigym?lang=ja)** を開くか、ホームの歯車から「設定 → 言語」で日本語を選んでください。画面と音声が同時に切り替わります。メニューを選んで「トレーニング開始」を押すとスタートします。途中で2Dと3Dを切り替えても、タイマーはそのまま進みます。3D表示にはWebGL 2が必要です。
 
 ## コーチと自分だけのメニュー
 

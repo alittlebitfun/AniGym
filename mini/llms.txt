@@ -1,10 +1,14 @@
 # AniGym · 次元健身房
 
-> Free, open-source browser workouts with two anime coaches, 19 preset workouts and 100 exercises. The player interface, voice coaching and workout guides are available in Chinese, English and Japanese.
+> AniGym is a free, open-source anime fitness app with two virtual coaches, 19 home workouts and 100 exercises. The player interface, voice coaching and workout guides are available in Chinese, English and Japanese.
+
+Customize the built-in 2D avatars, build timed routines and unlock stickers by finishing sets. The local workout tracker records sessions and duration. Rep counts follow the demo. No camera or motion controller is required.
 
 ## First-party references
 
-- [Player](https://gym.aibitfun.com/mini/): No account or app download required.
+- [AniGym 次元健身房｜二次元健身、角色换装与居家跟练](https://gym.aibitfun.com/mini/)
+- [AniGym | Anime Fitness App & Home Workout Tracker](https://gym.aibitfun.com/mini/en/)
+- [AniGym｜アニメキャラと自宅で筋トレ・着せ替え・運動記録](https://gym.aibitfun.com/mini/ja/)
 - [中文课程与动作](https://gym.aibitfun.com/mini/guide/zh/)
 - [English workout and exercise guide](https://gym.aibitfun.com/mini/guide/en/)
 - [日本語のメニュー・種目ガイド](https://gym.aibitfun.com/mini/guide/ja/)

@@ -4,7 +4,7 @@
 
 **你的第一家二次元健身房，开在浏览器里。**
 
-AniGym 是免费开源的居家跟练应用。选一位动漫教练，跟着中文、英文或日文语音和 2D、3D 动作示范练一组。无需下载或注册，手机和电脑都能用。
+AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换装，跟着三语口令和 2D、3D 示范在家运动。完成两组坐姿夹背可解锁小猫贴纸，训练日历会在当前浏览器里记录你练过的课程和时长。无需下载或注册。
 
 [19 节课程](https://gym.aibitfun.com/mini/guide/zh/#workouts) · [100 个动作图解](https://gym.aibitfun.com/mini/guide/zh/#moves) · [English guide](https://gym.aibitfun.com/mini/guide/en/) · [日本語ガイド](https://gym.aibitfun.com/mini/guide/ja/)
 

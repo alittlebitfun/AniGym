@@ -183,8 +183,12 @@ svg.star,.cover>svg,[data-coach]>svg,svg.mannequin,svg#motion,
 .learnMore strong{font-size:17px;color:#322943}
 .learnMore a,.start-guide a{color:#6147aa}
 .start-guide{max-width:760px;padding:7vw 5vw;margin:auto;line-height:1.7}
-.start-guide h1{font-size:24px}
-.start-guide>a{margin:10px 16px 0 0}
+.start-guide h1{width:auto;font-size:26px;line-height:1.4;letter-spacing:normal;overflow-wrap:anywhere}
+.start-guide h2{font-size:20px;line-height:1.45;margin-top:24px;letter-spacing:normal}
+.start-guide p,.learnMore p{margin:10px auto;max-width:68ch}
+.start-guide a{display:inline;color:#543494;text-decoration:underline;text-underline-offset:3px}
+.start-guide nav{margin-top:24px}
+.start-guide noscript{display:block;margin-top:20px;color:#625d6d}
 @media(max-width:660px){.guideBar{gap:14px;font-size:12px}.detailGuide{justify-content:center}}
 .languagePicker{display:flex;align-items:center;gap:14px;margin:14px 0 4px;font-size:14px;font-weight:600;color:#524766}
 .languagePicker select{font:inherit;padding:8px 12px;background:white;color:#483d5e;border:1px solid #dfd8e9;border-radius:12px;min-height:40px;cursor:pointer}

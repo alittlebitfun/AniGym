@@ -1,3 +1,4 @@
+import {product} from '../../mini/product.js'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -10,10 +11,11 @@ const site=new URL(process.env.ANIGYM_ORIGIN||'https://gym.aibitfun.com').origin
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1])
 const catalog=JSON.parse(read('guide/catalog.json'))
 const titles=new Set(),desc=new Set(),seen=new Set(),graph=new Map()
-assert.equal(urls.length,2+3*(1+library.length+courses.length))
+assert.equal(urls.length,4+3*(1+library.length+courses.length))
 assert.equal(new Set(urls).size,urls.length)
-assert.equal(catalog.pages.length,urls.length-2)
+assert.equal(catalog.pages.length,urls.length-4)
 assert.ok(read('robots.txt').includes(site+'/mini/sitemap.xml'))
+assert.deepEqual(catalog.homes.map(h=>h.url),Object.values(product).map(p=>site+p.path))
 for(const url of urls){
  assert(url.startsWith(site+'/mini/'))
  const rel=url.slice(site.length+6)
@@ -29,6 +31,23 @@ for(const url of urls){
  assert(nodes.some(node=>node.url===url))
  const share=html.match(/property="og:image" content="([^"]+)"/)[1]
  assert(existsSync(dir+share.slice(site.length+6)))
+ assert(!/noindex/i.test(html))
+ const app=nodes.find(n=>n['@id']===site+'/mini/#app')
+ if(rel!=='lab/'){
+  assert.equal(app['@type'],'WebApplication')
+  assert.equal(app.isAccessibleForFree,true)
+  assert.equal(app.featureList.length,5)
+ }
+ const home=catalog.homes.find(h=>h.url===url)
+ if(home){
+  const p=product[home.lang.split('-')[0]]
+  assert(html.includes(`<html lang="${home.lang}">`)&&html.includes(p.tracker)&&html.includes(p.summary))
+  assert.equal(home.description,description)
+  assert.equal(nodes[1].mainEntity['@id'],app['@id'])
+  assert.equal(html.match(/hreflang=/g)?.length,4)
+  for(const h of catalog.homes)assert(html.includes(`hreflang="${h.lang}" href="${h.url}"`))
+  assert(html.includes(`hreflang="x-default" href="${site}/mini/"`))
+ }
  if(rel.startsWith('guide/')){
   const [,lang,kind,id]=rel.split('/')
   assert.equal(html.match(/hreflang=/g)?.length,4)

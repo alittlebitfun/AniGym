@@ -1,10 +1,19 @@
 import {chromium} from 'playwright'
+import {product} from '../../mini/product.js'
 import assert from 'node:assert/strict'
 const origin=process.argv[2]||'http://127.0.0.1:8737'
 const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 const root=origin+'/mini/'
 const errors=[]
 try{
+ const plain=await b.newPage({javaScriptEnabled:false,viewport:{width:320,height:750}})
+ for(const home of Object.values(product)){
+  await plain.goto(origin+home.path)
+  assert.equal(await plain.title(),home.title)
+  assert.ok((await plain.locator('.start-guide').innerText()).includes(home.tracker))
+  assert.equal(await plain.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+ }
+ await plain.close()
  const p=await b.newPage({viewport:{width:390,height:840}})
  p.setDefaultTimeout(40000)
  p.on('pageerror',e=>errors.push(e.message))
@@ -23,6 +32,8 @@ try{
  await layout('home')
  await p.click('[data-op=settings]')
  await p.selectOption('[data-language]','en')
+ assert.equal(p.url(),origin+product.en.path)
+ assert.equal(await p.title(),product.en.title)
  await p.click('[data-op=close]')
  await p.click('.guideBar a[href*="/guide/"]')
  for(const lang of ['en','zh','ja']){
@@ -49,6 +60,7 @@ try{
  await p.locator('.button').first().click()
  await p.waitForSelector('[data-begin="chair"]')
  assert.equal(await p.locator('html').getAttribute('lang'),'ja')
+ assert.equal(p.url(),origin+product.ja.path+'?course=chair')
  await layout('player')
  await p.locator('.detailGuide a').click()
  assert.equal(p.url(),root+'guide/ja/workouts/chair/')

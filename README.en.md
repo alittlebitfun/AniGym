@@ -4,9 +4,9 @@
 
 **What if your favorite anime character could be your workout buddy?**
 
-AniGym is a free, open-source fitness app that runs in your browser. Pick one of two anime coaches, follow a timed routine, or study a movement from different angles. No account or app download required.
+AniGym is a free, open-source anime fitness app for home workouts. Customize your 2D coach and follow voice cues with 2D or 3D demos. Finish two sets of seated shoulder blade squeezes to unlock a cat sticker. The workout tracker saves your sessions and duration in this browser. No account or download required.
 
-[Browse 19 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://gym.aibitfun.com/mini/?lang=en) · [3D studio](https://gym.aibitfun.com/mini/lab/)
+[Browse 19 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://gym.aibitfun.com/mini/en/) · [3D studio](https://gym.aibitfun.com/mini/lab/)
 
 ![AniGym anime coach on a running track](mini/guide/media/share-en.jpg)
 
@@ -16,7 +16,7 @@ AniGym is a free, open-source fitness app that runs in your browser. Pick one of
 - **Want a quiet workout?** [13 minutes of low-impact cardio](https://gym.aibitfun.com/mini/guide/en/workouts/step/) needs no equipment or jumping.
 - **Learning a new move?** Open the [dumbbell curl](https://gym.aibitfun.com/mini/guide/en/moves/9101/) and rotate the 3D demo to see where the elbows stay.
 
-The guides are available in English, Japanese and Simplified Chinese. **[Start in English](https://gym.aibitfun.com/mini/?lang=en)** or use the gear on the home page to choose **Settings → Language**. This changes the interface and coach audio together. Select a workout and press **Start workout** to begin. Switch between 2D and 3D without losing your place. 3D requires WebGL 2.
+The guides are available in English, Japanese and Simplified Chinese. **[Start in English](https://gym.aibitfun.com/mini/en/)** or use the gear on the home page to choose **Settings → Language**. This changes the interface and coach audio together. Select a workout and press **Start workout** to begin. Switch between 2D and 3D without losing your place. 3D requires WebGL 2.
 
 ## Meet the coaches
 

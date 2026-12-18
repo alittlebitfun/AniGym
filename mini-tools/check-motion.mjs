@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import {courses,themes,suggestedCourse,stretchFor,resumeFor} from '../mini/courses.js'
 import {maleClips} from '../mini/male-clips.js'
 import {clips} from '../mini/clips.js'
+import {translations} from '../mini/i18n-lines.js'
+import {voicePacks} from '../mini/i18n-clips.js'
 import {phrases} from '../mini/lines.js'
 import {coach,progress} from '../mini/coaching.js'
 import {pose,bounds} from '../mini/poses.js'
@@ -29,11 +31,27 @@ for(const id of ['9201','9202','9203']){
  assert.equal(progress(id,40,40).total,0)
  assert.ok(pose(id,2).seated&&chair(id,2).closeup)
 }
-assert.deepEqual(Object.keys(maleClips).sort(),Object.keys(clips).sort())
-for(const [k,[group,offset,len]] of Object.entries(maleClips)){
- assert.equal(group,'male-'+clips[k][0])
- assert.ok(offset>=0&&len>0&&Number.isFinite(len))
- if(k.startsWith('n_')||k.startsWith('down'))assert.ok(len<=.9)
+const allVoices=[clips,maleClips]
+for(const lang of ['en','ja']){
+ assert.deepEqual(Object.keys(translations[lang]).sort(),Object.keys(phrases).sort())
+ for(const gender of ['female','male']){
+  const voice=voicePacks[lang][gender]
+  const prefix=lang+'-'+(gender==='male'?'male-':'')
+  for(const [k,[group]] of Object.entries(voice)){
+   assert.equal(group,prefix+clips[k][0])
+   assert.ok(translations[lang][k].trim())
+  }
+  allVoices.push(voice)
+ }
+}
+for(const voice of allVoices){
+ assert.deepEqual(Object.keys(voice).sort(),Object.keys(clips).sort())
+ for(const [k,[group,offset,len]] of Object.entries(voice)){
+  if(voice===maleClips)assert.equal(group,'male-'+clips[k][0])
+  assert.ok(offset>=0&&len>0&&Number.isFinite(len))
+  if(k.startsWith('n_')||k.startsWith('down'))assert.ok(len<=.9)
+  if(k.startsWith('next'))assert.ok(len<=14-3.36)
+ }
 }
 for(const c of themes){
  assert.equal(new Set(c.related).size,2)
@@ -127,7 +145,7 @@ for(const c of courses){
   assert.ok(!plan.steps.at(-1).rest)
   for(const [i,s] of plan.steps.entries()){
    assert.ok(clips['next'+s.id]&&s.sec>0)
-   if(s.rest)for(const voice of [clips,maleClips])assert.ok(s.sec>=voice['next'+plan.steps[i+1].id][2]+3.36)
+   if(s.rest)for(const voice of allVoices)assert.ok(s.sec>=voice['next'+plan.steps[i+1].id][2]+3.36)
    else if(coach(s.id).unit==='次'||coach(s.id).unit==='轮')assert.ok(progress(s.id,s.sec,s.sec).total<=16)
   }
  }

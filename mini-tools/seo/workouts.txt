@@ -1,0 +1,19 @@
+wake|Full-body warm-up|全身のウォームアップ|Loosen your shoulders and hips, then do two rounds of step jacks, squats and W pulldowns.|肩と股関節をほぐし、ステップジャック、スクワット、Wプルダウンを2周します。
+chair|Seated desk stretches|椅子に座ったままのストレッチ|Stay seated for heel slides, shoulder taps, shoulder blade squeezes and gentle shoulder rotations.|椅子に座ったまま、かかとを滑らせて脚を動かし、肩タッチや肩甲骨寄せ、肩の外旋を行います。
+bed|Bedtime neck and shoulder stretches|寝る前の首・肩ストレッチ|Start lying on your back. Move onto your side for shoulder rotations and open books, then finish with slow breathing.|仰向けから始め、横向きで肩の外旋とオープンブックを行います。最後は呼吸を整えます。
+abs|Core stability for beginners|初心者向け体幹トレーニング|Start with breathing and glute bridges, practice dead bugs on your back, then turn over for bird dogs.|呼吸とヒップリフトから始め、仰向けでデッドバグを練習し、四つんばいのバードドッグへ移ります。
+step|Low-impact cardio without jumping|ジャンプなしの全身有酸素運動|March in place to start, then alternate side steps, squats and standing W pulldowns. No jumping required.|その場足踏みで始め、横へのステップ、スクワット、立位のWプルダウンを組み合わせます。ジャンプはありません。
+interval|Jumping jack intervals|ジャンピングジャックでインターバル運動|Three short rounds mix jumping jacks with squats and step jacks before easing the pace.|ジャンピングジャック、スクワット、ステップジャックを短く3周し、徐々にペースを落とします。
+lower|Legs, glutes and core|下半身と体幹のトレーニング|Move from squats and calf raises to bridges, dead bugs and bent-knee side planks on the mat.|スクワットとかかと上げから、マットでのヒップリフト、デッドバグ、膝つきサイドプランクへ進みます。
+dumbbells|Dumbbell workout for back and arms|ダンベルで背中と腕を鍛える|Work through three rounds of rows, squats and curls. Start with light dumbbells for the first round.|ロウ、スクワット、カールを3周します。最初は軽いダンベルで動きを確認しましょう。
+band|Resistance band shoulders and back|バンドで肩と背中のトレーニング|Alternate band pull-aparts and wall push-ups, then rotate your shoulders against light resistance. No anchor needed.|バンドプルアパートと壁腕立て伏せを交互に行い、軽い負荷で肩を外旋します。バンドの固定器具は不要です。
+combo|Back, arms and core circuit|背中・腕・体幹の総合トレーニング|A full hour of dumbbell lifts, pushing and pulling with a band and wall, and floor exercises. No jumps.|ダンベル、バンドや壁を使った押す・引く動き、マットでの体幹トレーニングを組み合わせます。ジャンプはありません。
+A|Shoulder blade control and core|肩甲骨と体幹の安定トレーニング|Start with wall push-ups and curls, sit down for towel rows, then try prone W raises and bird dogs.|壁腕立て伏せやカールの後は座ってタオルロウを行い、うつ伏せのWレイズとバードドッグへ進みます。
+B|Lower body strength and balance|脚力と片脚バランス|Practice squats, use a chair for single-leg work and finish on the mat with glute bridges.|スクワットの後に椅子を使って片脚の動きを練習し、最後はマットでヒップリフトを行います。
+C|Back strength and side planks|背中と体幹の横方向の安定|Combine seated rows, prone T raises and side planks on both sides. Focus on a steady pelvis.|座って行うロウ、うつ伏せのTレイズ、左右のサイドプランクを組み合わせ、骨盤を安定させます。
+D|Gentle full-body mobility|全身をほぐすストレッチ|Circle the shoulders, hips and ankles. Finish with a standing calf stretch and seated hamstring stretch.|肩、股関節、足首を回します。仕上げに壁を使ってふくらはぎを伸ばし、座ってもも裏を伸ばします。
+yoga|Gentle yoga on the mat|マットでやさしいヨガ|Match your breath to cat-cow, bird dog and bridge movements. Finish lying on your back.|呼吸に合わせてキャットアンドカウ、バードドッグ、ヒップリフトを行い、仰向けで終えます。
+posture|Wall exercises for posture|壁を使った姿勢トレーニング|Warm up your shoulders, then practice forearm wall slides and wall push-ups with controlled shoulder blades.|肩を回してから、肩甲骨の動きを意識して前腕のウォールスライドと壁腕立て伏せを行います。
+desk|Quick movement break at your desk|デスクワークの合間の運動|Start with seated leg and shoulder movements. Stand up for hip circles and supported leg lifts.|椅子に座って脚と肩を動かし、立ち上がって腰回しと椅子につかまる脚の横上げを行います。
+chin|Seated neck and chin exercises|椅子で首とあごの姿勢を確認|Sit upright, draw your shoulder blades together and practice gentle chin tucks while looking straight ahead.|背筋を伸ばして肩甲骨を寄せます。視線を正面に保ちながら、軽くあごを引く練習をします。
+jaw|Seated jaw relaxation|座ってあごをリラックス|Rest your jaw, notice where your tongue and teeth sit, then breathe out and soften your cheeks.|あごの力を抜き、舌先と歯の位置を確認します。息を吐きながら頬をゆるめます。

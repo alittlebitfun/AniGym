@@ -2,8 +2,21 @@ import {phrases} from './lines.js'
 import {clips as femaleClips} from './clips.js'
 import {maleClips} from './male-clips.js'
 import {gear} from './gear.js'
-const selected=()=>gear().male?maleClips:femaleClips
-const pack=k=>gear().male?'male-'+k:k
+import {translations} from './i18n-lines.js'
+import {voicePacks} from './i18n-clips.js'
+const locales={zh:'zh-CN',en:'en-US',ja:'ja-JP'}
+let language='zh'
+export const voiceLanguage=()=>language
+export function setVoiceLanguage(lang){
+ if(!Object.hasOwn(locales,lang)||lang===language)return
+ silence()
+ language=lang
+ banks.clear()
+ requests.clear()
+}
+const messages=()=>language==='zh'?phrases:translations[language]
+const selected=()=>language==='zh'?(gear().male?maleClips:femaleClips):voicePacks[language][gear().male?'male':'female']
+const pack=k=>(language==='zh'?'':language+'-')+(gear().male?'male-':'')+k
 const banks=new Map(),requests=new Map()
 let context=null,gen=0,until=0,nodes=[],fallback=false
 export function duration(key){return selected()[key]?.[2]||.8}
@@ -55,13 +68,14 @@ export function silence(){
  if(fallback){window.speechSynthesis?.cancel();fallback=false}
 }
 function system(keys){
- const text=keys.map(k=>phrases[k]).filter(Boolean).join(' ')
+ const text=keys.map(k=>messages()[k]).filter(Boolean).join(' ')
  if(!text)return
  try{
  const u=new SpeechSynthesisUtterance(text)
- u.lang='zh-CN'
- const zh=speechSynthesis.getVoices().filter(v=>/^zh[-_]CN|^cmn/i.test(v.lang))
- const pick=(gear().male?zh.find(v=>/yunxi|yunyang|kangkang|云希|云扬|康康|云健/i.test(v.name)):zh.find(v=>/xiaoxiao|xiaoyi|tingting|ting-ting|ting ting|晓晓|晓伊|小艺|晓艺|婷婷|natural|premium/i.test(v.name)))||zh[0]
+ u.lang=locales[language]
+ const matches=speechSynthesis.getVoices().filter(v=>language==='zh'?/^zh[-_]CN|^cmn/i.test(v.lang):v.lang.split(/[-_]/)[0]===language)
+ const preferred=gear().male?/yunxi|yunyang|kangkang|云希|云扬|康康|云健|daniel|david|alex|ichiro|keita|otoya/i:/xiaoxiao|xiaoyi|ting.?ting|晓晓|晓伊|小艺|晓艺|婷婷|samantha|zira|nanami|kyoko|haruka/i
+ const pick=matches.find(v=>preferred.test(v.name))||matches.find(v=>v.lang===u.lang)||matches[0]
  if(pick)u.voice=pick
  u.rate=1;u.pitch=1;fallback=true
  speechSynthesis.speak(u)
@@ -70,7 +84,7 @@ function system(keys){
 export async function play(keys,force=true,budget=Infinity){
  if(!force&&performance.now()<until)return
  const clips=selected()
- const words=keys.filter(k=>k&&phrases[k])
+ const words=keys.filter(k=>k&&messages()[k])
  if(!words.length)return
  silence()
  const token=gen

@@ -22,3 +22,6 @@ test-results/
 !/mini/lab/coach-male.glb
 !/docs/home.png
 !/docs/workout.png
+
+!/mini/guide/media/share-*.jpg
+!/mini/guide/media/[a-z]*.svg

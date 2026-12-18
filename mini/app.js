@@ -8,7 +8,7 @@ import {showProfile} from './profile.js'
 import {entry,showGear,settings} from './gear.js'
 import * as bag from './gifts.js'
 import {coach,progress} from './coaching.js'
-import {prime,enableAudio,warm,chime,play,duration,silence as hush} from './voice.js'
+import {voiceLanguage,setVoiceLanguage,prime,enableAudio,warm,chime,play,duration,silence as hush} from './voice.js'
 import {courses,themes,suggestedCourse,group,stretchFor,resumeFor,withRest,retimeRest} from './courses.js'
 import {bounds,frame,heroBody,horizon,thumb} from './art.js'
 const $=s=>document.querySelector(s)
@@ -33,6 +33,28 @@ const get=(k,def)=>{try{return JSON.parse(localStorage.getItem('ogMini.'+k))??de
 function put(k,x){try{localStorage.setItem('ogMini.'+k,JSON.stringify(x));return true}catch{return false}}
 let resultRecord=null
 let sound=get('voice',true),focus=get('highlight',false),selected=0,filter='全部',session=null,timer,raf,lock,msgTimer,viewed
+const pageURL=new URL(location.href)
+const requested=pageURL.searchParams.get('voice')
+setVoiceLanguage(get('voiceLang','zh'))
+if(['zh','en','ja'].includes(requested)){
+ setVoiceLanguage(requested)
+ put('voiceLang',requested)
+ pageURL.searchParams.delete('voice')
+ history.replaceState(history.state,'',pageURL)
+}
+function voicePicker(){
+ const row=document.createElement('label')
+ row.className='voicePicker'
+ row.innerHTML=`<span>跟练语音 · Voice</span><select aria-label="跟练语音 / Audio / 音声"><option value="zh">中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select>`
+ const select=row.querySelector('select')
+ select.value=voiceLanguage()
+ select.onchange=()=>{
+  setVoiceLanguage(select.value)
+  put('voiceLang',select.value)
+  if(sound){enableAudio();speak('voice')}
+ }
+ return row
+}
 const viewFromURL=()=>{
  const v=new URLSearchParams(location.search).get('view')
  return ['themes','custom'].includes(v)?v:'featured'
@@ -191,6 +213,21 @@ function openCourse(c,push=true){
  const saved=savedProgress()
  const resume=saved?.id===c.id&&Date.now()-saved.ts<86400000
  app.innerHTML=overview(planned(c),{grade,icon,courseTime,fmt,resume,restButton})
+ const picker=voicePicker()
+ app.querySelector('.overviewActions')?.after(picker)
+ if(!c.custom && courses.some(o=>o.id===c.id)){
+  const slug='workouts/'+c.id.toLowerCase()+'/'
+  const links=document.createElement('div')
+  links.className='guideBar detailGuide'
+  for(const [lang,text] of [['zh','图文课程表'],['en','English'],['ja','日本語']]){
+   const a=document.createElement('a')
+   a.href='/mini/guide/'+lang+'/'+slug
+   a.lang=lang
+   a.textContent=text
+   links.append(a)
+  }
+  picker.after(links)
+ }
  window.scrollTo(0,0)
  refresh()
 }
@@ -208,7 +245,7 @@ function home(){
  refresh()
  cancelAnimationFrame(raf)
  app.innerHTML=`<header><div class="wrap between"><a class="brand" href="/mini/"><img src="/mini/mark.svg" alt=""><b>AniGym</b><em>次元健身房</em></a><nav class="flex">${entry}${bagButton()}${soundButton()}<button aria-label="用户档案" title="用户档案" data-op="profile">${icon('profile',22)}<span class="history-label">用户档案</span></button><button aria-label="设置" title="设置" data-op="settings">${icon('settings',21)}</button><i class="divider"></i><a class="repoLink" href="https://github.com/alittlebitfun/AniGym" target="_blank" rel="noopener noreferrer" aria-label="AniGym GitHub 开源仓库（新标签页打开）" title="在 GitHub 查看 AniGym 源代码">GitHub ${icon('link',16)}</a></nav></div></header>
- <main class="wrap"><section class="hero"></section><div class="selector between"><div class="courseHeading flex"><div class="librarySwitch flex" role="group" aria-label="选课方式"><button data-library="featured" aria-controls="courseGrid">精选课程</button><button data-library="themes" aria-controls="courseGrid">主题推荐</button><button data-library="custom" aria-controls="courseGrid">自定义课程</button></div>${restButton()}</div><div class="tabs flex" role="group" aria-label="课程分类">${['全部','进阶','器械','力量','有氧','放松','收藏'].map(k=>`<button data-filter="${k}">${k}</button>`).join('')}</div></div><div class="grid" id="courseGrid"></div><footer>量力而行，出现疼痛或头晕请暂停练习。</footer></main>`
+ <main class="wrap"><div class="guideBar"><a href="/mini/guide/zh/">课程与动作指南</a><a href="/mini/guide/en/" lang="en">English</a><a href="/mini/guide/ja/" lang="ja">日本語</a></div><section class="hero"></section><div class="selector between"><div class="courseHeading flex"><div class="librarySwitch flex" role="group" aria-label="选课方式"><button data-library="featured" aria-controls="courseGrid">精选课程</button><button data-library="themes" aria-controls="courseGrid">主题推荐</button><button data-library="custom" aria-controls="courseGrid">自定义课程</button></div>${restButton()}</div><div class="tabs flex" role="group" aria-label="课程分类">${['全部','进阶','器械','力量','有氧','放松','收藏'].map(k=>`<button data-filter="${k}">${k}</button>`).join('')}</div></div><div class="grid" id="courseGrid"></div><footer><div class="learnMore"><strong>AniGym 次元健身房 · 二次元教练陪你运动</strong><p>无需注册，在浏览器里跟着中文、英文或日文口令和 2D、3D 动作示范训练。</p><a href="/mini/guide/zh/#workouts">19 节居家课程</a> · <a href="/mini/guide/zh/#moves">100 个动作图解</a> · <a href="/mini/guide/zh/#faq">角色与常见问题</a></div>量力而行，出现疼痛或头晕请暂停练习。</footer></main>`
  showHero();grid()
 }
 function grade(c){
@@ -609,7 +646,10 @@ document.addEventListener('click',e=>{
  switch(b.dataset.op){
  case 'courses':if(history.state?.overview)history.back();else{home();window.scrollTo(0,0)}break
  case 'restSettings':restSettings();break
- case 'settings':settings(modal,pop,saved=>{home();if(sound)prime();toast(saved?'已切换教练':'切换仅本次有效')});break
+ case 'settings':
+  settings(modal,pop,saved=>{hush();home();if(sound)prime();toast(saved?'已切换教练':'切换仅本次有效')})
+  pop.querySelector('.pickCoach').prepend(voicePicker())
+  break
  case 'profile':pop.close();showProfile({modal,pop,getLog,getCourse,fmt,get,put,toast});break
  case 'gear':pop.close();showGear(modal,pop,bag.accessory(),saved=>{home();toast(saved?'搭配已保存':'已换装，当前浏览器无法保存')});break
  case 'bag':showBag();break

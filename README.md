@@ -1,19 +1,37 @@
 # AniGym · 次元健身房
 
-打开浏览器，挑一节课，跟着二次元教练和中文语音一起练。可以在工位坐着活动肩背，也可以拿起哑铃，按自己的节奏练完一组。
+**简体中文** · [English](README.en.md) · [日本語](README.ja.md)
+
+**你的第一家二次元健身房，开在浏览器里。**
+
+AniGym 是免费开源的居家跟练应用。选一位动漫教练，跟着中文、英文或日文语音和 2D、3D 动作示范练一组。无需下载或注册，手机和电脑都能用。
+
+[19 节课程](https://gym.aibitfun.com/mini/guide/zh/#workouts) · [100 个动作图解](https://gym.aibitfun.com/mini/guide/zh/#moves) · [English guide](https://gym.aibitfun.com/mini/guide/en/) · [日本語ガイド](https://gym.aibitfun.com/mini/guide/ja/)
 
 [在线跟练](https://gym.aibitfun.com/mini/) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
 
 ![首页展示今日推荐和不同器械、强度的课程](docs/home.png)
+
+## 从今天想练的一组开始
+
+- 在工位坐了很久？跟着做一节 [6 分钟工位坐姿舒展](https://gym.aibitfun.com/mini/guide/zh/workouts/chair/)，只需要一把椅子。
+- 想在家安静地运动？试试 [13 分钟低冲击有氧](https://gym.aibitfun.com/mini/guide/zh/workouts/step/)，全程不用跳。
+- 想看清一个动作？打开[哑铃弯举](https://gym.aibitfun.com/mini/guide/zh/moves/9101/)，进入 3D 动作室，转到侧面，暂停看手肘的位置。
 
 ## 可以怎么玩
 
 - **选一节现成的课**　14 节精选课和 5 节主题课，开始前可以查看动作顺序、目标肌群和预计时长。
 - **自己排课**　从 100 个动作中按部位和器械筛选，调整顺序、时长和组数，保存到当前浏览器。
 - **换个角度看动作**　跟练时可在 2D 和 3D 之间切换。进入动作室后，可以旋转模型、暂停或拖动进度条。橙色高亮表示目标部位。
-- **跟着口令练**　两位教练分别配有 249 条中文语音。训练支持换边、组间休息和断点续练。
+- **跟着口令练**　两位教练每人每种语言各有 249 条口令。在「设置」或课程详情页选择跟练语音，浏览器会记住选择。训练支持换边、组间休息和断点续练。
 
 ![哑铃弯举的 3D 跟练画面，包含肌群高亮、倒计时和动作提示](docs/workout.png)
+
+## 能让自己喜欢的角色当教练吗？
+
+**我们的愿景是让每个人都能和自己喜欢的角色一起运动。** 目前内置两位教练，2D 模式可以混搭发型、上衣、下装和鞋子，完成训练还能解锁饰品和拍立得。
+
+开发者可以按[角色模板](mini-tools/characters.md)适配原创或已获授权的角色。当前没有一键上传图片、Live2D 或 VRM 模型生成教练的功能。中英日三语指南提供课程和动作说明，播放器界面与配音为中文。
 
 ## 与 openGym 的关系
 
@@ -21,7 +39,7 @@ AniGym（次元健身房）是受 [DuarteSantos8/openGym](https://github.com/Dua
 
 - **动作编号**　AniGym 的 100 个动作中，89 个沿用 [openGym v1.4.7 动作目录](https://github.com/DuarteSantos8/openGym/tree/v1.4.7/catalogue/browse) 中的编号。例如，坐姿夹背在两个项目中都是 [`5128`](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/catalogue/exercises/5128.json)。其余 11 个使用 AniGym 自定义编号。
 - **训练计划**　AniGym 最初的六套计划采用了 openGym 的[计划格式](https://github.com/DuarteSantos8/openGym/blob/v1.4.7/frontend/src/lib/plan-share.js)。现在的[课程编排](mini/courses.js)仍用 `restSec` 和 `nextRestSec` 分别设置组间和换动作时的休息时间。AniGym 也保留了[动作提示和旧版进度映射](mini/plan.js)，方便老用户接着练。
-- **代码和内容**　AniGym 用原生 JavaScript 实现跟练界面，用 Python 和 SQLite 统计练习与收藏次数。运行时不依赖 openGym 的 React 前端或 Node.js 后端。课程、中文口令、2D 和 3D 动画均为 AniGym 单独制作，仓库未收录原项目的运动图片或动画。
+- **代码和内容**　AniGym 用原生 JavaScript 实现跟练界面，用 Python 和 SQLite 统计练习与收藏次数。运行时不依赖 openGym 的 React 前端或 Node.js 后端。课程、三语口令、2D 和 3D 动画均为 AniGym 单独制作，仓库未收录原项目的运动图片或动画。
 
 感谢 [@DuarteSantos8](https://github.com/DuarteSantos8) 和所有 [openGym 贡献者](https://github.com/DuarteSantos8/openGym/graphs/contributors) 整理并开放动作目录和训练计划格式。有了这份基础，AniGym 可以沿用熟悉的动作编号，专注于把每个动作示范清楚、用中文讲明白。
 
@@ -60,7 +78,7 @@ MINI_ORIGIN=https://fitness.example.org MINI_DB=/var/lib/mini/counters.sqlite py
 | 动作、节奏、换边 | [动作模板](mini-tools/movements.md) 和 `mini/keyframes.js` |
 | 课程与自定义编排 | `mini/courses.js`、`mini/custom.js`、`mini/composer.js` |
 | 角色与 3D 动画 | [角色模板](mini-tools/characters.md) 和 `mini-tools/lab/` |
-| 台词和音频区间 | `mini/lines.js`、`mini/clips.js`、`mini/male-clips.js` |
+| 台词和音频区间 | `mini/lines.js`、`mini/clips.js`、`mini/male-clips.js` 和[英日语音制作说明](mini-tools/voice/README.md) |
 | 预设课统计 | `community/server.py` 和 `community/courses.json` |
 
 使用 Node.js 22 和 npm。修改 3D 源码后重新构建，再提交 `mini/lab/` 的对应产物。
@@ -72,6 +90,12 @@ npm test
 ```
 
 浏览器回归测试使用本机 Google Chrome。测试会操作本机测试数据库中的收藏和练习次数。先关闭已有预览服务，在独立终端中运行 `MINI_DB=test.sqlite python3 dev.py`，再运行 `npm run test:browser`。
+
+### 三语指南和搜索入口
+
+[课程及动作目录 JSON](https://gym.aibitfun.com/mini/guide/catalog.json) 提供每一页的语言、标题、摘要和链接。另有 [站点地图](https://gym.aibitfun.com/mini/sitemap.xml) 和 [llms.txt](https://gym.aibitfun.com/mini/llms.txt)。
+
+修改课程、动作或翻译后运行 `npm run build:seo` 和 `npm run test:seo`。自行部署请先设置 `ANIGYM_ORIGIN` 为站点源地址，例如 `https://fitness.example.org`，再生成并检查页面，避免规范网址指向演示站。模板、分享卡和站点路由见 [指南构建说明](mini-tools/seo/README.md)。
 
 ## 许可
 

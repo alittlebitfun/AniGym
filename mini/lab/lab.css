@@ -64,3 +64,5 @@ footer{gap:12px;padding:18px 4px 28px}summary{cursor:pointer}footer a{text-decor
 #flip[hidden]{display:none}
 #options{grid-template-columns:1fr 1fr}
 .pick{justify-content:center}
+footer{flex-wrap:wrap}
+footer>a{display:inline-block;white-space:nowrap;margin-right:8px}

@@ -1,0 +1,2954 @@
+{
+  "name": "AniGym",
+  "repository": "https://github.com/alittlebitfun/AniGym",
+  "playerLanguage": "zh-CN",
+  "voiceLanguages": [
+    "zh-CN",
+    "en-US",
+    "ja-JP"
+  ],
+  "workouts": 19,
+  "exercises": 100,
+  "pages": [
+    {
+      "lang": "zh-CN",
+      "title": "二次元健身指南｜19 节居家跟练课与 100 个动作 | AniGym",
+      "description": "AniGym 次元健身房是一款免费开源的网页跟练应用。选一位动漫教练，跟着中文、英文或日文口令和 2D、3D 示范在家运动。无需注册或下载。 在设置或课程页切换跟练语音。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/",
+      "faq": [
+        [
+          "可以上传自己喜欢的动漫角色吗？",
+          "当前可选择两位教练，并在 2D 模式下搭配发型、上衣、下装和鞋子。开发者可以按模板适配新角色。目前没有一键导入图片、Live2D 或 VRM 的功能。"
+        ],
+        [
+          "如何切换教练语音？",
+          "在设置或课程详情的「跟练语音」里选择中文、English 或日本語。两位教练都能用三种语言讲动作、数次数、提示换边和休息。浏览器会记住你的选择。"
+        ],
+        [
+          "一定要用器械吗？",
+          "不需要。可以先试 8 分钟全身活力唤醒，或试试不跳跃的低冲击全身有氧。每节课都列出了需要准备的物品。"
+        ],
+        [
+          "能自己排课吗？",
+          "在首页打开「自定义课程」，从 100 个动作中选择，调整顺序、时长和组数。自定义课程、训练历史和体重记录保存在当前浏览器。预设课的练习与收藏次数由站点单独统计。"
+        ],
+        [
+          "AniGym 和 openGym 是什么关系？",
+          "AniGym 受 openGym 启发，独立开发和维护。100 个动作中有 89 个沿用了 openGym v1.4.7 的编号。两者无需共用账户或后端。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "title": "8 分钟 全身活力唤醒 | AniGym",
+      "description": "8 分钟 全身活力唤醒 · 无器械。肩髋热身，接两轮侧点、深蹲和上背下拉。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/wake/",
+      "id": "wake",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "6 分钟 工位坐姿舒展 | AniGym",
+      "description": "6 分钟 工位坐姿舒展 · 一把椅子。坐着活动双腿，再用夹背和外旋放松肩颈。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/chair/",
+      "id": "chair",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "8 分钟 睡前肩颈放松 | AniGym",
+      "description": "8 分钟 睡前肩颈放松 · 床或垫子。仰卧收下巴，侧卧练肩袖和开书，最后放松呼吸。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/bed/",
+      "id": "bed",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "8 分钟 核心稳定入门 | AniGym",
+      "description": "8 分钟 核心稳定入门 · 瑜伽垫。仰卧学会稳住腰背，最后翻身做鸟狗式。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/abs/",
+      "id": "abs",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "13 分钟 低冲击全身有氧 | AniGym",
+      "description": "13 分钟 低冲击全身有氧 · 无器械。不用跳。深蹲、站姿下拉和左右侧点轮换。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/step/",
+      "id": "step",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "15 分钟 开合跳 · 心肺间歇 | AniGym",
+      "description": "15 分钟 开合跳 · 心肺间歇 · 无器械。三轮短间歇，跳跃后接深蹲与侧点，逐步降速。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/interval/",
+      "id": "interval",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "22 分钟 臀腿核心 · 进阶 | AniGym",
+      "description": "22 分钟 臀腿核心 · 进阶 · 垫子、墙面。先蹲起和提踵，再用臀桥、死虫式和侧桥稳住骨盆。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/lower/",
+      "id": "lower",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "15 分钟 哑铃 · 背臂力量 | AniGym",
+      "description": "15 分钟 哑铃 · 背臂力量 · 一对哑铃。划船、深蹲和弯举三轮。第一轮先用轻重量。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/dumbbells/",
+      "id": "dumbbells",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "11 分钟 弹力带 · 肩背 | AniGym",
+      "description": "11 分钟 弹力带 · 肩背 · 长弹力带、墙面。拉开与推墙交替，轻阻力外旋练肩袖。无需固定点。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/band/",
+      "id": "band",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "60 分钟 背臂核心 · 综合 | AniGym",
+      "description": "60 分钟 背臂核心 · 综合 · 哑铃、长带、墙面、垫子。哑铃、推拉、垫上核心分段练，整节无跳跃。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/combo/",
+      "id": "combo",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "19 分钟 背臂核心 · 肩胛稳定 | AniGym",
+      "description": "19 分钟 背臂核心 · 肩胛稳定 · 长毛巾、墙面、垫子。推墙、弯举后坐下划船，再做俯卧 W 和鸟狗式。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/a/",
+      "id": "A",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "16 分钟 下肢力量与稳定 | AniGym",
+      "description": "16 分钟 下肢力量与稳定 · 椅子、墙面、垫子。深蹲后扶椅练单腿控制，最后仰卧做臀桥。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/b/",
+      "id": "B",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "20 分钟 背臂核心 · 侧向稳定 | AniGym",
+      "description": "20 分钟 背臂核心 · 侧向稳定 · 长毛巾、墙面、垫子。划船和俯卧 T 接左右侧桥，重点控制骨盆。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/c/",
+      "id": "C",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "11 分钟 全身舒展与恢复 | AniGym",
+      "description": "11 分钟 全身舒展与恢复 · 椅子、墙面。轻柔活动肩、髋、踝，再靠墙拉伸小腿，坐下放松腿后侧。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/d/",
+      "id": "D",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "8 分钟 瑜伽舒展 | AniGym",
+      "description": "8 分钟 瑜伽舒展 · 瑜伽垫。跟着呼吸做猫牛式、鸟狗式和桥式。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/yoga/",
+      "id": "yoga",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "8 分钟 体态改善 | AniGym",
+      "description": "8 分钟 体态改善 · 一面墙。靠墙滑臂，练习肩胛控制。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/posture/",
+      "id": "posture",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "5 分钟 久坐疲劳缓解 | AniGym",
+      "description": "5 分钟 久坐疲劳缓解 · 一把椅子。先坐着松肩，再起身活动髋腿。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/desk/",
+      "id": "desk",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "4 分钟 下巴与颈部体态 | AniGym",
+      "description": "4 分钟 下巴与颈部体态 · 一把椅子。平视，轻收下巴，练习坐姿头颈对齐。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/chin/",
+      "id": "chin",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "3 分钟 下颌与咬肌放松 | AniGym",
+      "description": "3 分钟 下颌与咬肌放松 · 一把椅子。松开牙关，找到舌尖和牙齿的休息位置。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/jaw/",
+      "id": "jaw",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃弯举 · 动作示范与要领 | AniGym",
+      "description": "哑铃弯举 · 哑铃 · 手臂。双手各握一只轻哑铃，掌心朝前。上臂贴身，屈肘举起，慢慢放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9101/",
+      "id": "9101",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃俯身划船 · 动作示范与要领 | AniGym",
+      "description": "哑铃俯身划船 · 哑铃 · 背部。双手各握一只哑铃，屈膝，屈髋前倾。双肘贴身向后拉，慢慢放回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9102/",
+      "id": "9102",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃深蹲 · 动作示范与要领 | AniGym",
+      "description": "哑铃深蹲 · 哑铃 · 下肢。双手各握一只哑铃垂在体侧。臀部向后坐，脚掌踩稳再站起。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9103/",
+      "id": "9103",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "弹力带水平拉开 · 动作示范与要领 | AniGym",
+      "description": "弹力带水平拉开 · 弹力带 · 背部。双手在胸前握住长弹力带，手肘微弯。向两边拉开，慢慢收回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9104/",
+      "id": "9104",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "弹力带肩外旋 · 动作示范与要领 | AniGym",
+      "description": "弹力带肩外旋 · 弹力带 · 肩颈。双肘贴身弯成直角。双手握住弹力带，把前臂向外打开，再慢慢收回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9105/",
+      "id": "9105",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃耸肩 · 动作示范与要领 | AniGym",
+      "description": "哑铃耸肩 · 哑铃 · 背部。双手持轻哑铃垂在体侧，肩膀向上提，再缓慢放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0406/",
+      "id": "0406",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃前平举 · 动作示范与要领 | AniGym",
+      "description": "哑铃前平举 · 哑铃 · 肩颈。双手握轻哑铃，向前举到肩高，慢慢放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0310/",
+      "id": "0310",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃侧平举 · 动作示范与要领 | AniGym",
+      "description": "哑铃侧平举 · 哑铃 · 肩颈。手肘微弯，双手向两侧抬到肩高，再慢慢放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0334/",
+      "id": "0334",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃俯身反向飞鸟 · 动作示范与要领 | AniGym",
+      "description": "哑铃俯身反向飞鸟 · 哑铃 · 背部。屈髋前倾，双臂垂下，向两侧展开，再慢慢合拢。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0383/",
+      "id": "0383",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃站姿推举 · 动作示范与要领 | AniGym",
+      "description": "哑铃站姿推举 · 哑铃 · 肩颈。轻哑铃放在肩膀两侧，向上推起，控制着放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0426/",
+      "id": "0426",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃锤式弯举 · 动作示范与要领 | AniGym",
+      "description": "哑铃锤式弯举 · 哑铃 · 手臂。掌心相对，拇指朝上，屈肘举起哑铃，再放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0313/",
+      "id": "0313",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃俯身臂屈伸 · 动作示范与要领 | AniGym",
+      "description": "哑铃俯身臂屈伸 · 哑铃 · 手臂。俯身，手肘提到身侧，向后伸直小臂，再弯回来。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0333/",
+      "id": "0333",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃罗马尼亚硬拉 · 动作示范与要领 | AniGym",
+      "description": "哑铃罗马尼亚硬拉 · 哑铃 · 髋臀。膝盖微屈，臀部后推，哑铃沿腿下放，再收臀站起。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/1459/",
+      "id": "1459",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃站姿提踵 · 动作示范与要领 | AniGym",
+      "description": "哑铃站姿提踵 · 哑铃 · 下肢。轻哑铃垂在身体两侧，双脚跟慢慢抬起，再落下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0417/",
+      "id": "0417",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃深蹲推举 · 动作示范与要领 | AniGym",
+      "description": "哑铃深蹲推举 · 哑铃 · 下肢。轻哑铃放在肩旁，先深蹲，起身后上推，再回肩旁。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5066/",
+      "id": "5066",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "哑铃前弓步 · 动作示范与要领 | AniGym",
+      "description": "哑铃前弓步 · 哑铃 · 下肢。双手持轻哑铃，向前迈步，屈膝下沉，蹬地退回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0336/",
+      "id": "0336",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "弹力带弯举 · 动作示范与要领 | AniGym",
+      "description": "弹力带弯举 · 弹力带 · 手臂。双脚踩牢长带中段，握住两端，屈肘拉起再慢慢放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4063/",
+      "id": "4063",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "弹力带前平举 · 动作示范与要领 | AniGym",
+      "description": "弹力带前平举 · 弹力带 · 肩颈。脚底踩稳长带中段，双手向前抬到肩高，缓慢回落。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0978/",
+      "id": "0978",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "弹力带侧平举 · 动作示范与要领 | AniGym",
+      "description": "弹力带侧平举 · 弹力带 · 肩颈。踩稳长带中段，双手向两侧抬起，慢慢放回身侧。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0907/",
+      "id": "0907",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "弹力带硬拉 · 动作示范与要领 | AniGym",
+      "description": "弹力带硬拉 · 弹力带 · 髋臀。踩牢长带中段，屈髋屈膝握住两端，蹬地站直再下放。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4618/",
+      "id": "4618",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "弹力带俯身划船 · 动作示范与要领 | AniGym",
+      "description": "弹力带俯身划船 · 弹力带 · 背部。双脚踩牢长带，屈髋前倾，手肘向后拉，再慢慢放开。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3899/",
+      "id": "3899",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "侧点开合 · 动作示范与要领 | AniGym",
+      "description": "侧点开合 · 无器械 · 下肢。一脚向侧面点地，同时双臂向两侧抬起。收回再换脚，每次点地算一次。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9107/",
+      "id": "9107",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "站姿 W 下拉 · 动作示范与要领 | AniGym",
+      "description": "站姿 W 下拉 · 无器械 · 背部。站直，双臂向上伸。把手肘拉向身体两侧，轻轻夹背，双臂呈 W 形。再伸回舒服的高度。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9108/",
+      "id": "9108",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "开合跳 · 动作示范与要领 | AniGym",
+      "description": "开合跳 · 无器械 · 下肢。轻跳分腿，双手向上举。屈膝轻落，再跳回并拢。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9106/",
+      "id": "9106",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "徒手深蹲 · 动作示范与要领 | AniGym",
+      "description": "徒手深蹲 · 无器械 · 下肢。臀部向后坐，膝盖对准脚尖，呼气站起来。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/1197/",
+      "id": "1197",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "轻松走 · 动作示范与要领 | AniGym",
+      "description": "轻松走 · 无器械 · 下肢。目光看向前方，小步走起来，双臂自然摆动。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/2258/",
+      "id": "2258",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "快走 · 动作示范与要领 | AniGym",
+      "description": "快走 · 无器械 · 下肢。手肘微弯，步子小一点，稍微加快节奏。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3004/",
+      "id": "3004",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "原地踏步 · 动作示范与要领 | AniGym",
+      "description": "原地踏步 · 无器械 · 下肢。身体站直，交替抬膝，对侧手臂向前摆。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4420/",
+      "id": "4420",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "肩绕环 · 动作示范与要领 | AniGym",
+      "description": "肩绕环 · 无器械 · 肩颈。两臂放松，肩膀慢慢向上、向后，再沉下来。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4395/",
+      "id": "4395",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "站姿绕髋 · 动作示范与要领 | AniGym",
+      "description": "站姿绕髋 · 无器械 · 髋臀。双脚与肩同宽，双手扶髋，用骨盆画小圈。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3411/",
+      "id": "3411",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "扶墙提踵 · 动作示范与要领 | AniGym",
+      "description": "扶墙提踵 · 墙面 · 下肢。双手轻扶墙，脚跟慢慢抬起，停一拍再落下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3120/",
+      "id": "3120",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "前臂滑墙 · 动作示范与要领 | AniGym",
+      "description": "前臂滑墙 · 墙面 · 肩颈。前臂贴墙，呼气向上滑，吸气慢慢滑回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/2941/",
+      "id": "2941",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "靠墙俯卧撑 · 动作示范与要领 | AniGym",
+      "description": "靠墙俯卧撑 · 墙面 · 胸部。双手扶墙，屈肘靠近墙面，呼气推回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0659/",
+      "id": "0659",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "自阻力弯举 · 动作示范与要领 | AniGym",
+      "description": "自阻力弯举 · 无器械 · 手臂。手肘贴身，掌心朝上，另一手轻压前臂，弯起再慢放。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/2922/",
+      "id": "2922",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "站姿髋外展 · 动作示范与要领 | AniGym",
+      "description": "站姿髋外展 · 椅子 · 髋臀。扶稳椅背，脚尖向前，一条腿向侧面抬起，再慢慢收回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0791/",
+      "id": "0791",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "站姿屈膝 · 动作示范与要领 | AniGym",
+      "description": "站姿屈膝 · 椅子 · 下肢。扶稳椅背，膝盖朝下，脚跟慢慢靠近臀部再放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0795/",
+      "id": "0795",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "靠墙拉伸小腿 · 动作示范与要领 | AniGym",
+      "description": "靠墙拉伸小腿 · 墙面 · 下肢。双手扶墙，前腿微屈，后脚跟踩实，重心稍稍前移。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/1377/",
+      "id": "1377",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "扶椅踝绕环 · 动作示范与要领 | AniGym",
+      "description": "扶椅踝绕环 · 椅子 · 下肢。扶好椅背，抬起一只脚，用脚尖慢慢画小圈。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8188/",
+      "id": "8188",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "站姿耸肩 · 动作示范与要领 | AniGym",
+      "description": "站姿耸肩 · 无器械 · 背部。双臂自然下垂，肩膀轻轻向上提，再慢慢沉下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4361/",
+      "id": "4361",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "直臂小绕环 · 动作示范与要领 | AniGym",
+      "description": "直臂小绕环 · 无器械 · 肩颈。双臂向两侧抬平，用手指在空中画小圈。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3905/",
+      "id": "3905",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "站姿交替直拳 · 动作示范与要领 | AniGym",
+      "description": "站姿交替直拳 · 无器械 · 手臂。屈膝站稳，双手护在脸前，交替向前出拳再收回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3531/",
+      "id": "3531",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "徒手早安式 · 动作示范与要领 | AniGym",
+      "description": "徒手早安式 · 无器械 · 髋臀。膝盖微屈，臀部向后推，上身前倾，再收臀站直。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5555/",
+      "id": "5555",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "相扑深蹲 · 动作示范与要领 | AniGym",
+      "description": "相扑深蹲 · 无器械 · 下肢。双脚宽于肩，脚尖稍向外，屈膝下蹲，踩稳站起。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/1064/",
+      "id": "1064",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "原地分腿蹲 · 动作示范与要领 | AniGym",
+      "description": "原地分腿蹲 · 无器械 · 下肢。双脚前后分开，后脚跟提起，屈膝下沉再站起。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0781/",
+      "id": "0781",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "交替侧弓步 · 动作示范与要领 | AniGym",
+      "description": "交替侧弓步 · 无器械 · 髋臀。双脚分开，向一侧屈膝坐髋，蹬地回中，再换边。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/2972/",
+      "id": "2972",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "扶椅直腿后伸 · 动作示范与要领 | AniGym",
+      "description": "扶椅直腿后伸 · 椅子 · 髋臀。轻扶椅背，一条腿向后伸，再慢慢收回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/2737/",
+      "id": "2737",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "靠墙静蹲 · 动作示范与要领 | AniGym",
+      "description": "靠墙静蹲 · 墙面 · 下肢。背部贴墙，双脚向前，屈膝停在能稳住的位置。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/7557/",
+      "id": "7557",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "瑜伽树式起落 · 动作示范与要领 | AniGym",
+      "description": "瑜伽树式起落 · 无器械 · 下肢。站稳，脚掌轻靠另一侧小腿内侧，双手合十，再落脚。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0961/",
+      "id": "0961",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "瑜伽战士二式 · 动作示范与要领 | AniGym",
+      "description": "瑜伽战士二式 · 无器械 · 下肢。双臂展开，前脚向外转，前膝弯曲，停稳再伸直。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4410/",
+      "id": "4410",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "交替提膝拍腿 · 动作示范与要领 | AniGym",
+      "description": "交替提膝拍腿 · 无器械 · 下肢。双手放在身前，轮流抬膝，让大腿轻碰手掌。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5537/",
+      "id": "5537",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "站姿侧卷腹 · 动作示范与要领 | AniGym",
+      "description": "站姿侧卷腹 · 无器械 · 核心。双手放在耳旁，向侧面抬膝，让同侧肘膝靠近。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4366/",
+      "id": "4366",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿收下巴 · 动作示范与要领 | AniGym",
+      "description": "坐姿收下巴 · 椅子 · 肩颈。眼睛平视，头轻轻向正后方平移，停两秒再回到原位。头晕或疼痛就停。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5063/",
+      "id": "5063",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "牙关放松 · 动作示范与要领 | AniGym",
+      "description": "牙关放松 · 椅子 · 下颌。坐稳，放松肩膀和嘴唇，上下牙之间自然留一条小缝。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9201/",
+      "id": "9201",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "舌尖轻放 · 动作示范与要领 | AniGym",
+      "description": "舌尖轻放 · 椅子 · 下颌。舌尖轻放在上门牙后方的上腭，保持上下牙分开，吞咽后再放松。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9202/",
+      "id": "9202",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "咬肌放松呼吸 · 动作示范与要领 | AniGym",
+      "description": "咬肌放松呼吸 · 椅子 · 下颌。呼气时让脸颊和下巴松下来，牙齿自然分开，肩膀下沉。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9203/",
+      "id": "9203",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿脚滑动 · 动作示范与要领 | AniGym",
+      "description": "坐姿脚滑动 · 椅子 · 下肢。坐稳，脚跟贴地，一只脚向前滑，收回来再换脚。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5481/",
+      "id": "5481",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿夹背 · 动作示范与要领 | AniGym",
+      "description": "坐姿夹背 · 椅子 · 背部。坐直，手臂自然垂下，肩胛骨轻轻靠拢，停两秒再松开。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5128/",
+      "id": "5128",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "椅上点肩 · 动作示范与要领 | AniGym",
+      "description": "椅上点肩 · 椅子 · 肩颈。双脚踩稳，手交替轻点对侧肩膀，放回腿上再换手。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8652/",
+      "id": "8652",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "椅上外旋 · 动作示范与要领 | AniGym",
+      "description": "椅上外旋 · 椅子 · 肩颈。坐直，屈肘贴身，前臂向两侧慢慢打开再合上。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8617/",
+      "id": "8617",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "椅上大腿后侧拉伸 · 动作示范与要领 | AniGym",
+      "description": "椅上大腿后侧拉伸 · 椅子 · 下肢。坐稳，前伸一条腿，脚跟着地，从髋部慢慢往前倾。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/10462/",
+      "id": "10462",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿毛巾划船 · 动作示范与要领 | AniGym",
+      "description": "坐姿毛巾划船 · 毛巾、垫子 · 背部。毛巾绕过双脚中部，脚轻推，双肘向后拉，停一下再松开。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3848/",
+      "id": "3848",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿交替伸膝 · 动作示范与要领 | AniGym",
+      "description": "坐姿交替伸膝 · 椅子 · 下肢。坐稳，绷紧大腿前侧，抬起小腿，放下再换腿。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8744/",
+      "id": "8744",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿单脚提踵 · 动作示范与要领 | AniGym",
+      "description": "坐姿单脚提踵 · 椅子 · 下肢。坐直，一侧前脚掌踩稳，抬起脚跟，再缓缓放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/11650/",
+      "id": "11650",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "椅上向上伸展 · 动作示范与要领 | AniGym",
+      "description": "椅上向上伸展 · 椅子 · 背部。坐直，双手向上伸，拉长身体两侧，再慢慢放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8431/",
+      "id": "8431",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿侧屈 · 动作示范与要领 | AniGym",
+      "description": "坐姿侧屈 · 椅子 · 核心。一手向上伸，身体向另一侧弯，再回到正中。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8311/",
+      "id": "8311",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿平推 · 动作示范与要领 | AniGym",
+      "description": "坐姿平推 · 椅子 · 胸部。双手收在胸前，向前平推，慢慢收回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8618/",
+      "id": "8618",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿推肩 · 动作示范与要领 | AniGym",
+      "description": "坐姿推肩 · 椅子 · 肩颈。双手放在肩膀两侧，向上推，再屈肘放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8633/",
+      "id": "8633",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿过顶臂屈伸 · 动作示范与要领 | AniGym",
+      "description": "坐姿过顶臂屈伸 · 椅子 · 手臂。双臂举起，屈肘让手落向脑后，再向上伸直。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8654/",
+      "id": "8654",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "椅上猫牛式 · 动作示范与要领 | AniGym",
+      "description": "椅上猫牛式 · 椅子 · 背部。手扶大腿，呼气轻轻弓背，吸气展开胸口。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/11095/",
+      "id": "11095",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿髋屈前倾 · 动作示范与要领 | AniGym",
+      "description": "坐姿髋屈前倾 · 椅子 · 髋臀。坐在椅子前半段，从髋部向前折，再慢慢坐直。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8433/",
+      "id": "8433",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿后倾收腹 · 动作示范与要领 | AniGym",
+      "description": "坐姿后倾收腹 · 椅子 · 核心。双手前伸，收紧腹部，身体稍向后倾，再坐直。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8423/",
+      "id": "8423",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿屈肘夹胸 · 动作示范与要领 | AniGym",
+      "description": "坐姿屈肘夹胸 · 椅子 · 胸部。弯曲手肘，前臂竖直，双肘向胸前靠拢，再打开。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8616/",
+      "id": "8616",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "坐姿交替出拳 · 动作示范与要领 | AniGym",
+      "description": "坐姿交替出拳 · 椅子 · 胸部。双拳收在胸前，转动上身，交替向斜前方出拳。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/8424/",
+      "id": "8424",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "仰卧腹式呼吸 · 动作示范与要领 | AniGym",
+      "description": "仰卧腹式呼吸 · 垫子 · 核心。仰卧屈膝，双手放在腹部，吸气时双手微微升起，呼气时落下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9977/",
+      "id": "9977",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "仰卧收下巴 · 动作示范与要领 | AniGym",
+      "description": "仰卧收下巴 · 垫子 · 肩颈。头枕薄枕，像轻轻点头一样收下巴，保持三秒再放松。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5062/",
+      "id": "5062",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "侧卧肩外旋 · 动作示范与要领 | AniGym",
+      "description": "侧卧肩外旋 · 垫子 · 肩颈。侧卧，肘弯成直角，上臂贴身，前臂缓慢向上转再回来。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/6754/",
+      "id": "6754",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "仰卧肩部画弧 · 动作示范与要领 | AniGym",
+      "description": "仰卧肩部画弧 · 垫子 · 肩颈。仰卧，双臂从身体两侧缓缓向头顶画弧，再原路返回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3413/",
+      "id": "3413",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "侧卧开书 · 动作示范与要领 | AniGym",
+      "description": "侧卧开书 · 垫子 · 背部。侧卧屈膝，双膝叠放，胸口带着上侧手臂慢慢打开，再合回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3414/",
+      "id": "3414",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "双脚臀桥 · 动作示范与要领 | AniGym",
+      "description": "双脚臀桥 · 垫子 · 髋臀。仰卧屈膝，脚跟压地，呼气抬髋，停一下再放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/2471/",
+      "id": "2471",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "死虫式 · 动作示范与要领 | AniGym",
+      "description": "死虫式 · 垫子 · 核心。仰卧屈膝，手臂向上伸。呼气时放低对侧手脚，收回换边。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0276/",
+      "id": "0276",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "猫牛式 · 动作示范与要领 | AniGym",
+      "description": "猫牛式 · 垫子 · 核心。四点跪姿，手在肩下，膝在髋下。吸气轻抬胸，呼气收腹拱背，头跟着脊柱自然移动。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4580/",
+      "id": "4580",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "鸟狗式 · 动作示范与要领 | AniGym",
+      "description": "鸟狗式 · 垫子 · 核心。手膝撑地，伸出一只手和对侧腿，停稳再收回换边。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/1241/",
+      "id": "1241",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "屈膝侧桥 · 动作示范与要领 | AniGym",
+      "description": "屈膝侧桥 · 垫子 · 核心。侧卧屈膝，肘放在肩正下方，用前臂和膝盖支撑，抬起髋部。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0133/",
+      "id": "0133",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "俯卧 W 提拉 · 动作示范与要领 | AniGym",
+      "description": "俯卧 W 提拉 · 垫子 · 背部。俯卧，双臂弯成 W 形，轻夹肩胛，手和肘稍稍离地。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5042/",
+      "id": "5042",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "俯卧 T 提拉 · 动作示范与要领 | AniGym",
+      "description": "俯卧 T 提拉 · 垫子 · 背部。俯卧，双臂向两侧展开，拇指朝上，抬高一点再慢放。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3225/",
+      "id": "3225",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "前臂平板支撑 · 动作示范与要领 | AniGym",
+      "description": "前臂平板支撑 · 垫子 · 核心。手肘在肩膀下方，前臂撑地，身体从头到脚跟成直线。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0463/",
+      "id": "0463",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "直臂平板支撑 · 动作示范与要领 | AniGym",
+      "description": "直臂平板支撑 · 垫子 · 核心。手掌撑在肩膀下方，双腿向后伸，收腹稳住身体。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5159/",
+      "id": "5159",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "跪姿俯卧撑 · 动作示范与要领 | AniGym",
+      "description": "跪姿俯卧撑 · 垫子 · 胸部。膝盖着地，肩到膝盖成直线，屈肘降低胸口，再推起。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/1182/",
+      "id": "1182",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "标准俯卧撑 · 动作示范与要领 | AniGym",
+      "description": "标准俯卧撑 · 垫子 · 胸部。双手略宽于肩，屈肘让胸口靠近地面，推地起身。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0662/",
+      "id": "0662",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "慢速登山式 · 动作示范与要领 | AniGym",
+      "description": "慢速登山式 · 垫子 · 核心。双手撑地，交替向胸口收膝，一脚还原再换脚。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0630/",
+      "id": "0630",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "平板交替抬腿 · 动作示范与要领 | AniGym",
+      "description": "平板交替抬腿 · 垫子 · 核心。前臂撑地，轮流将一条腿向后抬起一点，再放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3501/",
+      "id": "3501",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "平板屈膝点地 · 动作示范与要领 | AniGym",
+      "description": "平板屈膝点地 · 垫子 · 核心。前臂支撑，双膝轻轻弯曲点地，然后伸直。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/9999/",
+      "id": "9999",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "仰卧卷腹 · 动作示范与要领 | AniGym",
+      "description": "仰卧卷腹 · 垫子 · 核心。屈膝仰卧，双手向膝盖伸，呼气卷起肩胛，再缓缓落下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/0274/",
+      "id": "0274",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "仰卧交替点地 · 动作示范与要领 | AniGym",
+      "description": "仰卧交替点地 · 垫子 · 核心。仰卧抬腿，膝盖弯成直角，交替把脚尖放向地面。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/6002/",
+      "id": "6002",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "仰卧双腿上举 · 动作示范与要领 | AniGym",
+      "description": "仰卧双腿上举 · 垫子 · 核心。仰卧，双腿一起抬起，再慢慢降到能稳住腰的位置。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/1163/",
+      "id": "1163",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "单腿臀桥 · 动作示范与要领 | AniGym",
+      "description": "单腿臀桥 · 垫子 · 髋臀。仰卧，一脚踩地，另一腿伸直，收臀抬髋再放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/2474/",
+      "id": "2474",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "臀桥踏步 · 动作示范与要领 | AniGym",
+      "description": "臀桥踏步 · 垫子 · 髋臀。抬起臀部，髋部稳住，左右脚轮流离地再放回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/3561/",
+      "id": "3561",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "俯卧对侧抬手腿 · 动作示范与要领 | AniGym",
+      "description": "俯卧对侧抬手腿 · 垫子 · 背部。俯卧，轻抬一侧手臂和对侧腿，慢慢放下再换边。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/4702/",
+      "id": "4702",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "俯卧 Y 提拉 · 动作示范与要领 | AniGym",
+      "description": "俯卧 Y 提拉 · 垫子 · 背部。俯卧，双臂向斜上方伸直，拇指向上，轻抬再放下。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5822/",
+      "id": "5822",
+      "type": "moves"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "俯卧 W 转 Y · 动作示范与要领 | AniGym",
+      "description": "俯卧 W 转 Y · 垫子 · 背部。俯卧屈肘，轻抬双臂，向斜上方伸直，再收回。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/moves/5048/",
+      "id": "5048",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Anime workout guide: 19 home workouts and 100 exercises | AniGym",
+      "description": "AniGym is a free, open-source fitness app with two anime coaches. Follow English voice cues at home or explore 2D and 3D exercise demos. No sign-up or app download. English audio is selected when you open the player here. Controls are in Chinese.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/",
+      "faq": [
+        [
+          "Can I import my own anime character?",
+          "Choose between two built-in coaches and mix hairstyles, tops, bottoms and shoes in 2D. Developers can adapt character templates in the source. The app does not yet import images, Live2D or VRM files directly."
+        ],
+        [
+          "Can I work out with English voice coaching?",
+          "Yes. Both coaches explain exercises, count reps and cue side changes and breaks in English, Japanese or Mandarin Chinese. Choose Voice on the workout page or in settings. This browser remembers your choice."
+        ],
+        [
+          "Do I need equipment?",
+          "Start with the 8-minute full-body warm-up or the no-jump cardio workout. Both are equipment-free. Each workout lists what you need."
+        ],
+        [
+          "Can I build a routine?",
+          "Select 自定义课程 (Custom workouts) in the player, choose exercises, and change their order, duration and sets. Routines, training history and weight entries stay in this browser. The site counts practices and favorites for preset workouts separately."
+        ],
+        [
+          "How is AniGym related to openGym?",
+          "AniGym is independently developed and maintained. It draws inspiration from openGym and shares 89 exercise IDs with openGym v1.4.7. It runs without an openGym account or server."
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "title": "8 min Full-body warm-up | AniGym",
+      "description": "8 min Full-body warm-up · No equipment. Loosen your shoulders and hips, then do two rounds of step jacks, squats and W pulldowns. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/wake/",
+      "id": "wake",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "6 min Seated desk stretches | AniGym",
+      "description": "6 min Seated desk stretches · Chair. Stay seated for heel slides, shoulder taps, shoulder blade squeezes and gentle shoulder rotations. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/chair/",
+      "id": "chair",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "8 min Bedtime neck and shoulder stretches | AniGym",
+      "description": "8 min Bedtime neck and shoulder stretches · Bed or mat. Start lying on your back. Move onto your side for shoulder rotations and open books, then finish with slow breathing. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/bed/",
+      "id": "bed",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "8 min Core stability for beginners | AniGym",
+      "description": "8 min Core stability for beginners · Yoga mat. Start with breathing and glute bridges, practice dead bugs on your back, then turn over for bird dogs. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/abs/",
+      "id": "abs",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "13 min Low-impact cardio without jumping | AniGym",
+      "description": "13 min Low-impact cardio without jumping · No equipment. March in place to start, then alternate side steps, squats and standing W pulldowns. No jumping required. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/step/",
+      "id": "step",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "15 min Jumping jack intervals | AniGym",
+      "description": "15 min Jumping jack intervals · No equipment. Three short rounds mix jumping jacks with squats and step jacks before easing the pace. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/interval/",
+      "id": "interval",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "22 min Legs, glutes and core | AniGym",
+      "description": "22 min Legs, glutes and core · Mat and wall. Move from squats and calf raises to bridges, dead bugs and bent-knee side planks on the mat. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/lower/",
+      "id": "lower",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "15 min Dumbbell workout for back and arms | AniGym",
+      "description": "15 min Dumbbell workout for back and arms · Pair of dumbbells. Work through three rounds of rows, squats and curls. Start with light dumbbells for the first round. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/dumbbells/",
+      "id": "dumbbells",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "11 min Resistance band shoulders and back | AniGym",
+      "description": "11 min Resistance band shoulders and back · Long band and wall. Alternate band pull-aparts and wall push-ups, then rotate your shoulders against light resistance. No anchor needed. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/band/",
+      "id": "band",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "60 min Back, arms and core circuit | AniGym",
+      "description": "60 min Back, arms and core circuit · Dumbbells, long band, wall and mat. A full hour of dumbbell lifts, pushing and pulling with a band and wall, and floor exercises. No jumps. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/combo/",
+      "id": "combo",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "19 min Shoulder blade control and core | AniGym",
+      "description": "19 min Shoulder blade control and core · Long towel, wall and mat. Start with wall push-ups and curls, sit down for towel rows, then try prone W raises and bird dogs. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/a/",
+      "id": "A",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "16 min Lower body strength and balance | AniGym",
+      "description": "16 min Lower body strength and balance · Chair, wall and mat. Practice squats, use a chair for single-leg work and finish on the mat with glute bridges. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/b/",
+      "id": "B",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "20 min Back strength and side planks | AniGym",
+      "description": "20 min Back strength and side planks · Long towel, wall and mat. Combine seated rows, prone T raises and side planks on both sides. Focus on a steady pelvis. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/c/",
+      "id": "C",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "11 min Gentle full-body mobility | AniGym",
+      "description": "11 min Gentle full-body mobility · Chair and wall. Circle the shoulders, hips and ankles. Finish with a standing calf stretch and seated hamstring stretch. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/d/",
+      "id": "D",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "8 min Gentle yoga on the mat | AniGym",
+      "description": "8 min Gentle yoga on the mat · Yoga mat. Match your breath to cat-cow, bird dog and bridge movements. Finish lying on your back. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/yoga/",
+      "id": "yoga",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "8 min Wall exercises for posture | AniGym",
+      "description": "8 min Wall exercises for posture · Wall. Warm up your shoulders, then practice forearm wall slides and wall push-ups with controlled shoulder blades. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/posture/",
+      "id": "posture",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "5 min Quick movement break at your desk | AniGym",
+      "description": "5 min Quick movement break at your desk · Chair. Start with seated leg and shoulder movements. Stand up for hip circles and supported leg lifts. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/desk/",
+      "id": "desk",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "4 min Seated neck and chin exercises | AniGym",
+      "description": "4 min Seated neck and chin exercises · Chair. Sit upright, draw your shoulder blades together and practice gentle chin tucks while looking straight ahead. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/chin/",
+      "id": "chin",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "3 min Seated jaw relaxation | AniGym",
+      "description": "3 min Seated jaw relaxation · Chair. Rest your jaw, notice where your tongue and teeth sit, then breathe out and soften your cheeks. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/jaw/",
+      "id": "jaw",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell biceps curl · Form and 3D demo | AniGym",
+      "description": "Dumbbell biceps curl · Dumbbells · Arms. Start with palms forward. Keep your upper arms at your sides as you curl and slowly lower the weights. Avoid swinging your torso.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9101/",
+      "id": "9101",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Bent-over dumbbell row · Form and 3D demo | AniGym",
+      "description": "Bent-over dumbbell row · Dumbbells · Back. Bend your knees slightly and hinge at the hips. Keep your back straight as you draw both elbows back and lower the weights.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9102/",
+      "id": "9102",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell squat · Form and 3D demo | AniGym",
+      "description": "Dumbbell squat · Dumbbells · Legs. Hold the weights by your sides. Sit your hips back, keeping knees in line with toes, then press through your feet to stand.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9103/",
+      "id": "9103",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Band pull-apart · Form and 3D demo | AniGym",
+      "description": "Band pull-apart · Resistance band · Back. Hold a long band at chest height. Soften your elbows and pull the band apart. Control the return so it never snaps back.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9104/",
+      "id": "9104",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Band shoulder external rotation · Form and 3D demo | AniGym",
+      "description": "Band shoulder external rotation · Resistance band · Shoulders and neck. Bend your elbows to 90 degrees and keep them at your sides. Rotate both forearms out against light tension and return without shrugging.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9105/",
+      "id": "9105",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell shrug · Form and 3D demo | AniGym",
+      "description": "Dumbbell shrug · Dumbbells · Back. Let light weights hang at your sides. Lift both shoulders straight up, then lower them slowly without rolling.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0406/",
+      "id": "0406",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell front raise · Form and 3D demo | AniGym",
+      "description": "Dumbbell front raise · Dumbbells · Shoulders and neck. Lift light weights forward to shoulder height and lower slowly. Keep wrists straight and your torso still.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0310/",
+      "id": "0310",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell lateral raise · Form and 3D demo | AniGym",
+      "description": "Dumbbell lateral raise · Dumbbells · Shoulders and neck. With a slight bend in both elbows, lift light weights out to shoulder height. Lower without shrugging.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0334/",
+      "id": "0334",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Bent-over reverse fly · Form and 3D demo | AniGym",
+      "description": "Bent-over reverse fly · Dumbbells · Back. Hinge forward with a straight back. From a hanging position, open both arms out wide and bring them back under control.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0383/",
+      "id": "0383",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Standing dumbbell press · Form and 3D demo | AniGym",
+      "description": "Standing dumbbell press · Dumbbells · Shoulders and neck. Start with light dumbbells by your shoulders. Brace your midsection and press overhead, then lower without arching your back.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0426/",
+      "id": "0426",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Hammer curl · Form and 3D demo | AniGym",
+      "description": "Hammer curl · Dumbbells · Arms. Face your palms toward each other. Keep upper arms close to your ribs as you bend and straighten your elbows.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0313/",
+      "id": "0313",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell triceps kickback · Form and 3D demo | AniGym",
+      "description": "Dumbbell triceps kickback · Dumbbells · Arms. Lean forward with elbows tucked up beside your torso. Keep your upper arms still as you straighten your elbows and bend them again.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0333/",
+      "id": "0333",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell Romanian deadlift · Form and 3D demo | AniGym",
+      "description": "Dumbbell Romanian deadlift · Dumbbells · Hips and glutes. Keep knees soft and push your hips back as the weights slide down your legs. Stop before your back rounds and stand tall.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/1459/",
+      "id": "1459",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell calf raise · Form and 3D demo | AniGym",
+      "description": "Dumbbell calf raise · Dumbbells · Legs. Hold light weights by your sides. Raise both heels and slowly lower them, keeping your ankles from rolling out.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0417/",
+      "id": "0417",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell squat to press · Form and 3D demo | AniGym",
+      "description": "Dumbbell squat to press · Dumbbells · Legs. Squat with light weights at your shoulders. As you stand, press overhead without arching your back. Return to shoulder height.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5066/",
+      "id": "5066",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dumbbell forward lunge · Form and 3D demo | AniGym",
+      "description": "Dumbbell forward lunge · Dumbbells · Legs. Step forward with weights by your sides. Find your balance, bend both knees and push back. Keep your front knee from drifting inward.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0336/",
+      "id": "0336",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Resistance band curl · Form and 3D demo | AniGym",
+      "description": "Resistance band curl · Resistance band · Arms. Check your band and stand securely on the middle. Hold both ends, curl them up and lower slowly without releasing your grip.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4063/",
+      "id": "4063",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Band front raise · Form and 3D demo | AniGym",
+      "description": "Band front raise · Resistance band · Shoulders and neck. Stand on a light band and raise both ends forward to shoulder height. Keep tension as you lower.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0978/",
+      "id": "0978",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Band lateral raise · Form and 3D demo | AniGym",
+      "description": "Band lateral raise · Resistance band · Shoulders and neck. Stand on the center of a light band. With elbows slightly bent, raise your hands out to shoulder height and return slowly.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0907/",
+      "id": "0907",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Resistance band deadlift · Form and 3D demo | AniGym",
+      "description": "Resistance band deadlift · Resistance band · Hips and glutes. Anchor the band under both feet. Hinge, bend your knees and grasp the ends. Stand up with a straight back, then lower.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4618/",
+      "id": "4618",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Bent-over band row · Form and 3D demo | AniGym",
+      "description": "Bent-over band row · Resistance band · Back. Stand firmly on the band and hinge forward. Keep a flat back as you pull both elbows back and ease the tension.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3899/",
+      "id": "3899",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Step jack · Form and 3D demo | AniGym",
+      "description": "Step jack · No equipment · Legs. Tap one foot sideways as both arms rise out to the sides. Step back in and switch feet. Keep it quiet with no jump.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9107/",
+      "id": "9107",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Standing W pulldown · Form and 3D demo | AniGym",
+      "description": "Standing W pulldown · No equipment · Back. Reach up, then draw your elbows down to form a W. Gently bring the shoulder blades together without flaring the ribs.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9108/",
+      "id": "9108",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Jumping jack · Form and 3D demo | AniGym",
+      "description": "Jumping jack · No equipment · Legs. Jump your feet apart and raise your arms. Land softly with bent knees, then jump back together. Use side taps if you prefer to skip the jump.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9106/",
+      "id": "9106",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Bodyweight squat · Form and 3D demo | AniGym",
+      "description": "Bodyweight squat · No equipment · Legs. Send your hips back with heels planted and knees tracking your toes. Exhale as you stand. Choose a depth you can control.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/1197/",
+      "id": "1197",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Easy walk · Form and 3D demo | AniGym",
+      "description": "Easy walk · No equipment · Legs. Clear your path and look ahead. Take short, light steps and let your arms swing naturally.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/2258/",
+      "id": "2258",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Brisk walk · Form and 3D demo | AniGym",
+      "description": "Brisk walk · No equipment · Legs. Bend your elbows slightly and quicken your short steps. Aim for a pace that still lets you speak in full sentences.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3004/",
+      "id": "3004",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "March in place · Form and 3D demo | AniGym",
+      "description": "March in place · No equipment · Legs. Stand tall, lifting one knee and swinging the opposite arm forward. Alternate sides and set each foot down softly.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4420/",
+      "id": "4420",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Shoulder rolls · Form and 3D demo | AniGym",
+      "description": "Shoulder rolls · No equipment · Shoulders and neck. Relax both arms. Lift your shoulders up, roll them back and let them drop. Keep your head still.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4395/",
+      "id": "4395",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Standing hip circles · Form and 3D demo | AniGym",
+      "description": "Standing hip circles · No equipment · Hips and glutes. Stand with feet shoulder-width apart and hands on your hips. Trace small circles with your pelvis while keeping the shoulders steady.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3411/",
+      "id": "3411",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Wall-supported calf raise · Form and 3D demo | AniGym",
+      "description": "Wall-supported calf raise · Wall · Legs. Touch the wall for support. Keep feet parallel, lift both heels, pause briefly and lower without rolling your ankles out.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3120/",
+      "id": "3120",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Forearm wall slide · Form and 3D demo | AniGym",
+      "description": "Forearm wall slide · Wall · Shoulders and neck. Place your forearms on the wall. Exhale as you slide up and inhale on the way down. Keep your shoulders relaxed.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/2941/",
+      "id": "2941",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Wall push-up · Form and 3D demo | AniGym",
+      "description": "Wall push-up · Wall · Chest. With hands on the wall, bend your elbows and lean in. Keep your head, back and hips aligned. Exhale as you push away.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0659/",
+      "id": "0659",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Self-resisted biceps curl · Form and 3D demo | AniGym",
+      "description": "Self-resisted biceps curl · No equipment · Arms. Tuck your elbow in, palm up. Press gently on that forearm with the other hand as you curl and lower. Keep your wrist straight.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/2922/",
+      "id": "2922",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Supported hip abduction · Form and 3D demo | AniGym",
+      "description": "Supported hip abduction · Chair · Hips and glutes. Hold a sturdy chair. Lift one leg a little to the side, toes forward. Lower without tipping your torso or hiking your hip.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0791/",
+      "id": "0791",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Standing hamstring curl · Form and 3D demo | AniGym",
+      "description": "Standing hamstring curl · Chair · Legs. Hold the chair back and bring one heel toward your seat. Keep your thighs parallel and lower slowly.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0795/",
+      "id": "0795",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Wall calf stretch · Form and 3D demo | AniGym",
+      "description": "Wall calf stretch · Wall · Legs. Face the wall in a staggered stance. Keep your back heel down and toes forward. Bend your front knee until you feel a gentle stretch.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/1377/",
+      "id": "1377",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Supported ankle circles · Form and 3D demo | AniGym",
+      "description": "Supported ankle circles · Chair · Legs. Hold the chair, lift one foot and draw small circles with your toes. Keep your knee still and sit down if balance is difficult.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8188/",
+      "id": "8188",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Standing shoulder shrug · Form and 3D demo | AniGym",
+      "description": "Standing shoulder shrug · No equipment · Back. Let your arms hang, lift both shoulders gently and release them slowly. Keep your head upright.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4361/",
+      "id": "4361",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Small arm circles · Form and 3D demo | AniGym",
+      "description": "Small arm circles · No equipment · Shoulders and neck. Extend both arms out at shoulder height. Draw small circles with your fingertips while keeping your shoulders relaxed.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3905/",
+      "id": "3905",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Alternating straight punches · Form and 3D demo | AniGym",
+      "description": "Alternating straight punches · No equipment · Arms. Bend your knees slightly and guard your face. Punch forward one hand at a time and pull back without locking your elbows.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3531/",
+      "id": "3531",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Bodyweight good morning · Form and 3D demo | AniGym",
+      "description": "Bodyweight good morning · No equipment · Hips and glutes. Soften your knees, push your hips back and tip forward from the hips. Keep a straight back as you stand again.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5555/",
+      "id": "5555",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Sumo squat · Form and 3D demo | AniGym",
+      "description": "Sumo squat · No equipment · Legs. Stand wider than shoulder width with toes angled out. Bend your knees in line with your toes, then push the floor away.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/1064/",
+      "id": "1064",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Stationary split squat · Form and 3D demo | AniGym",
+      "description": "Stationary split squat · No equipment · Legs. Stagger your feet and lift the back heel. Lower by bending both knees, keeping the front foot planted and knee aligned.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0781/",
+      "id": "0781",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Alternating lateral lunges · Form and 3D demo | AniGym",
+      "description": "Alternating lateral lunges · No equipment · Hips and glutes. Start wide. Shift your hips back over one bent knee with that heel planted, push back to center and switch sides.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/2972/",
+      "id": "2972",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Supported standing hip extension · Form and 3D demo | AniGym",
+      "description": "Supported standing hip extension · Chair · Hips and glutes. Hold the chair lightly and extend one leg behind you. Keep the pelvis facing forward and avoid arching your lower back.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/2737/",
+      "id": "2737",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Wall sit · Form and 3D demo | AniGym",
+      "description": "Wall sit · Wall · Legs. Rest your back against a wall, step forward and bend your knees to a comfortable depth. Keep breathing as you hold.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/7557/",
+      "id": "7557",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Tree pose transitions · Form and 3D demo | AniGym",
+      "description": "Tree pose transitions · No equipment · Legs. Stand tall and place one foot lightly against the opposite calf, away from the knee. Bring palms together, then lower the foot. Use a wall if needed.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0961/",
+      "id": "0961",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Warrior II · Form and 3D demo | AniGym",
+      "description": "Warrior II · No equipment · Legs. Stand wide and stretch your arms to the sides. Turn the front foot out and bend that knee in line with the toes. Pause, then straighten.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4410/",
+      "id": "4410",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Alternating knee taps · Form and 3D demo | AniGym",
+      "description": "Alternating knee taps · No equipment · Legs. Stay tall as you lift one knee toward your hand. Tap your thigh lightly, lower and switch legs.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5537/",
+      "id": "5537",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Standing side crunch · Form and 3D demo | AniGym",
+      "description": "Standing side crunch · No equipment · Core. With hands by your ears, lift a knee out to the side and bring the elbow on that side toward it. Return upright.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4366/",
+      "id": "4366",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated chin tuck · Form and 3D demo | AniGym",
+      "description": "Seated chin tuck · Chair · Shoulders and neck. Look straight ahead. Slide your head gently back, hold two seconds and release. Stop if you feel dizzy or have pain.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5063/",
+      "id": "5063",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Resting jaw position · Form and 3D demo | AniGym",
+      "description": "Resting jaw position · Chair · Jaw. Sit comfortably and relax your shoulders and lips. Let a small gap form between your upper and lower teeth.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9201/",
+      "id": "9201",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Resting tongue position · Form and 3D demo | AniGym",
+      "description": "Resting tongue position · Chair · Jaw. Rest the tip of your tongue lightly on the roof of your mouth just behind the front teeth. Keep the teeth apart and relax after swallowing.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9202/",
+      "id": "9202",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Jaw relaxation breathing · Form and 3D demo | AniGym",
+      "description": "Jaw relaxation breathing · Chair · Jaw. As you breathe out, relax your cheeks and jaw. Let your teeth separate naturally and drop your shoulders.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9203/",
+      "id": "9203",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated heel slide · Form and 3D demo | AniGym",
+      "description": "Seated heel slide · Chair · Legs. Sit firmly with both heels down. Slide one foot forward along the floor, draw it back and switch feet.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5481/",
+      "id": "5481",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated shoulder blade squeeze · Form and 3D demo | AniGym",
+      "description": "Seated shoulder blade squeeze · Chair · Back. Sit tall with arms relaxed at your sides. Bring your shoulder blades gently together, hold for two seconds and release.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5128/",
+      "id": "5128",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated shoulder taps · Form and 3D demo | AniGym",
+      "description": "Seated shoulder taps · Chair · Shoulders and neck. Plant both feet. Tap the opposite shoulder lightly, lower your hand to your thigh and switch hands.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8652/",
+      "id": "8652",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated shoulder external rotation · Form and 3D demo | AniGym",
+      "description": "Seated shoulder external rotation · Chair · Shoulders and neck. Sit tall with elbows bent and tucked against your sides. Slowly open both forearms outward and bring them back in.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8617/",
+      "id": "8617",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated hamstring stretch · Form and 3D demo | AniGym",
+      "description": "Seated hamstring stretch · Chair · Legs. Extend one leg and rest the heel on the floor. Keep your back straight and lean forward slowly from the hips.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/10462/",
+      "id": "10462",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated towel row · Form and 3D demo | AniGym",
+      "description": "Seated towel row · Towel, Mat · Back. Loop a long towel around the middle of both feet. Press gently into it while drawing your elbows back. Pause and release.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3848/",
+      "id": "3848",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Alternating seated knee extensions · Form and 3D demo | AniGym",
+      "description": "Alternating seated knee extensions · Chair · Legs. Sit steadily, tighten the front of one thigh and straighten that knee. Lower your foot and switch sides.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8744/",
+      "id": "8744",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated single-leg calf raise · Form and 3D demo | AniGym",
+      "description": "Seated single-leg calf raise · Chair · Legs. Sit tall and keep the ball of one foot planted. Raise that heel and slowly lower it back to the floor.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/11650/",
+      "id": "11650",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated overhead reach · Form and 3D demo | AniGym",
+      "description": "Seated overhead reach · Chair · Back. Reach both hands overhead and lengthen the sides of your body. Slowly lower your arms without pushing your ribs forward.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8431/",
+      "id": "8431",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated side bend · Form and 3D demo | AniGym",
+      "description": "Seated side bend · Chair · Core. Reach one arm up and lean to the opposite side. Keep both hips on the seat as you return to center.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8311/",
+      "id": "8311",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated chest press · Form and 3D demo | AniGym",
+      "description": "Seated chest press · Chair · Chest. Start with both hands near your chest. Press forward, leaving a slight bend in the elbows, and slowly draw your hands back.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8618/",
+      "id": "8618",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated shoulder press · Form and 3D demo | AniGym",
+      "description": "Seated shoulder press · Chair · Shoulders and neck. Bring your hands to shoulder level. Reach up, then bend the elbows to lower your hands without arching your back.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8633/",
+      "id": "8633",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated overhead triceps extension · Form and 3D demo | AniGym",
+      "description": "Seated overhead triceps extension · Chair · Arms. Raise both arms. Keep the upper arms still as you bend your elbows behind your head and straighten again. Avoid pressing on your neck.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8654/",
+      "id": "8654",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated cat-cow · Form and 3D demo | AniGym",
+      "description": "Seated cat-cow · Chair · Back. Rest your hands on your thighs. Round your back gently as you breathe out and open your chest as you breathe in.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/11095/",
+      "id": "11095",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated hip hinge · Form and 3D demo | AniGym",
+      "description": "Seated hip hinge · Chair · Hips and glutes. Sit toward the front of the seat with feet planted. Tip forward from the hips with your back straight and slowly sit tall.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8433/",
+      "id": "8433",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated lean-back · Form and 3D demo | AniGym",
+      "description": "Seated lean-back · Chair · Core. Leave space behind you. Reach forward, brace your abdomen and lean back a little with feet planted. Sit upright again.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8423/",
+      "id": "8423",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated bent-arm chest fly · Form and 3D demo | AniGym",
+      "description": "Seated bent-arm chest fly · Chair · Chest. Bend both elbows with forearms upright. Bring your elbows toward each other in front of your chest, then open without forcing them to touch.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8616/",
+      "id": "8616",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Seated cross punches · Form and 3D demo | AniGym",
+      "description": "Seated cross punches · Chair · Chest. Sit firmly with fists in front of your chest. Turn your torso to punch diagonally forward, alternating hands. Keep your elbows soft.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/8424/",
+      "id": "8424",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Supine belly breathing · Form and 3D demo | AniGym",
+      "description": "Supine belly breathing · Mat · Core. Lie on your back with knees bent and hands on your belly. Let your hands rise on the inhale and fall on the exhale. Breathe at your own pace.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9977/",
+      "id": "9977",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Supine chin tuck · Form and 3D demo | AniGym",
+      "description": "Supine chin tuck · Mat · Shoulders and neck. Rest your head on a thin pillow. Make a tiny nod, hold three seconds and relax without lifting your head. Stop for pain or dizziness.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5062/",
+      "id": "5062",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Side-lying shoulder external rotation · Form and 3D demo | AniGym",
+      "description": "Side-lying shoulder external rotation · Mat · Shoulders and neck. Lie on your side with your head supported and top elbow bent to 90 degrees. Keep the elbow at your side as you turn the forearm up and back down.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/6754/",
+      "id": "6754",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Supine arm sweep · Form and 3D demo | AniGym",
+      "description": "Supine arm sweep · Mat · Shoulders and neck. Lie face up and sweep your arms from your sides toward overhead, then retrace the arc. Shorten the arc if needed.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3413/",
+      "id": "3413",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Open book stretch · Form and 3D demo | AniGym",
+      "description": "Open book stretch · Mat · Back. Lie on your side with bent knees stacked. Open your chest and top arm together, then close, keeping the knees in contact.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3414/",
+      "id": "3414",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Glute bridge · Form and 3D demo | AniGym",
+      "description": "Glute bridge · Mat · Hips and glutes. Lie face up with knees bent. Press through your heels and lift your hips as you exhale. Pause, then lower without arching your back.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/2471/",
+      "id": "2471",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Dead bug · Form and 3D demo | AniGym",
+      "description": "Dead bug · Mat · Core. Lie face up with knees bent and arms reaching up. Exhale as you lower the opposite arm and leg. Return and switch. Keep your lower back steady.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0276/",
+      "id": "0276",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Cat-cow stretch · Form and 3D demo | AniGym",
+      "description": "Cat-cow stretch · Mat · Core. Start on all fours, wrists under shoulders and knees under hips. Inhale to open your chest and exhale to round your back gently.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4580/",
+      "id": "4580",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Bird dog · Form and 3D demo | AniGym",
+      "description": "Bird dog · Mat · Core. From hands and knees, extend one arm and the opposite leg. Keep hips level, pause, then return and switch sides.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/1241/",
+      "id": "1241",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Bent-knee side plank · Form and 3D demo | AniGym",
+      "description": "Bent-knee side plank · Mat · Core. Lie on your side with knees bent and elbow under shoulder. Lift your hips on the forearm and knees, breathing steadily. Skip if your shoulder hurts.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0133/",
+      "id": "0133",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Prone W raise · Form and 3D demo | AniGym",
+      "description": "Prone W raise · Mat · Back. Lie face down with bent arms forming a W. Draw your shoulder blades together and float your hands and elbows slightly off the mat. Keep your chest down.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5042/",
+      "id": "5042",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Prone T raise · Form and 3D demo | AniGym",
+      "description": "Prone T raise · Mat · Back. Lie face down, arms out to the sides with thumbs up. Lift both arms slightly, keeping shoulders away from ears, then lower slowly.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3225/",
+      "id": "3225",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Forearm plank · Form and 3D demo | AniGym",
+      "description": "Forearm plank · Mat · Core. Place elbows beneath shoulders and support yourself on your forearms. Keep a straight line from head to heels and breathe throughout.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0463/",
+      "id": "0463",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "High plank · Form and 3D demo | AniGym",
+      "description": "High plank · Mat · Core. Put your palms under your shoulders, extend both legs behind you and brace your abdomen. Stop if your wrists hurt.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5159/",
+      "id": "5159",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Knee push-up · Form and 3D demo | AniGym",
+      "description": "Knee push-up · Mat · Chest. Keep your knees down and form a straight line from shoulders to knees. Bend elbows diagonally back, lower your chest and push up.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/1182/",
+      "id": "1182",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Standard push-up · Form and 3D demo | AniGym",
+      "description": "Standard push-up · Mat · Chest. Place hands a little wider than your shoulders. Bend your elbows to lower your chest and push back up, moving your body as one unit.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0662/",
+      "id": "0662",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Slow mountain climber · Form and 3D demo | AniGym",
+      "description": "Slow mountain climber · Mat · Core. Stack shoulders over wrists. Draw one knee toward your chest, return that foot and alternate without rocking your hips.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0630/",
+      "id": "0630",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Plank with alternating leg lifts · Form and 3D demo | AniGym",
+      "description": "Plank with alternating leg lifts · Mat · Core. From a forearm plank, lift one leg just off the ground and lower it. Switch legs while keeping the pelvis level.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3501/",
+      "id": "3501",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Plank knee taps · Form and 3D demo | AniGym",
+      "description": "Plank knee taps · Mat · Core. Start in a forearm plank. Brace your abdomen, bend both knees to tap the floor lightly, then straighten without dropping your hips.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/9999/",
+      "id": "9999",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Abdominal crunch · Form and 3D demo | AniGym",
+      "description": "Abdominal crunch · Mat · Core. Lie on your back with knees bent. Reach toward your knees, exhale to lift your shoulder blades and slowly lower. Keep space under your chin.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/0274/",
+      "id": "0274",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Alternating toe taps · Form and 3D demo | AniGym",
+      "description": "Alternating toe taps · Mat · Core. Lie face up and raise your bent legs with both knees at right angles. Lower one foot to tap the floor and switch, keeping your back steady.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/6002/",
+      "id": "6002",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Lying leg raise · Form and 3D demo | AniGym",
+      "description": "Lying leg raise · Mat · Core. Lie on your back and raise both legs together. Lower slowly, stopping before your lower back begins to arch.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/1163/",
+      "id": "1163",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Single-leg glute bridge · Form and 3D demo | AniGym",
+      "description": "Single-leg glute bridge · Mat · Hips and glutes. Lie face up with one foot planted and the other leg extended. Lift and lower your hips, keeping both sides of the pelvis level.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/2474/",
+      "id": "2474",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Glute bridge march · Form and 3D demo | AniGym",
+      "description": "Glute bridge march · Mat · Hips and glutes. Lift your hips into a bridge. Keep them steady as you lift and replace one foot at a time, alternating sides.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/3561/",
+      "id": "3561",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Prone opposite arm and leg lift · Form and 3D demo | AniGym",
+      "description": "Prone opposite arm and leg lift · Mat · Back. Lie face down and gently lift one arm and the opposite leg. Keep your gaze down, lower and switch sides.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/4702/",
+      "id": "4702",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Prone Y raise · Form and 3D demo | AniGym",
+      "description": "Prone Y raise · Mat · Back. Lie face down with both arms reaching diagonally forward in a Y. Lift your arms slightly without shrugging and lower.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5822/",
+      "id": "5822",
+      "type": "moves"
+    },
+    {
+      "lang": "en",
+      "title": "Prone W to Y · Form and 3D demo | AniGym",
+      "description": "Prone W to Y · Mat · Back. Lie face down with elbows bent in a W. Float both arms and reach forward into a Y. Draw the elbows back without arching your lower back.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/moves/5048/",
+      "id": "5048",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "アニメキャラと自宅で筋トレ｜19のメニューと100種目 | AniGym",
+      "description": "AniGym は、2人のアニメコーチと一緒に運動できる無料のオープンソースアプリです。自宅で日本語の音声に合わせて体を動かしたり、2D・3Dのお手本で動きを確認したりできます。登録もインストールも不要です。 ここから開くと日本語の音声で始まります。操作画面は中国語です。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/",
+      "faq": [
+        [
+          "推しのキャラクターを読み込めますか？",
+          "現在は2人のコーチから選べます。2Dでは髪型、トップス、ボトムス、靴を組み合わせられます。開発者向けのキャラクターテンプレートはありますが、画像やLive2D、VRMの直接読み込みにはまだ対応していません。"
+        ],
+        [
+          "日本語の音声ガイドはありますか？",
+          "はい。2人のコーチが日本語・英語・中国語で動きを説明し、回数を数え、左右の切り替えや休憩をお知らせします。設定またはメニュー詳細の「Voice」で選んだ言語はブラウザに保存されます。"
+        ],
+        [
+          "器具がなくても始められますか？",
+          "8分の全身ウォームアップやジャンプなしの有酸素運動は器具なしで始められます。必要なものは各メニューで確認できます。"
+        ],
+        [
+          "自分用のメニューを作れますか？",
+          "「自定义课程」から種目を選び、順番、時間、セット数を調整できます。作成したメニューや運動履歴、体重の記録はこのブラウザに保存されます。既定メニューの実施回数とお気に入り数はサイト側で別途集計します。"
+        ],
+        [
+          "openGym との関係は？",
+          "AniGym は openGym に着想を得て独自に開発・運営しています。100種目のうち89種目は openGym v1.4.7 と共通の番号を使用しています。openGym のアカウントやサーバーは不要です。"
+        ]
+      ]
+    },
+    {
+      "lang": "ja",
+      "title": "8分 全身のウォームアップ | AniGym",
+      "description": "8分 全身のウォームアップ · 器具なし。肩と股関節をほぐし、ステップジャック、スクワット、Wプルダウンを2周します。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/wake/",
+      "id": "wake",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "6分 椅子に座ったままのストレッチ | AniGym",
+      "description": "6分 椅子に座ったままのストレッチ · 椅子。椅子に座ったまま、かかとを滑らせて脚を動かし、肩タッチや肩甲骨寄せ、肩の外旋を行います。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/chair/",
+      "id": "chair",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "8分 寝る前の首・肩ストレッチ | AniGym",
+      "description": "8分 寝る前の首・肩ストレッチ · ベッドまたはマット。仰向けから始め、横向きで肩の外旋とオープンブックを行います。最後は呼吸を整えます。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/bed/",
+      "id": "bed",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "8分 初心者向け体幹トレーニング | AniGym",
+      "description": "8分 初心者向け体幹トレーニング · ヨガマット。呼吸とヒップリフトから始め、仰向けでデッドバグを練習し、四つんばいのバードドッグへ移ります。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/abs/",
+      "id": "abs",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "13分 ジャンプなしの全身有酸素運動 | AniGym",
+      "description": "13分 ジャンプなしの全身有酸素運動 · 器具なし。その場足踏みで始め、横へのステップ、スクワット、立位のWプルダウンを組み合わせます。ジャンプはありません。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/step/",
+      "id": "step",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "15分 ジャンピングジャックでインターバル運動 | AniGym",
+      "description": "15分 ジャンピングジャックでインターバル運動 · 器具なし。ジャンピングジャック、スクワット、ステップジャックを短く3周し、徐々にペースを落とします。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/interval/",
+      "id": "interval",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "22分 下半身と体幹のトレーニング | AniGym",
+      "description": "22分 下半身と体幹のトレーニング · マット、壁。スクワットとかかと上げから、マットでのヒップリフト、デッドバグ、膝つきサイドプランクへ進みます。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/lower/",
+      "id": "lower",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "15分 ダンベルで背中と腕を鍛える | AniGym",
+      "description": "15分 ダンベルで背中と腕を鍛える · ダンベル2個。ロウ、スクワット、カールを3周します。最初は軽いダンベルで動きを確認しましょう。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/dumbbells/",
+      "id": "dumbbells",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "11分 バンドで肩と背中のトレーニング | AniGym",
+      "description": "11分 バンドで肩と背中のトレーニング · 長いバンド、壁。バンドプルアパートと壁腕立て伏せを交互に行い、軽い負荷で肩を外旋します。バンドの固定器具は不要です。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/band/",
+      "id": "band",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "60分 背中・腕・体幹の総合トレーニング | AniGym",
+      "description": "60分 背中・腕・体幹の総合トレーニング · ダンベル、長いバンド、壁、マット。ダンベル、バンドや壁を使った押す・引く動き、マットでの体幹トレーニングを組み合わせます。ジャンプはありません。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/combo/",
+      "id": "combo",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "19分 肩甲骨と体幹の安定トレーニング | AniGym",
+      "description": "19分 肩甲骨と体幹の安定トレーニング · 長めのタオル、壁、マット。壁腕立て伏せやカールの後は座ってタオルロウを行い、うつ伏せのWレイズとバードドッグへ進みます。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/a/",
+      "id": "A",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "16分 脚力と片脚バランス | AniGym",
+      "description": "16分 脚力と片脚バランス · 椅子、壁、マット。スクワットの後に椅子を使って片脚の動きを練習し、最後はマットでヒップリフトを行います。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/b/",
+      "id": "B",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "20分 背中と体幹の横方向の安定 | AniGym",
+      "description": "20分 背中と体幹の横方向の安定 · 長めのタオル、壁、マット。座って行うロウ、うつ伏せのTレイズ、左右のサイドプランクを組み合わせ、骨盤を安定させます。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/c/",
+      "id": "C",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "11分 全身をほぐすストレッチ | AniGym",
+      "description": "11分 全身をほぐすストレッチ · 椅子、壁。肩、股関節、足首を回します。仕上げに壁を使ってふくらはぎを伸ばし、座ってもも裏を伸ばします。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/d/",
+      "id": "D",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "8分 マットでやさしいヨガ | AniGym",
+      "description": "8分 マットでやさしいヨガ · ヨガマット。呼吸に合わせてキャットアンドカウ、バードドッグ、ヒップリフトを行い、仰向けで終えます。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/yoga/",
+      "id": "yoga",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "8分 壁を使った姿勢トレーニング | AniGym",
+      "description": "8分 壁を使った姿勢トレーニング · 壁。肩を回してから、肩甲骨の動きを意識して前腕のウォールスライドと壁腕立て伏せを行います。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/posture/",
+      "id": "posture",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "5分 デスクワークの合間の運動 | AniGym",
+      "description": "5分 デスクワークの合間の運動 · 椅子。椅子に座って脚と肩を動かし、立ち上がって腰回しと椅子につかまる脚の横上げを行います。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/desk/",
+      "id": "desk",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "4分 椅子で首とあごの姿勢を確認 | AniGym",
+      "description": "4分 椅子で首とあごの姿勢を確認 · 椅子。背筋を伸ばして肩甲骨を寄せます。視線を正面に保ちながら、軽くあごを引く練習をします。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/chin/",
+      "id": "chin",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "3分 座ってあごをリラックス | AniGym",
+      "description": "3分 座ってあごをリラックス · 椅子。あごの力を抜き、舌先と歯の位置を確認します。息を吐きながら頬をゆるめます。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/jaw/",
+      "id": "jaw",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルカール · やり方と3D見本 | AniGym",
+      "description": "ダンベルカール · ダンベル · 腕。手のひらを前に向け、脇を締めて肘を曲げます。体を振らず、ゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9101/",
+      "id": "9101",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルベントオーバーロウ · やり方と3D見本 | AniGym",
+      "description": "ダンベルベントオーバーロウ · ダンベル · 背中。膝を軽く曲げ、股関節から前傾します。背中をまっすぐに保ち、両肘を後ろに引いて戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9102/",
+      "id": "9102",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルスクワット · やり方と3D見本 | AniGym",
+      "description": "ダンベルスクワット · ダンベル · 脚。ダンベルを体の両側に持ち、お尻を後ろに引きます。膝とつま先の向きをそろえて立ち上がります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9103/",
+      "id": "9103",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "バンドプルアパート · やり方と3D見本 | AniGym",
+      "description": "バンドプルアパート · トレーニングバンド · 背中。胸の高さで長いバンドを持ち、肘を少し曲げて左右に引きます。反動で戻らないようにゆっくり緩めます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9104/",
+      "id": "9104",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "バンドで肩の外旋 · やり方と3D見本 | AniGym",
+      "description": "バンドで肩の外旋 · トレーニングバンド · 肩・首。肘を直角に曲げて脇につけ、弱めのバンドを両手で持ちます。肩をすくめず前腕を外に開き、戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9105/",
+      "id": "9105",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルシュラッグ · やり方と3D見本 | AniGym",
+      "description": "ダンベルシュラッグ · ダンベル · 背中。軽いダンベルを両脇に下げ、肩を真上に引き上げます。肩を回さずにゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0406/",
+      "id": "0406",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルフロントレイズ · やり方と3D見本 | AniGym",
+      "description": "ダンベルフロントレイズ · ダンベル · 肩・首。軽いダンベルを前から肩の高さまで上げ、ゆっくり下ろします。手首をまっすぐにして、体を揺らさないようにします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0310/",
+      "id": "0310",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルサイドレイズ · やり方と3D見本 | AniGym",
+      "description": "ダンベルサイドレイズ · ダンベル · 肩・首。肘を軽く曲げ、軽いダンベルを横から肩の高さまで上げます。肩をすくめずに下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0334/",
+      "id": "0334",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルリアレイズ · やり方と3D見本 | AniGym",
+      "description": "ダンベルリアレイズ · ダンベル · 背中。背中をまっすぐにして股関節から前傾します。下げた両腕を横に広げ、ゆっくり閉じます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0383/",
+      "id": "0383",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "スタンディングショルダープレス · やり方と3D見本 | AniGym",
+      "description": "スタンディングショルダープレス · ダンベル · 肩・首。肩の横に軽いダンベルを構え、お腹に力を入れて頭上に押し上げます。腰を反らさずに戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0426/",
+      "id": "0426",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ハンマーカール · やり方と3D見本 | AniGym",
+      "description": "ハンマーカール · ダンベル · 腕。手のひらを向かい合わせます。上腕を体側に固定し、肘を曲げて持ち上げ、ゆっくり戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0313/",
+      "id": "0313",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "トライセプスキックバック · やり方と3D見本 | AniGym",
+      "description": "トライセプスキックバック · ダンベル · 腕。前傾して肘を体の横に引き上げます。上腕を動かさずに肘を後ろに伸ばし、再び曲げます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0333/",
+      "id": "0333",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルルーマニアンデッドリフト · やり方と3D見本 | AniGym",
+      "description": "ダンベルルーマニアンデッドリフト · ダンベル · 股関節・お尻。膝を軽く曲げてお尻を引き、ダンベルを脚に沿って下ろします。背中が丸まる手前で止め、立ち上がります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/1459/",
+      "id": "1459",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルカーフレイズ · やり方と3D見本 | AniGym",
+      "description": "ダンベルカーフレイズ · ダンベル · 脚。軽いダンベルを両脇に持ちます。足首が外に傾かないように、両かかとを上げてゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0417/",
+      "id": "0417",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルスクワットプレス · やり方と3D見本 | AniGym",
+      "description": "ダンベルスクワットプレス · ダンベル · 脚。肩の横に軽いダンベルを持ってしゃがみます。立ち上がりながら頭上に押し上げ、腰を反らさず肩の位置に戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5066/",
+      "id": "5066",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ダンベルフロントランジ · やり方と3D見本 | AniGym",
+      "description": "ダンベルフロントランジ · ダンベル · 脚。ダンベルを両脇に持ち、一歩前へ。足元が安定してから両膝を曲げ、前膝が内側に入らないように踏み戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0336/",
+      "id": "0336",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "チューブカール · やり方と3D見本 | AniGym",
+      "description": "チューブカール · トレーニングバンド · 腕。バンドを点検し、中央を両足でしっかり踏みます。両端を握って肘を曲げ、手を離さずにゆっくり戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4063/",
+      "id": "4063",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "バンドフロントレイズ · やり方と3D見本 | AniGym",
+      "description": "バンドフロントレイズ · トレーニングバンド · 肩・首。弱めのバンドを足で固定し、両端を前から肩の高さまで持ち上げます。反動を抑えながら下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0978/",
+      "id": "0978",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "バンドサイドレイズ · やり方と3D見本 | AniGym",
+      "description": "バンドサイドレイズ · トレーニングバンド · 肩・首。弱めのバンドの中央を踏みます。肘を少し曲げたまま両手を横から肩の高さまで上げ、ゆっくり戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0907/",
+      "id": "0907",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "バンドデッドリフト · やり方と3D見本 | AniGym",
+      "description": "バンドデッドリフト · トレーニングバンド · 股関節・お尻。バンドを両足で固定し、股関節と膝を曲げて両端を握ります。背中をまっすぐにして立ち上がり、元に戻ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4618/",
+      "id": "4618",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "バンドベントオーバーロウ · やり方と3D見本 | AniGym",
+      "description": "バンドベントオーバーロウ · トレーニングバンド · 背中。両足でバンドを踏み、股関節から前傾します。背中をまっすぐに保ち、両肘を引いてからゆっくり緩めます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3899/",
+      "id": "3899",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ステップジャック · やり方と3D見本 | AniGym",
+      "description": "ステップジャック · 器具なし · 脚。片足を横に出すのと同時に両腕を横から上げます。足を戻して反対側へ。跳ばずに静かに動きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9107/",
+      "id": "9107",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "立位のWプルダウン · やり方と3D見本 | AniGym",
+      "description": "立位のWプルダウン · 器具なし · 背中。両手を上げ、肘を体の横に引き下げてWの形を作ります。肋骨を突き出さず、肩甲骨を軽く寄せます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9108/",
+      "id": "9108",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ジャンピングジャック · やり方と3D見本 | AniGym",
+      "description": "ジャンピングジャック · 器具なし · 脚。軽く跳んで脚を開き、両手を上げます。膝を曲げて静かに着地し、跳んで閉じます。跳ばずに横へ一歩ずつ出しても構いません。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9106/",
+      "id": "9106",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "自重スクワット · やり方と3D見本 | AniGym",
+      "description": "自重スクワット · 器具なし · 脚。かかとを床につけ、お尻を後ろに引きます。膝とつま先の向きをそろえ、無理なく戻れる深さから息を吐いて立ち上がります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/1197/",
+      "id": "1197",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ゆっくりウォーキング · やり方と3D見本 | AniGym",
+      "description": "ゆっくりウォーキング · 器具なし · 脚。足元を片づけ、正面を見ます。腕を自然に振りながら、小さな歩幅で静かに歩きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/2258/",
+      "id": "2258",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "早歩き · やり方と3D見本 | AniGym",
+      "description": "早歩き · 器具なし · 脚。肘を軽く曲げ、小さな歩幅で少しテンポを上げます。会話が続けられる速さで歩きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3004/",
+      "id": "3004",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "その場足踏み · やり方と3D見本 | AniGym",
+      "description": "その場足踏み · 器具なし · 脚。背筋を伸ばし、片膝と反対側の腕を前に出します。左右交互に、足音を抑えて踏みます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4420/",
+      "id": "4420",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "肩回し · やり方と3D見本 | AniGym",
+      "description": "肩回し · 器具なし · 肩・首。両腕の力を抜きます。肩を上げ、後ろに回して下ろします。頭は正面に保ちます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4395/",
+      "id": "4395",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "立ったままの腰回し · やり方と3D見本 | AniGym",
+      "description": "立ったままの腰回し · 器具なし · 股関節・お尻。足を肩幅に開いて腰に手を当て、肩を動かさずに骨盤で小さな円を描きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3411/",
+      "id": "3411",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "壁につかまるかかと上げ · やり方と3D見本 | AniGym",
+      "description": "壁につかまるかかと上げ · 壁 · 脚。壁に軽く手を添え、両足を平行にします。かかとを上げて一瞬止め、足首が外に傾かないように下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3120/",
+      "id": "3120",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "前腕のウォールスライド · やり方と3D見本 | AniGym",
+      "description": "前腕のウォールスライド · 壁 · 肩・首。両前腕を壁につけ、息を吐きながら上に滑らせます。肩がすくまない高さで止め、吸いながら戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/2941/",
+      "id": "2941",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "壁腕立て伏せ · やり方と3D見本 | AniGym",
+      "description": "壁腕立て伏せ · 壁 · 胸。壁に両手をつき、頭から腰までを一直線にして肘を曲げます。息を吐きながら壁を押して戻ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0659/",
+      "id": "0659",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "自分の手で負荷をかけるカール · やり方と3D見本 | AniGym",
+      "description": "自分の手で負荷をかけるカール · 器具なし · 腕。脇を締めて手のひらを上に向けます。反対の手で前腕を軽く押さえ、手首をまっすぐにして肘を曲げ伸ばしします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/2922/",
+      "id": "2922",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子につかまる脚の横上げ · やり方と3D見本 | AniGym",
+      "description": "椅子につかまる脚の横上げ · 椅子 · 股関節・お尻。安定した椅子につかまり、つま先を正面に向けて片脚を少し横に上げます。上体と骨盤を傾けずに下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0791/",
+      "id": "0791",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "立位のレッグカール · やり方と3D見本 | AniGym",
+      "description": "立位のレッグカール · 椅子 · 脚。椅子の背につかまり、片方のかかとをお尻に近づけます。両ももを平行に保ち、ゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0795/",
+      "id": "0795",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "壁を使うふくらはぎストレッチ · やり方と3D見本 | AniGym",
+      "description": "壁を使うふくらはぎストレッチ · 壁 · 脚。壁に手をついて足を前後に開きます。後ろ足のつま先を前に向け、かかとをつけたまま前膝を少し曲げます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/1377/",
+      "id": "1377",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子につかまる足首回し · やり方と3D見本 | AniGym",
+      "description": "椅子につかまる足首回し · 椅子 · 脚。椅子につかまり、片足を浮かせてつま先で小さな円を描きます。膝は動かさず、不安定なら座って行います。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8188/",
+      "id": "8188",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "立位の肩すくめ · やり方と3D見本 | AniGym",
+      "description": "立位の肩すくめ · 器具なし · 背中。両腕を自然に下げ、肩を軽くすくめてからゆっくり下ろします。頭が前に出ないようにします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4361/",
+      "id": "4361",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "小さな腕回し · やり方と3D見本 | AniGym",
+      "description": "小さな腕回し · 器具なし · 肩・首。両腕を肩の高さまで横に広げます。肩の力を抜き、指先で小さな円を描きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3905/",
+      "id": "3905",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "交互にストレートパンチ · やり方と3D見本 | AniGym",
+      "description": "交互にストレートパンチ · 器具なし · 腕。膝を軽く曲げ、両手を顔の前に構えます。肘を伸ばし切らず、左右交互にまっすぐ打って引きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3531/",
+      "id": "3531",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "自重グッドモーニング · やり方と3D見本 | AniGym",
+      "description": "自重グッドモーニング · 器具なし · 股関節・お尻。膝を軽く曲げてお尻を引き、股関節から前傾します。背中をまっすぐに保ちながら立ち上がります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5555/",
+      "id": "5555",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ワイドスクワット · やり方と3D見本 | AniGym",
+      "description": "ワイドスクワット · 器具なし · 脚。肩幅より広く立ち、つま先を少し外に向けます。つま先と同じ方向に膝を曲げ、床を押して立ち上がります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/1064/",
+      "id": "1064",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "スプリットスクワット · やり方と3D見本 | AniGym",
+      "description": "スプリットスクワット · 器具なし · 脚。足を前後に開き、後ろのかかとを浮かせます。前足を踏みしめ、膝が内側に入らないよう両膝を曲げます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0781/",
+      "id": "0781",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "交互にサイドランジ · やり方と3D見本 | AniGym",
+      "description": "交互にサイドランジ · 器具なし · 股関節・お尻。両足を広く開き、片膝を曲げてお尻を引きます。曲げた側のかかとを床につけたまま中央に戻り、左右を交代します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/2972/",
+      "id": "2972",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子につかまる脚の後ろ上げ · やり方と3D見本 | AniGym",
+      "description": "椅子につかまる脚の後ろ上げ · 椅子 · 股関節・お尻。椅子に軽くつかまり、片脚を後ろに伸ばします。骨盤を正面に向けたまま、腰を反らさず戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/2737/",
+      "id": "2737",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "壁スクワットキープ · やり方と3D見本 | AniGym",
+      "description": "壁スクワットキープ · 壁 · 脚。背中を壁につけて足を前に出し、安定する深さまで膝を曲げます。呼吸を止めずに保ちます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/7557/",
+      "id": "7557",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "木のポーズの練習 · やり方と3D見本 | AniGym",
+      "description": "木のポーズの練習 · 器具なし · 脚。片足を反対側のふくらはぎに軽く添え、胸の前で合掌してから足を下ろします。膝は避け、必要なら壁に手を添えます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0961/",
+      "id": "0961",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "戦士のポーズ2 · やり方と3D見本 | AniGym",
+      "description": "戦士のポーズ2 · 器具なし · 脚。足を広く開き、両腕を左右に伸ばします。前足を外に向け、つま先と同じ方向に膝を曲げて一度止め、伸ばします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4410/",
+      "id": "4410",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "交互にももタッチ · やり方と3D見本 | AniGym",
+      "description": "交互にももタッチ · 器具なし · 脚。背筋を伸ばしたまま片膝を上げ、手のひらでももに軽くタッチします。下ろして反対側も行います。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5537/",
+      "id": "5537",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "立位のサイドクランチ · やり方と3D見本 | AniGym",
+      "description": "立位のサイドクランチ · 器具なし · 体幹。手を耳の横に添え、片膝を横に上げます。同じ側の肘と膝を近づけてからまっすぐに戻ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4366/",
+      "id": "4366",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "座ってあごを引く練習 · やり方と3D見本 | AniGym",
+      "description": "座ってあごを引く練習 · 椅子 · 肩・首。正面を見て、頭をそっと真後ろに引きます。2秒保って戻します。めまいや痛みがあれば中止します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5063/",
+      "id": "5063",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "あごの力を抜く練習 · やり方と3D見本 | AniGym",
+      "description": "あごの力を抜く練習 · 椅子 · あご。楽に座って肩と唇の力を抜きます。上下の歯の間を自然に少し空けます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9201/",
+      "id": "9201",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "舌先の位置を確認する練習 · やり方と3D見本 | AniGym",
+      "description": "舌先の位置を確認する練習 · 椅子 · あご。上の前歯のすぐ後ろに舌先をそっと置きます。歯を食いしばらず、飲み込んだ後は力を抜きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9202/",
+      "id": "9202",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "呼吸であごをゆるめる練習 · やり方と3D見本 | AniGym",
+      "description": "呼吸であごをゆるめる練習 · 椅子 · あご。息を吐きながら頬とあごの力を抜きます。上下の歯を自然に離し、肩を下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9203/",
+      "id": "9203",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子でかかとスライド · やり方と3D見本 | AniGym",
+      "description": "椅子でかかとスライド · 椅子 · 脚。椅子に安定して座り、かかとを床につけます。片足を前へ滑らせ、引き戻したら反対側も行います。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5481/",
+      "id": "5481",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "座って肩甲骨寄せ · やり方と3D見本 | AniGym",
+      "description": "座って肩甲骨寄せ · 椅子 · 背中。背筋を伸ばして座り、両腕を下げます。肩甲骨をそっと寄せ、2秒保って力を抜きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5128/",
+      "id": "5128",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で肩タッチ · やり方と3D見本 | AniGym",
+      "description": "椅子で肩タッチ · 椅子 · 肩・首。両足を床につけ、反対側の肩を軽くタッチします。手をももに戻し、左右交互に繰り返します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8652/",
+      "id": "8652",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で肩の外旋 · やり方と3D見本 | AniGym",
+      "description": "椅子で肩の外旋 · 椅子 · 肩・首。背筋を伸ばして座り、肘を曲げて脇につけます。両前腕をゆっくり外側に開いて閉じます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8617/",
+      "id": "8617",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子でもも裏ストレッチ · やり方と3D見本 | AniGym",
+      "description": "椅子でもも裏ストレッチ · 椅子 · 脚。片脚を前に伸ばし、かかとを床につけます。背筋を伸ばしたまま股関節からゆっくり前に傾きます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/10462/",
+      "id": "10462",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "タオルを使うシーテッドロウ · やり方と3D見本 | AniGym",
+      "description": "タオルを使うシーテッドロウ · タオル、マット · 背中。長いタオルを両足の裏の中央にかけます。足で軽く押しながら肘を後ろへ引き、少し止めて緩めます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3848/",
+      "id": "3848",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で交互に膝伸ばし · やり方と3D見本 | AniGym",
+      "description": "椅子で交互に膝伸ばし · 椅子 · 脚。安定して座り、片方のももの前に力を入れて膝を伸ばします。足を下ろして反対側へ移ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8744/",
+      "id": "8744",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で片足かかと上げ · やり方と3D見本 | AniGym",
+      "description": "椅子で片足かかと上げ · 椅子 · 脚。背筋を伸ばして座り、片足の指の付け根を床につけます。かかとを上げ、ゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/11650/",
+      "id": "11650",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で背伸び · やり方と3D見本 | AniGym",
+      "description": "椅子で背伸び · 椅子 · 背中。両手を頭上に伸ばして体の両側を長くします。肋骨を前に突き出さず、ゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8431/",
+      "id": "8431",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で体側伸ばし · やり方と3D見本 | AniGym",
+      "description": "椅子で体側伸ばし · 椅子 · 体幹。片手を上げて反対側へ体を倒します。左右のお尻を座面につけたまま中央に戻ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8311/",
+      "id": "8311",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子でチェストプレス · やり方と3D見本 | AniGym",
+      "description": "椅子でチェストプレス · 椅子 · 胸。胸の前に両手を構え、肩の力を抜いて前に押し出します。肘を伸ばし切らず、ゆっくり戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8618/",
+      "id": "8618",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子でショルダープレス · やり方と3D見本 | AniGym",
+      "description": "椅子でショルダープレス · 椅子 · 肩・首。両手を肩の横に構えて真上に押し上げます。腰を反らさずに肘を曲げ、元の位置に戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8633/",
+      "id": "8633",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で頭上の肘伸ばし · やり方と3D見本 | AniGym",
+      "description": "椅子で頭上の肘伸ばし · 椅子 · 腕。両腕を上げ、上腕を動かさずに肘を曲げて手を頭の後ろへ下ろします。首を押さずに再び伸ばします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8654/",
+      "id": "8654",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子でキャットアンドカウ · やり方と3D見本 | AniGym",
+      "description": "椅子でキャットアンドカウ · 椅子 · 背中。両手をももに置き、息を吐きながら背中を軽く丸めます。吸いながら胸を開き、腰は反らしすぎないようにします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/11095/",
+      "id": "11095",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "座ってヒップヒンジ · やり方と3D見本 | AniGym",
+      "description": "座ってヒップヒンジ · 椅子 · 股関節・お尻。椅子に浅く座り、足を床につけます。背中をまっすぐにして股関節から前に傾き、ゆっくり起き上がります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8433/",
+      "id": "8433",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "座って体幹の後傾運動 · やり方と3D見本 | AniGym",
+      "description": "座って体幹の後傾運動 · 椅子 · 体幹。背もたれとの間に余裕を作ります。両手を前に伸ばし、足裏を床につけてお腹を締め、少し後ろへ傾いて戻ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8423/",
+      "id": "8423",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で肘寄せ · やり方と3D見本 | AniGym",
+      "description": "椅子で肘寄せ · 椅子 · 胸。肘を曲げて前腕を立て、胸の前で左右の肘を近づけてから開きます。無理に肘をつける必要はありません。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8616/",
+      "id": "8616",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "椅子で交互にクロスパンチ · やり方と3D見本 | AniGym",
+      "description": "椅子で交互にクロスパンチ · 椅子 · 胸。安定して座り、両拳を胸の前に構えます。上体をひねりながら斜め前へ交互に打ち、肘は伸ばし切りません。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/8424/",
+      "id": "8424",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "仰向けで腹式呼吸 · やり方と3D見本 | AniGym",
+      "description": "仰向けで腹式呼吸 · マット · 体幹。仰向けで膝を立て、お腹に両手を置きます。吸うと手が少し上がり、吐くと下がります。楽なリズムで呼吸します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9977/",
+      "id": "9977",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "仰向けであごを引く練習 · やり方と3D見本 | AniGym",
+      "description": "仰向けであごを引く練習 · マット · 肩・首。薄い枕に頭を置いたまま、小さくうなずくようにあごを引きます。3秒保って緩め、痛みやめまいがあれば中止します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5062/",
+      "id": "5062",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "横向きで肩の外旋 · やり方と3D見本 | AniGym",
+      "description": "横向きで肩の外旋 · マット · 肩・首。頭を支えて横向きになり、上の肘を直角に曲げます。肘を体側につけたまま前腕を上に回し、ゆっくり戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/6754/",
+      "id": "6754",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "仰向けで腕の弧を描く運動 · やり方と3D見本 | AniGym",
+      "description": "仰向けで腕の弧を描く運動 · マット · 肩・首。仰向けで両腕を体側から頭の方へ弧を描くように動かし、同じ軌道で戻します。肩に合わせて範囲を調整します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3413/",
+      "id": "3413",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "横向きのオープンブック · やり方と3D見本 | AniGym",
+      "description": "横向きのオープンブック · マット · 背中。横向きで膝を曲げて重ねます。両膝を離さず、胸と上の腕を一緒にゆっくり開いて閉じます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3414/",
+      "id": "3414",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ヒップリフト · やり方と3D見本 | AniGym",
+      "description": "ヒップリフト · マット · 股関節・お尻。仰向けで膝を立て、かかとで床を押し、息を吐きながらお尻を上げます。腰を反らさず、一度止めて下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/2471/",
+      "id": "2471",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "デッドバグ · やり方と3D見本 | AniGym",
+      "description": "デッドバグ · マット · 体幹。仰向けで両膝を曲げ、腕を上に伸ばします。腰を安定させ、息を吐きながら対角の手足を下ろし、戻して交代します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0276/",
+      "id": "0276",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "キャットアンドカウ · やり方と3D見本 | AniGym",
+      "description": "キャットアンドカウ · マット · 体幹。肩の下に手、股関節の下に膝を置いて四つんばいになります。吸いながら胸を開き、吐きながら背中をゆっくり丸めます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4580/",
+      "id": "4580",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "バードドッグ · やり方と3D見本 | AniGym",
+      "description": "バードドッグ · マット · 体幹。四つんばいから対角の手と脚を伸ばします。骨盤を水平に保って一度止め、戻して反対側を行います。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/1241/",
+      "id": "1241",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "膝つきサイドプランク · やり方と3D見本 | AniGym",
+      "description": "膝つきサイドプランク · マット · 体幹。横向きで膝を曲げ、肩の真下に肘を置きます。前腕と膝で支えて腰を上げ、呼吸を続けます。肩に痛みがあれば控えます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0133/",
+      "id": "0133",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "うつ伏せWレイズ · やり方と3D見本 | AniGym",
+      "description": "うつ伏せWレイズ · マット · 背中。うつ伏せで腕をWの形に曲げます。胸はマットにつけたまま肩甲骨を軽く寄せ、手と肘を少し浮かせます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5042/",
+      "id": "5042",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "うつ伏せTレイズ · やり方と3D見本 | AniGym",
+      "description": "うつ伏せTレイズ · マット · 背中。うつ伏せで両腕を横に広げ、親指を上に向けます。肩をすくめずに腕を少し上げ、ゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3225/",
+      "id": "3225",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "前腕プランク · やり方と3D見本 | AniGym",
+      "description": "前腕プランク · マット · 体幹。肩の真下に肘を置き、前腕で支えます。頭からかかとまでを一直線に保ち、呼吸を続けます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0463/",
+      "id": "0463",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ハイプランク · やり方と3D見本 | AniGym",
+      "description": "ハイプランク · マット · 体幹。肩の下に手のひらを置いて両脚を後ろに伸ばし、お腹を締めて保ちます。手首が痛む場合は中止します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5159/",
+      "id": "5159",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "膝つき腕立て伏せ · やり方と3D見本 | AniGym",
+      "description": "膝つき腕立て伏せ · マット · 胸。膝を床につけ、肩から膝までを一直線にします。肘を斜め後ろに曲げて胸を下ろし、床を押して戻ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/1182/",
+      "id": "1182",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "腕立て伏せ · やり方と3D見本 | AniGym",
+      "description": "腕立て伏せ · マット · 胸。肩幅より少し広く手をつきます。体を一直線にして肘を曲げ、胸を下ろしてから床を押して戻ります。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0662/",
+      "id": "0662",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "スローマウンテンクライマー · やり方と3D見本 | AniGym",
+      "description": "スローマウンテンクライマー · マット · 体幹。肩を手首の真上に置きます。腰を揺らさずに片膝を胸に近づけ、足を戻してから交互に行います。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0630/",
+      "id": "0630",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "プランクで交互に脚上げ · やり方と3D見本 | AniGym",
+      "description": "プランクで交互に脚上げ · マット · 体幹。前腕プランクの姿勢から片脚を少し浮かせて下ろします。骨盤を水平に保ちながら左右交互に行います。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3501/",
+      "id": "3501",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "プランクで膝タッチ · やり方と3D見本 | AniGym",
+      "description": "プランクで膝タッチ · マット · 体幹。前腕プランクからお腹を締め、両膝を軽く床につけてから再び伸ばします。腰の高さを保ちます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/9999/",
+      "id": "9999",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "クランチ · やり方と3D見本 | AniGym",
+      "description": "クランチ · マット · 体幹。仰向けで膝を立て、両手を膝に向けます。あごを引きすぎずに息を吐いて肩甲骨を浮かせ、ゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/0274/",
+      "id": "0274",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "仰向けで交互につま先タッチ · やり方と3D見本 | AniGym",
+      "description": "仰向けで交互につま先タッチ · マット · 体幹。仰向けで両脚を上げ、膝を直角に曲げます。腰を反らさず、左右交互につま先で床に軽く触れます。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/6002/",
+      "id": "6002",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "レッグレイズ · やり方と3D見本 | AniGym",
+      "description": "レッグレイズ · マット · 体幹。仰向けから両脚をそろえて持ち上げます。腰が反り始める手前までゆっくり下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/1163/",
+      "id": "1163",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "片脚ヒップリフト · やり方と3D見本 | AniGym",
+      "description": "片脚ヒップリフト · マット · 股関節・お尻。仰向けで片足を床につけ、反対の脚を伸ばします。骨盤を水平に保ち、お尻を上げ下げします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/2474/",
+      "id": "2474",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "ブリッジマーチ · やり方と3D見本 | AniGym",
+      "description": "ブリッジマーチ · マット · 股関節・お尻。お尻を上げてブリッジを作ります。骨盤を左右に揺らさず、片足ずつ交互に浮かせて戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/3561/",
+      "id": "3561",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "うつ伏せで対角の手脚上げ · やり方と3D見本 | AniGym",
+      "description": "うつ伏せで対角の手脚上げ · マット · 背中。うつ伏せで対角の腕と脚を軽く上げます。視線は下に向けたまま、下ろして反対側を行います。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/4702/",
+      "id": "4702",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "うつ伏せYレイズ · やり方と3D見本 | AniGym",
+      "description": "うつ伏せYレイズ · マット · 背中。うつ伏せで腕を斜め前に伸ばし、Yの形を作ります。肩をすくめず腕をわずかに浮かせて下ろします。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5822/",
+      "id": "5822",
+      "type": "moves"
+    },
+    {
+      "lang": "ja",
+      "title": "うつ伏せでWからYへ · やり方と3D見本 | AniGym",
+      "description": "うつ伏せでWからYへ · マット · 背中。うつ伏せで腕をWの形に曲げて少し浮かせます。腰を反らさずに斜め前へ伸ばしてYを作り、肘を引き戻します。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/moves/5048/",
+      "id": "5048",
+      "type": "moves"
+    }
+  ]
+}

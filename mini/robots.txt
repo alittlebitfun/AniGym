@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /mini/api/
+Sitemap: https://gym.aibitfun.com/mini/sitemap.xml

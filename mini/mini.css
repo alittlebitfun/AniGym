@@ -174,3 +174,19 @@ svg.star,.cover>svg,[data-coach]>svg,svg.mannequin,svg#motion,
  color-scheme:only light;
  forced-color-adjust:none;
 }
+.guideBar{display:flex;align-items:center;justify-content:flex-end;gap:18px;font-size:13px;font-weight:600;color:#635778;min-height:39px}
+.guideBar a{min-height:36px}
+.guideBar a:hover,.learnMore a:hover,.start-guide a:hover{text-decoration:underline}
+.guideBar+.hero{margin-top:2px}
+.detailGuide{justify-content:flex-start;gap:13px;flex-wrap:wrap}
+.learnMore{margin:20px auto;font-size:14px;line-height:1.8;color:#665f74}
+.learnMore strong{font-size:17px;color:#322943}
+.learnMore a,.start-guide a{color:#6147aa}
+.start-guide{max-width:760px;padding:7vw 5vw;margin:auto;line-height:1.7}
+.start-guide h1{font-size:24px}
+.start-guide>a{margin:10px 16px 0 0}
+@media(max-width:660px){.guideBar{gap:14px;font-size:12px}.detailGuide{justify-content:center}}
+.voicePicker{display:flex;align-items:center;gap:14px;margin:14px 0 4px;font-size:14px;font-weight:600;color:#524766}
+.voicePicker select{font:inherit;padding:8px 12px;background:white;color:#483d5e;border:1px solid #dfd8e9;border-radius:12px;min-height:40px;cursor:pointer}
+.pickCoach .voicePicker{justify-content:space-between}
+@media(max-width:660px){.voicePicker{justify-content:center}}

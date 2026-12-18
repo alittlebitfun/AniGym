@@ -1,1 +1,5 @@
 mini/lab/viewer.js linguist-generated=true -whitespace
+
+mini/guide/**/index.html linguist-generated=true
+mini/guide/media/*.svg linguist-generated=true
+mini/guide/catalog.json linguist-generated=true

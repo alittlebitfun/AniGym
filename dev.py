@@ -43,6 +43,8 @@ class Preview(server.Handler, SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     server.initialize()
+    # A cold player load opens many module requests at once.
+    ThreadingHTTPServer.request_queue_size = 64
     with ThreadingHTTPServer(("127.0.0.1", PORT), Preview) as httpd:
         print(f"Open {origin}/mini/  (Ctrl+C to stop)", flush=True)
         try:

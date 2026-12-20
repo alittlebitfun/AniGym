@@ -8,7 +8,7 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 [19 节课程](https://gym.aibitfun.com/mini/guide/zh/#workouts) · [100 个动作图解](https://gym.aibitfun.com/mini/guide/zh/#moves) · [English guide](https://gym.aibitfun.com/mini/guide/en/) · [日本語ガイド](https://gym.aibitfun.com/mini/guide/ja/)
 
-[在线跟练](https://aibitfun.com/anigym) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
+[在线跟练](https://aibitfun.com/anigym) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [3D 模型格式](#3d-模型格式) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
 
 ![首页展示今日推荐和不同器械、强度的课程](docs/home.png)
 
@@ -29,11 +29,26 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 ## 能让自己喜欢的角色当教练吗？
 
-**我们的愿景是让每个人都能和自己喜欢的角色一起运动。** 目前内置两位教练，2D 模式可以混搭发型、上衣、下装和鞋子，完成训练还能解锁饰品和拍立得。
+**我们的愿景是让每个人都能和自己喜欢的角色一起运动。** 公开仓库内置两位教练，2D 模式可以混搭发型、上衣、下装和鞋子，完成训练还能解锁饰品和拍立得。
 
 开发者可以按[角色模板](mini-tools/characters.md)适配原创或已获授权的角色。当前没有一键上传图片、Live2D 或 VRM 模型生成教练的功能。在首页齿轮里切换语言，界面和配音会一起切到中文、英文或日文。
 
 想知道我们为什么做这个？可以看看[从《健身环大冒险》到两分钟打怪课](https://gym.aibitfun.com/mini/blog/zh/anime-fitness-games/)。想给教练换造型，先看[2D 换装能改到哪一步](https://gym.aibitfun.com/mini/blog/zh/avatar-customization/)，再看[同一个动作在 2D 和 3D 里怎么演示](https://gym.aibitfun.com/mini/blog/zh/2d-vs-3d-fitness/)。
+
+## 3D 模型格式
+
+想让自己的角色跟练，优先找 **带全身人形骨骼、蒙皮权重和内嵌贴图的 GLB（glTF 2.0）**。AniGym 在播放时驱动骨骼，模型里不用预先做好 100 个动作。网页目前只能选择已接入的教练，暂不支持直接上传模型。
+
+| 手里的文件 | 接入前要做什么 |
+| --- | --- |
+| 已绑定的 `.glb` | 检查骨骼和蒙皮，核对关节层级、初始姿势、身体比例及材质。 |
+| 静态 `.glb` 或 `.obj` | 先给角色绑骨，再设置蒙皮权重，让手臂、腿和衣物随关节运动。只转换格式不会补齐绑定。 |
+| `.gltf` + `.bin` + 贴图 | 保留整套文件，打包为内嵌贴图的 GLB，检查骨骼和权重是否保留。 |
+| `.vrm`、`.fbx`、`.pmx`、`.usdz` | 保留原文件和贴图，先检查绑定，再转换为 GLB 并适配。仓库的[转换脚本](mini-tools/lab/prepare.py)只处理[两个指定的 VRM 样例](NOTICE.md#3d-渲染与模型)。 |
+
+**下载前看什么？** 找标有 **Rigged**（已绑骨）和 **Skinned**（已蒙皮）的版本。比如，仓库里的[女教练](mini/lab/coach.glb)和[男教练](mini/lab/coach-male.glb)都没有预录动画，但都能跟练。发布前请确认作者允许修改和公开分发模型。
+
+**开发者自检**　检查 glTF 的 `skins` 和人体网格上的 `JOINTS_0`、`WEIGHTS_0`。内置教练的[骨骼驱动](mini-tools/lab/rig.js)按 `J_Bip_*` 查找关节。新模型需要逐一对应骨骼，并按[动作坐标约定](mini-tools/lab/contract.md)和[材质映射](mini-tools/lab/fabric.js)调试。
 
 ## 与 openGym 的关系
 

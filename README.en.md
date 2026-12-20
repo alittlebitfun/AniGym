@@ -6,7 +6,7 @@
 
 AniGym is a free, open-source anime fitness app for home workouts. Customize your 2D coach and follow voice cues with 2D or 3D demos. Finish two sets of seated shoulder blade squeezes to unlock a cat sticker. The workout tracker saves your sessions and duration in this browser. No account or download required.
 
-[Browse 19 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://aibitfun.com/anigym?lang=en) · [3D studio](https://gym.aibitfun.com/mini/lab/)
+[Browse 19 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://aibitfun.com/anigym?lang=en) · [3D studio](https://gym.aibitfun.com/mini/lab/) · [3D model formats](#3d-model-formats)
 
 ![AniGym anime coach on a running track](mini/guide/media/share-en.jpg)
 
@@ -25,6 +25,21 @@ Each coach has 249 spoken cues per language. Mix hairstyles, tops, bottoms and s
 Our goal is to let everyone train with a character they love. Developers can adapt [character templates](mini-tools/characters.md) for original or licensed designs. Direct uploads of images, Live2D and VRM characters are not available yet.
 
 Curious where the idea came from? Read [how Ring Fit Adventure inspired a two-minute routine](https://gym.aibitfun.com/mini/blog/en/anime-fitness-games/), [what you can change about a coach](https://gym.aibitfun.com/mini/blog/en/avatar-customization/) and [how to compare the same exercise in 2D and 3D](https://gym.aibitfun.com/mini/blog/en/2d-vs-3d-fitness/).
+
+## 3D model formats
+
+Choose a **GLB (glTF 2.0) with a full-body humanoid rig, skin weights and embedded textures**. AniGym drives the skeleton at runtime, so the model needs no animation clips for the 100 exercises. The player lets you choose integrated coaches. It does not accept model uploads.
+
+| What you have | How to prepare it |
+| --- | --- |
+| Rigged `.glb` | Check the skin weights, joint hierarchy, rest pose, body proportions and materials against the coach rig. |
+| Static `.glb` or `.obj` | Add a skeleton and paint skin weights so the limbs and clothing follow the joints. Format conversion alone cannot add a rig. |
+| `.gltf` + `.bin` + textures | Keep the files together, pack them into one GLB with embedded textures and check that the rig and weights survived export. |
+| `.vrm`, `.fbx`, `.pmx` or `.usdz` | Keep the source and textures, check the rig, then convert to GLB and adapt it. The [conversion script](mini-tools/lab/prepare.py) only handles [two specific VRM samples](NOTICE.md#3d-渲染与模型). |
+
+**What should I look for?** Choose a model marked **Rigged** and **Skinned**. Both the [female coach](mini/lab/coach.glb) and [male coach](mini/lab/coach-male.glb) work without any recorded animation clips. Before publishing, check that the license allows modification and public distribution of the model.
+
+**For developers**  Check for `skins` in the glTF and for `JOINTS_0` and `WEIGHTS_0` on the body mesh. The [built-in rig](mini-tools/lab/rig.js) looks up joints by `J_Bip_*` names. Map the new skeleton to those joints and check the [pose coordinates](mini-tools/lab/contract.md) and [material mapping](mini-tools/lab/fabric.js).
 
 ## Run locally
 

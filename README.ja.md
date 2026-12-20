@@ -6,7 +6,7 @@
 
 AniGym（次元健身房）は、ブラウザで使える無料のオープンソースのフィットネスアプリです。2人のアニメコーチから選び、着せ替えや音声付きの2D・3Dのお手本で自宅トレーニングを楽しめます。「座って肩甲骨寄せ」を2セット終えると猫のステッカーを獲得。練習したメニューと時間はブラウザのカレンダーで振り返れます。登録・インストールは不要です。
 
-[19のメニュー](https://gym.aibitfun.com/mini/guide/ja/#workouts) · [100種目の図解](https://gym.aibitfun.com/mini/guide/ja/#moves) · [トレーニングを開く](https://aibitfun.com/anigym?lang=ja) · [3Dスタジオ](https://gym.aibitfun.com/mini/lab/)
+[19のメニュー](https://gym.aibitfun.com/mini/guide/ja/#workouts) · [100種目の図解](https://gym.aibitfun.com/mini/guide/ja/#moves) · [トレーニングを開く](https://aibitfun.com/anigym?lang=ja) · [3Dスタジオ](https://gym.aibitfun.com/mini/lab/) · [3Dモデルの形式](#3dモデルの形式)
 
 ![ランニングトラックに立つAniGymのアニメコーチ](mini/guide/media/share-ja.jpg)
 
@@ -25,6 +25,21 @@ AniGym（次元健身房）は、ブラウザで使える無料のオープン�
 目指すのは、誰もが自分の推しと一緒に運動できる場所です。開発者は[キャラクターテンプレート](mini-tools/characters.md)を使い、オリジナルキャラクターや利用許諾を得たキャラクターを組み込めます。現時点では画像、Live2D、VRMの直接読み込みには対応していません。
 
 開発のきっかけは[『リングフィット アドベンチャー』から考えた2分間のメニュー](https://gym.aibitfun.com/mini/blog/ja/anime-fitness-games/)で紹介しています。[着せ替えで変えられるところ](https://gym.aibitfun.com/mini/blog/ja/avatar-customization/)や[同じ種目を2Dと3Dで見比べる方法](https://gym.aibitfun.com/mini/blog/ja/2d-vs-3d-fitness/)もご覧ください。
+
+## 3Dモデルの形式
+
+新しいコーチには、**全身の人型ボーン、スキンウェイト、テクスチャを含む GLB（glTF 2.0）** がおすすめです。AniGym が再生時にボーンを動かすので、100種目分のアニメーションを用意する必要はありません。Web 版で選べるのは組み込み済みのコーチです。モデルの直接アップロードには対応していません。
+
+| 手元のファイル | 組み込む前の準備 |
+| --- | --- |
+| リグ付きの `.glb` | スキンウェイト、ボーンの親子関係、初期姿勢、体格、マテリアルを確認します。 |
+| 静的な `.glb` や `.obj` | ボーンを入れ、手足や衣装が関節に合わせて動くようにウェイトを設定します。形式を変えるだけではボーンは付きません。 |
+| `.gltf` ＋ `.bin` ＋ テクスチャ | 一式をテクスチャ内蔵の GLB にまとめ、ボーンとウェイトが残っているか確認します。 |
+| `.vrm`、`.fbx`、`.pmx`、`.usdz` | 元のファイルとテクスチャを保管し、リグを確認してから GLB に変換して調整します。[変換スクリプト](mini-tools/lab/prepare.py)が扱えるのは[指定の VRM サンプル2点](NOTICE.md#3d-渲染与模型)だけです。 |
+
+**モデル選びの目安**　**Rigged** と **Skinned** の表示を探してください。付属の[女性コーチ](mini/lab/coach.glb)と[男性コーチ](mini/lab/coach-male.glb)も、アニメーションクリップなしで動きます。公開前にモデルの改変と再配布が許可されているか確認してください。
+
+**開発者向け**　glTF の `skins` と、体のメッシュの `JOINTS_0`、`WEIGHTS_0` を確認します。[付属のリグ](mini-tools/lab/rig.js)は `J_Bip_*` という名前でボーンを検索します。新しいモデルのボーンを対応付け、[座標系](mini-tools/lab/contract.md)と[マテリアルの割り当て](mini-tools/lab/fabric.js)を確認してください。
 
 ## ローカルで起動する
 

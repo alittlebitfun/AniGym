@@ -25,3 +25,7 @@ test-results/
 
 !/mini/guide/media/share-*.jpg
 !/mini/guide/media/[a-z]*.svg
+!/mini/audio/skyline-*.mp3
+!/mini/audio/fireline-*.mp3
+!/mini/audio/arcade.wav
+!/mini/rhythm-city.jpg

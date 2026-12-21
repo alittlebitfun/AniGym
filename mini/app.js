@@ -1,3 +1,4 @@
+import {labCard,updateLabStatus,enterLab} from './course-lab.js'
 import {initActivityTimer,openActivityTimer,timerStatus} from './activity-timer.js'
 import {product} from './product.js'
 import {t,pick,locale,lang,courseTitle,gearText,muscleText,phaseText,setLanguage} from './i18n.js'
@@ -19,6 +20,8 @@ import {bounds,frame,heroBody,horizon,thumb} from './art.js'
 const $=s=>document.querySelector(s)
 const app=$('#app'), pop=$('#pop')
 const d={
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ music:'M9 17V5l12-2v12M9 9l12-2M9 17a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0M21 15a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0',
  settings:'M9 4 10 2h4l1 2 2 1 2.3-.1 2 3.5L20 10.5v3l1.3 2.1-2 3.5L17 19l-2 1-1 2h-4l-1-2-2-1-2.3.1-2-3.5L4 13.5v-3L2.7 8.4l2-3.5L7 5z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
  profile:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',
  sound:'M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 4a10 10 0 0 1 0 16',
@@ -241,11 +244,39 @@ function openCourse(c,push=true){
  window.scrollTo(0,0)
  refresh()
 }
+let leaveRhythm
+function openRhythm(track){
+ const url=new URL(location.href)
+ url.searchParams.set('view','rhythm')
+ if(track==='fireline')url.searchParams.set('track',track)
+ else url.searchParams.delete('track')
+ url.hash=''
+ history.replaceState({offset:scrollY},'',location.href)
+ history.pushState({rhythm:true},'',url)
+ navigate()
+}
+function closeRhythm(){
+ if(history.state?.rhythm)return history.back()
+ const url=new URL(location.href)
+ url.searchParams.set('view','themes')
+ url.searchParams.delete('track')
+ history.replaceState(null,'',url)
+ navigate()
+}
 function navigate(){
+ leaveRhythm?.()
+ leaveRhythm=null
  library=viewFromURL()
  const c=getCourse(new URLSearchParams(location.search).get('course'))
  if(session){clearDetail();return}
  if(pop.open)pop.close()
+ if(!c&&new URLSearchParams(location.search).get('view')==='rhythm'){
+  cancelAnimationFrame(raf)
+  hush()
+  window.scrollTo(0,0)
+  leaveRhythm=enterLab(app,{icon,fmt,sound,trackId:new URLSearchParams(location.search).get('track'),get,put,accessory:bag.accessory(),recordActivity,exit:closeRhythm})
+  return
+ }
  if(c)openCourse(c,false)
  else{home();window.scrollTo(0,history.state?.offset||0)}
 }
@@ -296,7 +327,8 @@ function grid(){
  if(byTheme){
   const open=new Set([...area.querySelectorAll('details[open]')].map(d=>d.parentNode.dataset.theme))
   const refresh=!!area.querySelector('details')
-  area.innerHTML=themes.map(themeCard).join('')
+  area.innerHTML=labCard(icon)+themes.map(themeCard).join('')
+  updateLabStatus(area.querySelector('.labPair'),icon)
   if(refresh)area.querySelectorAll('details').forEach(d=>d.open=open.has(d.parentNode.dataset.theme))
   return
  }
@@ -703,6 +735,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.filter){filter=b.dataset.filter;grid();return}
  switch(b.dataset.op){
  case 'courses':if(history.state?.overview)history.back();else{home();window.scrollTo(0,0)}break
+ case 'rhythm':openRhythm(b.dataset.track);break
  case 'activityTimer':openActivityTimer({modal,pop});break
  case 'trailTimer':
   hush();resultRecord=null;home();window.scrollTo(0,0)

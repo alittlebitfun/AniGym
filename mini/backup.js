@@ -64,6 +64,7 @@ const checks={
  coach3d:v=>['female','male'].includes(v),
  voice:bool,highlight:bool,
  restSeconds:v=>v===null||Number.isInteger(v)&&v>=5&&v<=180,
+ rhythmLayout:v=>['horizontal','vertical'].includes(v),
  speed:v=>workoutSpeeds.includes(v),studioSpeed:v=>studioSpeeds.includes(v),
  'gear-v1':gear,'gear-v1.male':gear,'bag-v1':bag,
  'profile-v1':v=>fields(v,['name','weights'])&&text(v.name,24)&&obj(v.weights)&&Object.entries(v.weights).every(weight),

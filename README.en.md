@@ -12,6 +12,7 @@ AniGym is a free, open-source anime fitness app for home workouts. Customize you
 
 ## Pick a workout
 
+- **Course Lab · Rhythm**　In Themes, download 100 seated toe raises (Skyline Oath) or 96 seated fist lifts (Fireline). Both share the stage and effects and offer a preview and 0.5×, 0.75× and 1× speeds. Notes move right to left by default, with left above right. Choose Sides for falling notes on both sides of the coach. You can switch during play and your preference is saved. Follow logs a completed workout. Tap game uses touch or A / D and only scores this round. Hit pairs together.
 - **At your desk?** Try [5 minutes of seated stretches](https://gym.aibitfun.com/mini/guide/en/workouts/chair/) with a chair.
 - **Want a quiet workout?** [12 minutes of low-impact cardio](https://gym.aibitfun.com/mini/guide/en/workouts/step/) needs no equipment or jumping.
 - **Learning a new move?** Open the [dumbbell curl](https://gym.aibitfun.com/mini/guide/en/moves/9101/) and rotate the 3D demo to see where the elbows stay.

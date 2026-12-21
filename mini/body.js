@@ -81,6 +81,10 @@ function suitSleeve(p,i,t,up,low,far,el,wr,sign){
   return {edge:upperInk(p,up(shape(upper)))+low(shape(lower)),base:hi+fore,hand:dressedHand(p,i,far,cuff)}
 }
 function shoe(p,i,far){
+  if(p.toeRaises){
+    const [x,y]=p.an[i]
+    return `<g transform="translate(${x} ${y}) scale(${i?1:-1} 1)" data-toe="${i}"></g>`
+  }
   const ankle=p.an[i], angle=p.feet?.[i]??(p.side>.5||i?0:180)
   const roll=p.frontShoeAngles?.[i]
   // Choose the shoe view from the leg pose, independently of neck tilt.
@@ -855,7 +859,17 @@ export function body(id,pose,t=0){
   const face=atHead(p.gear?.male?maleHead(p,t,side&&!p.faceFront&&!p.back):head(id,t,p.faceFront?0:p.side||0,!!p.back,resting,p.mood,p.accessory,hair,fall,p.gaze))
   const jaw=p.focus==='jaw'?atHead(halo(side?'M13 -29 Q20 -30 27 -23 L21 -11 Q12 -13 13 -29':'M-30 -29 Q-22 -32 -17 -26 L-16 -14 Q-27 -15 -30 -29 M30 -29 Q22 -32 17 -26 L16 -14 Q27 -15 30 -29',t)):''
   const armLayer=({edge,base,hand})=>outline(edge,1.47)+base+hand
-  const left=armLayer(arm(p,0,t)),right=armLayer(arm(p,1,t))
+  // A seated rhythm coach can animate the arms without rebuilding the torso and face.
+  function renderArm(i){
+    if(!p.armSlots)return armLayer(arm(p,i,t))
+    p.armSlots[i]=(el,wr)=>{
+      p.el[i]=el
+      p.wr[i]=wr
+      return armLayer(arm(p,i,t))
+    }
+    return `<g data-arm="${i}"></g>`
+  }
+  const left=renderArm(0),right=renderArm(1)
   // A profile always has one arm behind the torso. Swap depth, not just
   // the order of two arms in front, when the pink wrist is nearest.
   const [farArm,nearArm]=p.pinkOnTop?[right,left]:[left,right]

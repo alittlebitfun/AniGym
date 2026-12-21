@@ -63,3 +63,19 @@ dialog.profile{width:min(94vw,480px);max-height:94dvh;overscroll-behavior:contai
 .diary input{margin-top:5px;border:1px solid #e6ded7;background:white;color:var(--ink);width:100%}
 .diary [data-weight] button{margin:0;font-weight:bold}
 @media(max-width:380px){dialog.profile{padding:15px}.diary [data-weight]{gap:5px}.diary input{padding:0 4px}.event{font-size:12px}}
+dialog.settings,dialog.backup{max-height:94dvh;overscroll-behavior:contain}
+dialog.backup{width:min(94vw,438px);padding:clamp(16px,5vw,24px)}
+.backupPanel{font-size:14px;line-height:1.55}
+.backupPanel h3{font-size:15px;margin-top:16px}
+.backupPanel time{color:var(--muted);font-size:13px}
+.backupPanel dl{display:grid;grid-template-columns:1fr 1fr;background:#f2effb;padding:12px;gap:12px 16px;margin:10px 0 0;border-radius:16px}
+.backupPanel dl div{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.backupPanel dt{color:#534777;font-size:13px;overflow-wrap:anywhere}
+.backupPanel dd{margin:0;color:#3a2b6a;font-weight:750;font-size:18px;font-variant-numeric:tabular-nums}
+.backupPanel p{line-height:1.6;margin:12px 0 2px}
+.backupPanel .backupWarning,.backupPanel [role=alert]{color:#993211}
+.backupPanel .backupSave{font-weight:650;color:#5a40a5;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.backupPanel [role=status]{color:#126d62}
+.backupPanel [role]:not(:empty){margin-top:10px}
+.backupPanel footer{border-top:1px solid var(--edge);padding:12px 0 0;margin-top:16px;color:#716977;font-size:13px;text-align:left}
+@media(max-width:380px){.backupPanel dl div{flex-direction:column-reverse;gap:1px}.backupPanel dl{gap:6px}.pickCoach svg{max-height:100px}}

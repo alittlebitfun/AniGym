@@ -1,16 +1,21 @@
 // No browser, network, or installed packages needed. Optionally compare an old project root.
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {movements,movement,studioExtras} from '../mini/movements.js'
 import {courses,themes,group,stretchFor} from '../mini/courses.js'
 import {coach,progress} from '../mini/coaching.js'
+import {library} from '../mini/custom.js'
+import {messages} from '../mini/i18n-catalog.js'
 import {difficulty,levelBadge} from '../mini/difficulty.js'
 import {muscles} from '../mini/muscles.js'
 import {phrases} from '../mini/lines.js'
 import {clips} from '../mini/clips.js'
 import {maleClips} from '../mini/male-clips.js'
 
+const counterIds=JSON.parse(readFileSync(new URL('../community/courses.json',import.meta.url),'utf8'))
+assert.deepEqual(counterIds,courses.map(c=>c.id),'Missing course in the anonymous counters')
 const all=[...movements,...studioExtras]
 assert.equal(new Set(all.map(m=>String(m.id))).size,all.length,'Duplicate movement ID')
 for(const m of all){
@@ -39,6 +44,36 @@ for(const m of movements){
  assert.ok(m.areas.length&&m.areas.every(Boolean)&&new Set(m.areas).size===m.areas.length,id)
  for(const key of ['next'+id,'warn'+id]){
   assert.ok(phrases[key]?.trim()&&clips[key]&&maleClips[key],key)
+ }
+}
+// Both the workout and its optional stretch can be completed sitting down.
+const boxing=courses.find(c=>c.id==='chairbox')
+assert.equal(boxing.total,600)
+assert.equal(boxing.level,'适中')
+assert.equal(courses.find(c=>c.id==='chair').total,300)
+for(const plan of [boxing,stretchFor(boxing.id)]){
+ for(const step of plan.steps.filter(s=>!s.rest)){
+  const m=movement(step.id)
+  assert.equal(m.category,'坐姿')
+  if(m.side==='alternate')assert.equal(step.sec%(2*m.period),0)
+ }
+}
+assert.deepEqual(boxing.steps.filter(s=>!s.rest&&!s.warmup).slice(0,-1).map(s=>s.id),
+ Array(3).fill(['8424','8744','8423']).flat())
+// The promised position and equipment apply to every work set and cooldown.
+const supine=['9977','3413','2471','6002','0276','5062']
+for(const [id,category,gear] of [['seated','坐姿','椅子'],['lying','地面','垫子'],['hike','站姿','无器械']]){
+ const c=themes.find(x=>x.id===id)
+ assert.ok(c,id)
+ for(const plan of [c,stretchFor(id)]){
+  for(const label of [plan.title,plan.gear,c.desc])assert.ok(messages[label]?.every(Boolean),label)
+  for(const step of plan.steps.filter(s=>!s.rest)){
+   const m=library.find(m=>m.id===step.id)
+   assert.equal(m.category,category,id+' '+step.id)
+   assert.deepEqual(m.gear,[gear],id+' '+step.id)
+   if(id==='lying')assert.ok(supine.includes(step.id),step.id)
+   if(m.side==='alternate')assert.equal(progress(m.id,step.sec,step.sec).total%2,0,step.id)
+  }
  }
 }
 const used=new Set()

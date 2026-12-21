@@ -1,10 +1,11 @@
 // Capture social previews using the same local artwork as the guides.
+import {courses} from '../../mini/courses.js'
 import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
 const host='http://127.0.0.1:8737'
-const browser=await chromium.launch({channel:'chrome'})
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
 try{
- for(const [lang,tag] of [['zh','19 节跟练课　·　100 个动作　·　2D + 3D 示范'],['en','19 workouts   ·   100 exercises   ·   2D + 3D demos'],['ja','19のメニュー　·　100種目　·　2D・3Dのお手本']]){
+ for(const [lang,tag] of [['zh',`${courses.length} 节跟练课　·　100 个动作　·　2D + 3D 示范`],['en',`${courses.length} workouts   ·   100 exercises   ·   2D + 3D demos`],['ja',`${courses.length}のメニュー　·　100種目　·　2D・3Dのお手本`]]){
   const pg=await browser.newPage({viewport:{width:1200,height:630}})
   await pg.goto(`${host}/mini/guide/${lang}/`)
   await pg.evaluate(tag=>{

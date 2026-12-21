@@ -1,5 +1,6 @@
 wake|Full-body warm-up|全身のウォームアップ|Loosen your shoulders and hips, then do two rounds of step jacks, squats and W pulldowns.|肩と股関節をほぐし、ステップジャック、スクワット、Wプルダウンを2周します。
 chair|Seated desk stretches|椅子に座ったままのストレッチ|Stay seated for heel slides, shoulder taps, shoulder blade squeezes and gentle shoulder rotations.|椅子に座ったまま、かかとを滑らせて脚を動かし、肩タッチや肩甲骨寄せ、肩の外旋を行います。
+chairbox|Seated boxing and core|座ってパンチ＆体幹|Stay seated for three rounds. At 1× speed, each round includes 8 punches per arm, 6 knee extensions per leg and 7 controlled lean-backs.|椅子に座ったまま3周します。等速では1周ごとに左右各8回のパンチと各6回の膝伸ばし、上体を後ろに倒して戻す動きを7回行います。
 bed|Bedtime neck and shoulder stretches|寝る前の首・肩ストレッチ|Start lying on your back. Move onto your side for shoulder rotations and open books, then finish with slow breathing.|仰向けから始め、横向きで肩の外旋とオープンブックを行います。最後は呼吸を整えます。
 abs|Core stability for beginners|初心者向け体幹トレーニング|Start with breathing and glute bridges, practice dead bugs on your back, then turn over for bird dogs.|呼吸とヒップリフトから始め、仰向けでデッドバグを練習し、四つんばいのバードドッグへ移ります。
 step|Low-impact cardio without jumping|ジャンプなしの全身有酸素運動|March in place to start, then alternate side steps, squats and standing W pulldowns. No jumping required.|その場足踏みで始め、横へのステップ、スクワット、立位のWプルダウンを組み合わせます。ジャンプはありません。
@@ -12,6 +13,9 @@ A|Shoulder blade control and core|肩甲骨と体幹の安定トレーニング|
 B|Lower body strength and balance|脚力と片脚バランス|Practice squats, use a chair for single-leg work and finish on the mat with glute bridges.|スクワットの後に椅子を使って片脚の動きを練習し、最後はマットでヒップリフトを行います。
 C|Back strength and side planks|背中と体幹の横方向の安定|Combine seated rows, prone T raises and side planks on both sides. Focus on a steady pelvis.|座って行うロウ、うつ伏せのTレイズ、左右のサイドプランクを組み合わせ、骨盤を安定させます。
 D|Gentle full-body mobility|全身をほぐすストレッチ|Circle the shoulders, hips and ankles. Finish with a standing calf stretch and seated hamstring stretch.|肩、股関節、足首を回します。仕上げに壁を使ってふくらはぎを伸ばし、座ってもも裏を伸ばします。
+seated|Seated shoulders, back and legs|座ったまま肩・背中と脚の運動|Stay seated for calf raises on each side, shoulder blade squeezes and knee extensions. Finish with a long stretch.|椅子に座ったまま、左右のかかと上げ、肩甲骨寄せ、膝伸ばしを行い、最後にゆっくり伸びをします。
+lying|Glutes and core on your back|仰向けでお尻と体幹の運動|Do two rounds of bridges, alternating toe taps and dead bugs. Stay on your back the whole time.|仰向けのまま、ヒップリフト、左右交互のつま先タッチ、デッドバグを2周します。寝返りは不要です。
+hike|Pre-hike warm-up|ハイキング前の準備運動|March on level ground, roll your shoulders and circle your hips. Try a few shallow squats and knee lifts, then set off at an easy walk.|平らな場所で足踏みし、肩と腰を回します。浅いスクワットともも上げの後は、小さな歩幅でゆっくり歩き出しましょう。
 yoga|Gentle yoga on the mat|マットでやさしいヨガ|Match your breath to cat-cow, bird dog and bridge movements. Finish lying on your back.|呼吸に合わせてキャットアンドカウ、バードドッグ、ヒップリフトを行い、仰向けで終えます。
 posture|Wall exercises for posture|壁を使った姿勢トレーニング|Warm up your shoulders, then practice forearm wall slides and wall push-ups with controlled shoulder blades.|肩を回してから、肩甲骨の動きを意識して前腕のウォールスライドと壁腕立て伏せを行います。
 desk|Quick movement break at your desk|デスクワークの合間の運動|Start with seated leg and shoulder movements. Stand up for hip circles and supported leg lifts.|椅子に座って脚と肩を動かし、立ち上がって腰回しと椅子につかまる脚の横上げを行います。

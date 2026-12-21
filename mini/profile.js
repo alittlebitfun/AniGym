@@ -55,7 +55,7 @@ export function showProfile({modal,pop,getLog,getCourse,fmt,get,put,toast}){
   }).join('')
   const first=(new Date(yr,mo,1).getDay()+6)%7
   return `<div class="month between"><button data-shift="-1" aria-label="${t('上个月')}">‹</button><b>${day.toLocaleDateString(locale,{month:'long',year:'numeric'})}</b><button data-shift="1" aria-label="${t('下个月')}" ${month>=today.slice(0,7)?'disabled':''}>›</button><button data-today>${t('今天')}</button></div>
-   <div class="monthStats"><span><b>${rows.length?monthDays.length:0}</b> ${t('天运动')}</span><span><b>${rows.filter(r=>r.complete).length}</b> ${t('节完成')}</span><span><b>${seconds&&seconds<60?'&lt;1':Math.floor(seconds/60)}</b> ${t('分钟')}</span></div>
+   <div class="monthStats"><span><b>${rows.length?monthDays.length:0}</b> ${t('天运动')}</span><span><b>${rows.filter(r=>r.complete).length}</b> ${rows.some(r=>r.id==='activity-timer')?pick('次完成','completed','回完了'):t('节完成')}</span><span><b>${seconds&&seconds<60?'&lt;1':Math.floor(seconds/60)}</b> ${t('分钟')}</span></div>
    <div class="days">${weekdays().map(k=>'<span>'+k+'</span>').join('')}${'<span></span>'.repeat(first)}${dates}</div>
    <div class="legend"><span>${t('已完成')}</span><span>${t('部分完成')}</span><span>${t('体重记录')}</span></div>
    <div class="dayHead between"><strong>${dateLabel(selected)}</strong><button data-tab="weight">${weights[selected]?weights[selected]+' kg':t('＋ 记体重')}</button></div>

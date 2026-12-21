@@ -81,7 +81,13 @@ function curated(id){
 export function overview(c,{grade,icon,courseTime,fmt,resume,restButton}){
  const work=c.steps.filter(s=>!s.rest)
  const active=work.reduce((sum,s)=>sum+s.sec,0)
- const program=work.map((s,i)=>`<li><small>${String(i+1).padStart(2,'0')}</small><div class="moveInfo">${t(s.name)}${s.sets>1?' · '+pick('第 ','Set ','')+s.n+pick(' 组','','セット'):''}<p>${muscleText(coach(s.id).muscle)}</p></div>${levelBadge(s.id)}<time>${fmt(s.sec)}</time></li>`).join('')
+ let number=0
+ const program=c.steps.map((s,i)=>{
+  if(s.rest)return ''
+  const next=c.steps[i+1]
+  const gap=!next?'':next.rest&&next.sec?t('休息')+' '+next.sec+pick(' 秒',' s','秒'):pick('连续','No rest','休憩なし')
+  return `<li><small>${String(++number).padStart(2,'0')}</small><div class="moveInfo">${t(s.name)}${s.sets>1?' · '+pick('第 ','Set ','')+s.n+pick(' 组','','セット'):''}<p>${muscleText(coach(s.id).muscle)}</p></div>${levelBadge(s.id)}<time>${fmt(s.sec)}${gap?`<span>${gap}</span>`:''}</time></li>`
+ }).join('')
  const saved=liked(c.id)
  return `<main class="overview">
  <div class="overviewHead"><button data-op="courses"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${t('返回选课')}</button>${restButton()}</div>

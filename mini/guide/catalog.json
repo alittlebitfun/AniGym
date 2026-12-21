@@ -31,12 +31,12 @@
     "en-US",
     "ja-JP"
   ],
-  "workouts": 19,
+  "workouts": 23,
   "exercises": 100,
   "pages": [
     {
       "lang": "zh-CN",
-      "title": "二次元健身指南｜19 节居家跟练课与 100 个动作 | AniGym",
+      "title": "二次元健身指南｜23 节居家跟练课与 100 个动作 | AniGym",
       "description": "AniGym 是一款免费开源的二次元健身应用。选一位虚拟教练，给 2D 角色换装，跟着中、英、日语音和 2D 或 3D 示范在家运动。打开浏览器就能练，无需下载或注册。 在首页齿轮设置中切换语言，界面和教练语音会同步更新。",
       "url": "https://gym.aibitfun.com/mini/guide/zh/",
       "faq": [
@@ -61,6 +61,18 @@
           "不需要。可以先试 8 分钟全身活力唤醒，或试试不跳跃的低冲击全身有氧。每节课都列出了需要准备的物品。"
         ],
         [
+          "调快示范后，课程会提前结束吗？",
+          "课程按实际时间进行。跟练时可选 0.5× 到 2×，示范次数按完整动作调整。休息时长单独设置。"
+        ],
+        [
+          "怎么记录一次徒步？",
+          "在「主题推荐」里完成 6 分钟徒步前热身，再点「徒步计时」。也可以从首页打开「运动计时」，选择正计时或倒计时。热身和徒步分别记录在本机运动日历里。"
+        ],
+        [
+          "换手机后怎么恢复训练记录？",
+          "在首页齿轮中打开「数据备份与恢复」，导出 JSON 文件。把文件传到新手机，在同一入口导入并核对记录数。恢复会覆盖当前浏览器里的 AniGym 数据，请先备份。"
+        ],
+        [
           "能自己排课吗？",
           "在首页打开「自定义课程」，从 100 个动作中选择，调整顺序、时长和组数。自定义课程、训练历史和体重记录保存在当前浏览器。预设课的练习与收藏次数由站点单独统计。"
         ],
@@ -80,10 +92,18 @@
     },
     {
       "lang": "zh-CN",
-      "title": "6 分钟 工位坐姿舒展 | AniGym",
-      "description": "6 分钟 工位坐姿舒展 · 一把椅子。坐着活动双腿，再用夹背和外旋放松肩颈。 支持中英日语音跟练。",
+      "title": "5 分钟 工位坐姿舒展 | AniGym",
+      "description": "5 分钟 工位坐姿舒展 · 一把椅子。坐着活动双腿，再用夹背和外旋放松肩颈。 支持中英日语音跟练。",
       "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/chair/",
       "id": "chair",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "10 分钟 坐姿拳击与核心 | AniGym",
+      "description": "10 分钟 坐姿拳击与核心 · 一把椅子。全程坐着练三轮。按 1× 示范，每轮左右各出拳 8 次、各伸膝 6 次，再后倾收腹 7 次。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/chairbox/",
+      "id": "chairbox",
       "type": "workouts"
     },
     {
@@ -104,8 +124,8 @@
     },
     {
       "lang": "zh-CN",
-      "title": "13 分钟 低冲击全身有氧 | AniGym",
-      "description": "13 分钟 低冲击全身有氧 · 无器械。不用跳。深蹲、站姿下拉和左右侧点轮换。 支持中英日语音跟练。",
+      "title": "12 分钟 低冲击全身有氧 | AniGym",
+      "description": "12 分钟 低冲击全身有氧 · 无器械。不用跳。深蹲、站姿下拉和左右侧点轮换。 支持中英日语音跟练。",
       "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/step/",
       "id": "step",
       "type": "workouts"
@@ -180,6 +200,30 @@
       "description": "11 分钟 全身舒展与恢复 · 椅子、墙面。轻柔活动肩、髋、踝，再靠墙拉伸小腿，坐下放松腿后侧。 支持中英日语音跟练。",
       "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/d/",
       "id": "D",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "6 分钟 全程坐姿 · 肩背与腿 | AniGym",
+      "description": "6 分钟 全程坐姿 · 肩背与腿 · 一把椅子。坐稳后左右脚分别提踵，再夹背、伸膝，最后坐着伸个懒腰。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/seated/",
+      "id": "seated",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "8 分钟 全程躺姿 · 臀腿与核心 | AniGym",
+      "description": "8 分钟 全程躺姿 · 臀腿与核心 · 瑜伽垫。仰卧做两轮臀桥、交替点地和死虫式。全程不用翻身。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/lying/",
+      "id": "lying",
+      "type": "workouts"
+    },
+    {
+      "lang": "zh-CN",
+      "title": "6 分钟 徒步前热身 | AniGym",
+      "description": "6 分钟 徒步前热身 · 无器械。在平地踏步、绕肩、转髋，接几次浅蹲和提膝。最后小步慢走，准备出发。 支持中英日语音跟练。",
+      "url": "https://gym.aibitfun.com/mini/guide/zh/workouts/hike/",
+      "id": "hike",
       "type": "workouts"
     },
     {
@@ -1024,7 +1068,7 @@
     },
     {
       "lang": "en",
-      "title": "Anime workout guide: 19 home workouts and 100 exercises | AniGym",
+      "title": "Anime workout guide: 23 home workouts and 100 exercises | AniGym",
       "description": "AniGym is a free, open-source anime fitness app for home workouts. Dress your 2D coach and follow 2D or 3D demos with English, Chinese or Japanese voice cues. No account or download required. Opens in English. Use Settings to change the interface and coach audio together.",
       "url": "https://gym.aibitfun.com/mini/guide/en/",
       "faq": [
@@ -1049,6 +1093,18 @@
           "Start with the 8-minute full-body warm-up or the no-jump cardio workout. Both are equipment-free. Each workout lists what you need."
         ],
         [
+          "Does a faster demo shorten my workout?",
+          "The timer stays at normal speed. Pick a demo speed from 0.5× to 2× and the number of full reps adjusts. You can set rest intervals separately."
+        ],
+        [
+          "How do I log a hike?",
+          "Finish the six-minute pre-hike warm-up under Themes, then select Time my hike. You can also open Activity timer on the home page for a stopwatch or countdown. The calendar in this browser logs your warm-up and hike separately."
+        ],
+        [
+          "How do I move my workout history to a new phone?",
+          "Open Settings → Backup & restore and export your JSON file. Transfer it to the new phone, import it from the same menu and check the counts. Restoring replaces the current browser’s AniGym data. Save a copy first."
+        ],
+        [
           "Can I build a routine?",
           "Select Custom in the player, choose exercises, and change their order, duration and sets. Routines, training history and weight entries stay in this browser. The site counts practices and favorites for preset workouts separately."
         ],
@@ -1068,10 +1124,18 @@
     },
     {
       "lang": "en",
-      "title": "6 min Seated desk stretches | AniGym",
-      "description": "6 min Seated desk stretches · Chair. Stay seated for heel slides, shoulder taps, shoulder blade squeezes and gentle shoulder rotations. Includes English voice cues.",
+      "title": "5 min Seated desk stretches | AniGym",
+      "description": "5 min Seated desk stretches · Chair. Stay seated for heel slides, shoulder taps, shoulder blade squeezes and gentle shoulder rotations. Includes English voice cues.",
       "url": "https://gym.aibitfun.com/mini/guide/en/workouts/chair/",
       "id": "chair",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "10 min Seated boxing and core | AniGym",
+      "description": "10 min Seated boxing and core · Chair. Stay seated for three rounds. At 1× speed, each round includes 8 punches per arm, 6 knee extensions per leg and 7 controlled lean-backs. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/chairbox/",
+      "id": "chairbox",
       "type": "workouts"
     },
     {
@@ -1092,8 +1156,8 @@
     },
     {
       "lang": "en",
-      "title": "13 min Low-impact cardio without jumping | AniGym",
-      "description": "13 min Low-impact cardio without jumping · No equipment. March in place to start, then alternate side steps, squats and standing W pulldowns. No jumping required. Includes English voice cues.",
+      "title": "12 min Low-impact cardio without jumping | AniGym",
+      "description": "12 min Low-impact cardio without jumping · No equipment. March in place to start, then alternate side steps, squats and standing W pulldowns. No jumping required. Includes English voice cues.",
       "url": "https://gym.aibitfun.com/mini/guide/en/workouts/step/",
       "id": "step",
       "type": "workouts"
@@ -1168,6 +1232,30 @@
       "description": "11 min Gentle full-body mobility · Chair and wall. Circle the shoulders, hips and ankles. Finish with a standing calf stretch and seated hamstring stretch. Includes English voice cues.",
       "url": "https://gym.aibitfun.com/mini/guide/en/workouts/d/",
       "id": "D",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "6 min Seated shoulders, back and legs | AniGym",
+      "description": "6 min Seated shoulders, back and legs · Chair. Stay seated for calf raises on each side, shoulder blade squeezes and knee extensions. Finish with a long stretch. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/seated/",
+      "id": "seated",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "8 min Glutes and core on your back | AniGym",
+      "description": "8 min Glutes and core on your back · Yoga mat. Do two rounds of bridges, alternating toe taps and dead bugs. Stay on your back the whole time. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/lying/",
+      "id": "lying",
+      "type": "workouts"
+    },
+    {
+      "lang": "en",
+      "title": "6 min Pre-hike warm-up | AniGym",
+      "description": "6 min Pre-hike warm-up · No equipment. March on level ground, roll your shoulders and circle your hips. Try a few shallow squats and knee lifts, then set off at an easy walk. Includes English voice cues.",
+      "url": "https://gym.aibitfun.com/mini/guide/en/workouts/hike/",
+      "id": "hike",
       "type": "workouts"
     },
     {
@@ -2012,7 +2100,7 @@
     },
     {
       "lang": "ja",
-      "title": "アニメキャラと自宅で筋トレ｜19のメニューと100種目 | AniGym",
+      "title": "アニメキャラと自宅で筋トレ｜23のメニューと100種目 | AniGym",
       "description": "AniGymはアニメキャラと一緒に自宅で運動できる無料のオープンソースアプリです。2Dのコーチを着せ替えて、日本語・英語・中国語の音声と2D・3Dのお手本でトレーニング。登録やインストールは不要です。 日本語で開きます。ホームの設定で画面と音声をまとめて変更できます。",
       "url": "https://gym.aibitfun.com/mini/guide/ja/",
       "faq": [
@@ -2037,6 +2125,18 @@
           "8分の全身ウォームアップやジャンプなしの有酸素運動は器具なしで始められます。必要なものは各メニューで確認できます。"
         ],
         [
+          "お手本を速くすると早く終わりますか？",
+          "運動時間は同じです。0.5〜2倍速の範囲でお手本の速度を選ぶと、動作の回数を調整します。休憩時間は別に設定できます。"
+        ],
+        [
+          "ハイキングの時間を記録するには？",
+          "「テーマ」で6分間の準備運動を終えたら「ハイキングを計測」を選びます。ホームの「運動タイマー」ではストップウォッチとカウントダウンを選べます。準備運動とハイキングはブラウザ内のカレンダーに別々に記録されます。"
+        ],
+        [
+          "スマホを替えても運動履歴を引き継げますか？",
+          "設定の「バックアップと復元」で JSON ファイルを書き出し、新しいスマホに転送します。同じ画面でファイルを読み込み、件数を確認します。復元すると現在のデータが上書きされるため、先にバックアップを取ってください。"
+        ],
+        [
           "自分用のメニューを作れますか？",
           "「カスタム」から種目を選び、順番、時間、セット数を調整できます。作成したメニューや運動履歴、体重の記録はこのブラウザに保存されます。既定メニューの実施回数とお気に入り数はサイト側で別途集計します。"
         ],
@@ -2056,10 +2156,18 @@
     },
     {
       "lang": "ja",
-      "title": "6分 椅子に座ったままのストレッチ | AniGym",
-      "description": "6分 椅子に座ったままのストレッチ · 椅子。椅子に座ったまま、かかとを滑らせて脚を動かし、肩タッチや肩甲骨寄せ、肩の外旋を行います。 日本語の音声ガイド付き。",
+      "title": "5分 椅子に座ったままのストレッチ | AniGym",
+      "description": "5分 椅子に座ったままのストレッチ · 椅子。椅子に座ったまま、かかとを滑らせて脚を動かし、肩タッチや肩甲骨寄せ、肩の外旋を行います。 日本語の音声ガイド付き。",
       "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/chair/",
       "id": "chair",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "10分 座ってパンチ＆体幹 | AniGym",
+      "description": "10分 座ってパンチ＆体幹 · 椅子。椅子に座ったまま3周します。等速では1周ごとに左右各8回のパンチと各6回の膝伸ばし、上体を後ろに倒して戻す動きを7回行います。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/chairbox/",
+      "id": "chairbox",
       "type": "workouts"
     },
     {
@@ -2080,8 +2188,8 @@
     },
     {
       "lang": "ja",
-      "title": "13分 ジャンプなしの全身有酸素運動 | AniGym",
-      "description": "13分 ジャンプなしの全身有酸素運動 · 器具なし。その場足踏みで始め、横へのステップ、スクワット、立位のWプルダウンを組み合わせます。ジャンプはありません。 日本語の音声ガイド付き。",
+      "title": "12分 ジャンプなしの全身有酸素運動 | AniGym",
+      "description": "12分 ジャンプなしの全身有酸素運動 · 器具なし。その場足踏みで始め、横へのステップ、スクワット、立位のWプルダウンを組み合わせます。ジャンプはありません。 日本語の音声ガイド付き。",
       "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/step/",
       "id": "step",
       "type": "workouts"
@@ -2156,6 +2264,30 @@
       "description": "11分 全身をほぐすストレッチ · 椅子、壁。肩、股関節、足首を回します。仕上げに壁を使ってふくらはぎを伸ばし、座ってもも裏を伸ばします。 日本語の音声ガイド付き。",
       "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/d/",
       "id": "D",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "6分 座ったまま肩・背中と脚の運動 | AniGym",
+      "description": "6分 座ったまま肩・背中と脚の運動 · 椅子。椅子に座ったまま、左右のかかと上げ、肩甲骨寄せ、膝伸ばしを行い、最後にゆっくり伸びをします。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/seated/",
+      "id": "seated",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "8分 仰向けでお尻と体幹の運動 | AniGym",
+      "description": "8分 仰向けでお尻と体幹の運動 · ヨガマット。仰向けのまま、ヒップリフト、左右交互のつま先タッチ、デッドバグを2周します。寝返りは不要です。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/lying/",
+      "id": "lying",
+      "type": "workouts"
+    },
+    {
+      "lang": "ja",
+      "title": "6分 ハイキング前の準備運動 | AniGym",
+      "description": "6分 ハイキング前の準備運動 · 器具なし。平らな場所で足踏みし、肩と腰を回します。浅いスクワットともも上げの後は、小さな歩幅でゆっくり歩き出しましょう。 日本語の音声ガイド付き。",
+      "url": "https://gym.aibitfun.com/mini/guide/ja/workouts/hike/",
+      "id": "hike",
       "type": "workouts"
     },
     {

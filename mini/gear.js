@@ -1,4 +1,4 @@
-import {t} from './i18n.js'
+import {t,pick} from './i18n.js'
 import {body} from './body.js'
 import {knot} from './dragon.js'
 import {templates,templateFor,skinFor,slots,readMale,coachKey,loadGear,cleanGear,fittingPose} from './characters.js'
@@ -24,7 +24,8 @@ export function settings(modal,dialog,changed){
  <p id="languageHelp">${t('界面和教练语音会一起切换。')}</p><h3>${t('跟练教练')}</h3><div>${options}</div>
  <p>${t('点击切换教练，分别保留两位教练的搭配。')}</p>
  <button class="soft" data-op="gear">${t('运动装备')}</button>
- <button class="soft" data-op="profile">${t('用户档案')}</button></section>`,'settings')
+ <button class="soft" data-op="profile">${t('用户档案')}</button>
+ <button class="soft" data-op="backup" aria-haspopup="dialog">${pick('数据备份与恢复','Backup & restore','バックアップと復元')}</button></section>`,'settings')
  dialog.querySelectorAll('[data-coach]').forEach(b=>b.onclick=()=>{
   const saved=changeCoach(b.dataset.coach===templateFor(true).id)
   dialog.close()

@@ -61,5 +61,5 @@ for(const key of keys){
 }
 console.log(total,union.size,[...models])
 if(models.size!==1||!models.has(male?'/mini/lab/coach-male.glb':'/mini/lab/coach.glb'))throw Error('wrong coach')
-if(errors.length||union.size!==42)throw Error('failed '+errors.join(' '))
+if(errors.length||union.size!==51)throw Error('failed '+errors.join(' '))
 }finally{await br.close()}

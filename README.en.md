@@ -6,17 +6,21 @@
 
 AniGym is a free, open-source anime fitness app for home workouts. Customize your 2D coach and follow voice cues with 2D or 3D demos. Finish two sets of seated shoulder blade squeezes to unlock a cat sticker. The workout tracker saves your sessions and duration in this browser. No account or download required.
 
-[Browse 19 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://aibitfun.com/anigym?lang=en) · [3D studio](https://gym.aibitfun.com/mini/lab/) · [3D model formats](#3d-model-formats)
+[Browse 23 workouts](https://gym.aibitfun.com/mini/guide/en/#workouts) · [Explore 100 exercises](https://gym.aibitfun.com/mini/guide/en/#moves) · [Open the player](https://aibitfun.com/anigym?lang=en) · [3D studio](https://gym.aibitfun.com/mini/lab/) · [3D model formats](#3d-model-formats)
 
 ![AniGym anime coach on a running track](mini/guide/media/share-en.jpg)
 
 ## Pick a workout
 
-- **At your desk?** Try [6 minutes of seated stretches](https://gym.aibitfun.com/mini/guide/en/workouts/chair/) with a chair.
-- **Want a quiet workout?** [13 minutes of low-impact cardio](https://gym.aibitfun.com/mini/guide/en/workouts/step/) needs no equipment or jumping.
+- **At your desk?** Try [5 minutes of seated stretches](https://gym.aibitfun.com/mini/guide/en/workouts/chair/) with a chair.
+- **Want a quiet workout?** [12 minutes of low-impact cardio](https://gym.aibitfun.com/mini/guide/en/workouts/step/) needs no equipment or jumping.
 - **Learning a new move?** Open the [dumbbell curl](https://gym.aibitfun.com/mini/guide/en/moves/9101/) and rotate the 3D demo to see where the elbows stay.
 
 The guides are available in English, Japanese and Simplified Chinese. **[Start in English](https://aibitfun.com/anigym?lang=en)** or use the gear on the home page to choose **Settings → Language**. This changes the interface and coach audio together. Select a workout and press **Start workout** to begin. Switch between 2D and 3D without losing your place. 3D requires WebGL 2.
+
+Choose **Themes** for seated or supine workouts, or a six-minute pre-hike warm-up that leads into a separate hiking timer. Demo speed ranges from 0.5× to 2×, with 0.25× also available in the 3D studio. Reps adjust to fit the original workout time. With default rest settings, consecutive sets of the same walk or march in a custom workout flow into each other.
+
+**Activity timer** on the home page includes a stopwatch and a countdown up to 99 hr 59 min. Pauses are excluded from your log. If the browser suspends the page, elapsed time is restored when you return and alerts may arrive late.
 
 ## Meet the coaches
 
@@ -51,7 +55,7 @@ cd AniGym
 python3 dev.py
 ```
 
-Visit [the local English guide](http://127.0.0.1:8737/mini/guide/en/) or [the player](http://127.0.0.1:8737/mini/). Custom workouts, activity history and weight entries stay in this browser. Clearing site data removes them. The same-origin counters service receives a preset workout ID, event type and random key for practice and favorite counts.
+Visit [the local English guide](http://127.0.0.1:8737/mini/guide/en/) or [the player](http://127.0.0.1:8737/mini/). Custom workouts, activity history and weight entries stay in this browser. Clearing site data removes them. Open **Settings → Backup & restore** to export a private, unencrypted JSON file. On another device, import the file there and review the counts before confirming. Restoring replaces the current AniGym data in that browser, so save a copy first. Active timers restore paused. The same-origin counters service receives a preset workout ID, event type and random key for practice and favorite counts.
 
 For hosting, serve only `mini/` under `/mini/`. Proxy `/mini/api/courses` to `community/server.py` with `MINI_ORIGIN` set to your origin and `MINI_DB` outside the public directory. The preview server is for local use. Set `ANIGYM_ORIGIN` before rebuilding the [multilingual guides](mini-tools/seo/README.md).
 

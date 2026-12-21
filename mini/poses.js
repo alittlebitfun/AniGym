@@ -169,6 +169,24 @@ function front(id,t){
   }
   return p
 }
+// Chair views give the arms a little depth. Keep the same projected
+// lengths for free reaches and for the two-bone solve on the lap.
+const chairUpper=72,chairLower=63
+function lapHands(p,shared=false){
+  const slopes=p.kn.map((k,i)=>bearingForHand(socket(p,i),k))
+  p.hands=['flat','flat'];p.hand=[];p.handLength=[.88,.88]
+  for(const i of [0,1]){
+    // Separate the palms in profile. Anchor them around mid-thigh, away
+    // from the knees, so opening the chest never stretches either forearm.
+    const near=i===(p.pinkOnTop?0:1)
+    const a=shared?Math.min(...slopes):slopes[i]
+    const x=near?41:56
+    p.wr[i]=[x,x*Math.tan(a*rad)-(near?15:25)]
+    p.hand[i]=a+(near?-1:4)
+    p.el[i]=joint(socket(p,i,true),p.wr[i],chairUpper,chairLower)
+  }
+  return p
+}
 function chair(id,t){
   const state=sampleMotion(id,t)
   if(id==='5063'||id==='9201'||id==='9202'||id==='9203'){
@@ -183,9 +201,7 @@ function chair(id,t){
     const u=state.u,p=rig([0,0],7+14*u,1)
     plant(p,[83,171],137)
     p.feet[1]=-49
-    p.wr=[[60,8],[82,9]]
-    p.el=p.wr.map((a,i)=>joint(socket(p,i,true),a,76,68,1));p.hand=[19,25];p.hands=['flat','flat']
-    return p
+    return lapHands(p,true)
   }
   if(id==='5481'){
     const p=seated(t,true)
@@ -194,35 +210,34 @@ function chair(id,t){
     p.feet=travel.map(x=>-25*x)
     p.an.forEach((pt,i)=>{pt[1]=153-16*cos(p.feet[i])+12*sin(p.feet[i])})
     p.kn=p.an.map((w,i)=>joint(socket(p,i),w,110,108,-1))
-    // Rest both hands on the thighs without extending the elbow past its stop.
-    const slope=Math.min(...p.kn.map((w,i)=>bearingForHand(socket(p,i),w)))
-    const top=x=>x*Math.tan(slope*rad)-25
-    p.wr=[[46,top(46)+14],[76,top(76)+3]]
     p.pinkOnTop=true
-    p.el=p.wr.map((w,i)=>joint(socket(p,i,true),w,76,68,1))
-    p.hand=[slope-2,slope+1];p.hands=['flat','flat']
-    return p
+    return lapHands(p,true)
   }
   const p=seated(t)
+  // In the front view the knees project forwards. The wrists and
+  // fingertips foreshorten with the forearms as they settle on the lap.
+  p.handLength=[1,1]
   for(const i of [0,1]){
     const s=i?1:-1
     if(id==='5128'){
       p.hands=['relax','relax']
       const u=state.u
       p.sh[i]=add(p.sh[i],-s*7*u,3*u)
-      reach(p,i,90-s*(13+9*u),90+s*(6+11*u))
+      reach(p,i,90-s*(13+9*u),90+s*(14+6*u),chairUpper,46)
+      p.handLength[i]=.69
     }else if(id==='8617'){
-      p.el[i]=[s*56,-44]
+      p.el[i]=[s*54,-49]
       // Look slightly down at the lap during the turn. Collapsing the
       // projected forearm here would make the fist flip through the cuff.
       const a=state.forearm
-      p.wr[i]=[s*(56+62*sin(a)),-44+31*cos(a)]
+      p.wr[i]=[s*(54+58*sin(a)),-49+30*cos(a)]
       p.hands=['fist','fist'];p.handFace=['palm','palm']
     }else{
       const u=s===state.side?state.u:0
       p.pinkOnTop=state.beat<0
-      p.el[i]=[s*(49-28*u),-45-7*u]
-      p.wr[i]=[s*(38-60*u-18*sin(180*u)),12-112*u]
+      p.el[i]=[s*(49-28*u),-48-4*u]
+      p.wr[i]=[s*(38-60*u-18*sin(180*u)),-5-95*u]
+      p.handLength[i]=.78+.22*u
       p.hands=['open','open'];p.handFace=['back','back']
       if(!p.hand)p.hand=[]
       p.hand[i]=bearingForHand(p.el[i],p.wr[i])+s*(8-12*u)
@@ -629,22 +644,29 @@ function extendedPose(id,t){
  if(m.equipment==='弹力带'){p.band=true;p.footBand=true}
  if(p.dumbbell||p.band||has('3531 8424 8633 8618',id))p.hands=['fist','fist']
  if(!front)p.handFace=['palm','back']
+ if(has('8744 11650 11095 8433',id)){
+  if(id==='8744')for(const i of [0,1]){
+   const r=(i?1:-1)===side?u:0
+   p.an[i]=to(p.kn[i],107,90-79*r);p.feet[i]=-72*r
+  }
+  if(id==='11650'){p.an[1][1]-=20*u;p.kn[1][1]-=18*u;p.feet[1]=30*u}
+  return lapHands(p)
+ }
+ const upper=seatedMove?chairUpper:76,lower=seatedMove?chairLower:68
  for(const i of [0,1]){
   const s=i?1:-1,r=s===side?u:0
-  const spread=(a,b,l=76,h=68)=>reach(p,i,90-s*a,90-s*b,l,h)
-  const forward=(a,b)=>reach(p,i,90-a+4*s,90-b+4*s)
-  if(id==='8744'){p.an[i]=to(p.kn[i],107,90-79*r);p.feet[i]=-72*r}
-  if(id==='11650'&&i){p.an[i][1]-=20*u;p.kn[i][1]-=18*u;p.feet[i]=30*u}
+  const spread=(a,b,l=upper,h=lower)=>reach(p,i,90-s*a,90-s*b,l,h)
+  const forward=(a,b)=>reach(p,i,90-a+4*s,90-b+4*s,upper,lower)
   if(id==='5537'){
    p.kn[i]=to(socket(p,i),109,90-77*r);p.an[i]=to(p.kn[i],107,90+13*r);p.feet[i]=12*r
   }
-  if(has('8744 11650 11095 8433 7557',id)){
+  if(id==='7557'){
    p.wr[i]=add(p.kn[i],-40,-22);p.el[i]=joint(socket(p,i,true),p.wr[i],76,68,1)
    p.hands=['flat','flat'];p.hand=[7,7]
-  }else if(id==='8311')i?spread(154+17*u,188+18*u):spread(28,5)
+  }else if(id==='8311')i?spread(154+17*u,188+18*u):spread(18,-12,chairUpper,48)
   else if(id==='8618')forward(3+81*u,136-42*u)
   else if(id==='8423')forward(84-lean,91-lean)
-  else if(id==='8616'){p.el[i]=[s*(106-86*u),-99];p.wr[i]=add(p.el[i],s*4,-66)}
+  else if(id==='8616'){p.el[i]=[s*(102-82*u),-99];p.wr[i]=add(p.el[i],s*4,-62)}
   else if(id==='8424'||id==='3531'){forward(26+59*r,162-69*r);p.pinkOnTop=side===-1}
   else if(id==='3905')spread(90+9*f.sin,90+10*f.sin,74-4*f.cos,67-4*f.cos)
   else if(has('1064 2972 0961',id)){p.el[i]=add(p.sh[i],s*24,57);p.wr[i]=add(p.hip,s*8,-90);p.hand=[-90,-90]}

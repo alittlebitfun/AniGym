@@ -17,7 +17,7 @@ try{
  for(const course of courses)for(const plan of [course,stretchFor(course.id)]){
   for(const s of plan.steps)if(!s.rest){ids.add(s.id);assert.ok(difficulty(s.id))}
  }
- assert.equal(ids.size,42)
+ assert.equal(ids.size,51)
  await page.goto(base+'?course=dumbbells')
  await page.click('.schedule summary')
  await page.locator('.schedule ol').evaluate(el=>el.scrollIntoView({block:'center'}))

@@ -15,7 +15,7 @@ import {thumb} from '../mini/art.js'
 import {chair} from './lab/chair.js'
 import {floor} from './lab/floor.js'
 
-assert.deepEqual(themes.map(c=>[c.id,c.total]),[['yoga',480],['posture',480],['desk',300],['chin',240],['jaw',180]])
+assert.deepEqual(themes.map(c=>[c.id,c.total]),[['seated',360],['lying',480],['hike',360],['yoga',480],['posture',480],['desk',300],['chin',240],['jaw',180]])
 // Retraction should not nod the head or move the shoulders.
 for(const t of [0,3,4,5,8]){
  const p=pose('5063',t),q=chair('5063',t,8)
@@ -96,6 +96,8 @@ for(const [id,next] of Object.entries({A:'B',B:'C',C:'D',D:'A',combo:'D',band:'B
  assert.equal(suggestedCourse(records('bed',id),now),next)
 }
 assert.equal(suggestedCourse(records('A','B'),now),'D')
+assert.equal(suggestedCourse(records('A','lying'),now),'D')
+assert.equal(suggestedCourse(records('A','seated','hike'),now),'B')
 assert.equal(suggestedCourse([{id:'A',when:now.getTime(),complete:true}],now),'bed')
 assert.equal(suggestedCourse([{id:'A',when:yesterday,complete:false}],now),'wake')
 const ids=new Set(courses.flatMap(c=>c.steps.map(step=>step.id)))
@@ -127,8 +129,14 @@ for(const [key,minutes] of Object.entries({interval:15,lower:22,dumbbells:15,ban
 for(const c of courses){
  const steps=c.steps.filter(s=>!s.rest)
  assert.ok(c.total%60===0)
- assert.ok(steps.every(s=>!['2258','3004'].includes(s.id)))
- assert.ok(steps.every((s,i)=>s.id!=='4420'||(c.id==='step'&&i===0&&s.warmup&&s.sec<=30)))
+ // Walking belongs to trail preparation. Keep the existing limits elsewhere.
+ if(c.id==='hike'){
+   assert.deepEqual(steps.map(s=>s.id),['4420','4395','3411','1197','5537','2258'])
+   assert.ok(steps[0].warmup&&steps[0].sec>=60&&steps.at(-1).sec>=60)
+ }else{
+   assert.ok(steps.every(s=>!['2258','3004'].includes(s.id)))
+   assert.ok(steps.every((s,i)=>s.id!=='4420'||(c.id==='step'&&i===0&&s.warmup&&s.sec<=30)))
+ }
  assert.ok(steps.every(s=>s.id!=='9106'||c.id==='interval'))
  assert.ok(steps[0].warmup&&!steps.at(-1).warmup)
  for(const [i,s] of steps.entries()){
@@ -145,7 +153,13 @@ for(const c of courses){
   assert.ok(!plan.steps.at(-1).rest)
   for(const [i,s] of plan.steps.entries()){
    assert.ok(clips['next'+s.id]&&s.sec>0)
-   if(s.rest)for(const voice of allVoices)assert.ok(s.sec>=voice['next'+plan.steps[i+1].id][2]+3.36)
+   if(s.rest&&s.sec<15){
+    const next=plan.steps[i+1]
+    assert.ok(['chair','step'].includes(c.id)&&!plan.stretch)
+    assert.ok([5,10].includes(s.sec))
+    assert.equal(next.rest,false)
+    for(const voice of allVoices)for(const n of [1,2,3])assert.ok(voice['down'+n][2]<1)
+   }else if(s.rest)for(const voice of allVoices)assert.ok(s.sec>=voice['next'+plan.steps[i+1].id][2]+3.36)
    else if(coach(s.id).unit==='次'||coach(s.id).unit==='轮')assert.ok(progress(s.id,s.sec,s.sec).total<=16)
   }
  }
@@ -211,6 +225,31 @@ for(const kit of [false,true,'gpt']){
   }
  }
 }
+// The camera sees the lap foreshortened, so relaxed fingertips should
+// stay above the knee line. A full tap should still land on the shoulder.
+for(const id of ['5128','8652'])for(let k=0;k<=240;k++){
+  const p=pose(id,coach(id).period*k/120)
+  for(const i of [0,1]){
+    const [,y]=p.wr[i],tip=(id==='5128'?41:34)*p.handLength[i]
+    assert.ok(y+tip<p.kn[i][1],id+' fingertips at lap')
+  }
+}
+for(const i of [0,1]){
+  const p=pose('8652',(1.5-i)*coach('8652').period)
+  assert.ok(p.handLength[i]>.99)
+  assert.ok(distance(p.wr[i],p.sh[1-i])<33,'opposite shoulder in reach')
+}
+// Hands rest on the thighs throughout heel slides, calf raises and
+// torso motion. Keep the elbows bent even at maximum chest opening.
+for(const id of ['5481','10462','8744','11650','11095','8433'])for(let k=0;k<=240;k++){
+  const p=pose(id,(coach(id).period||30)*k/120)
+  for(const i of [0,1]){
+    const [x,y]=p.wr[i]
+    assert.ok(x>35&&x+36*p.handLength[i]<p.kn[i][0]-5,id+' hands clear of knees')
+    assert.ok(Math.abs(distance(p.el[i],[x,y])-63)<1e-6,id+' forearm length')
+    assert.ok(p.hand[i]>0&&p.hand[i]<35,id+' palm follows thigh')
+  }
+}
 // Seated heel slides: both hands must stay distinct, one on either side
 // of the torso in SVG paint order, across both slides and all three kits.
 const round=n=>Math.round(n*100)/100
@@ -219,7 +258,7 @@ for(const kit of [false,true,'gpt'])for(const t of [0,1.25,2.5,3.75,5]){
   p.gear={hair:kit,top:kit,bottom:kit,shoes:kit}
   const svg=body('test',p,t)
   const [near,far]=p.wr.map(([x,y],i)=>{
-    const anchor=`translate(${round(x)} ${round(y)}) rotate(${round(p.hand[i])}) scale(1 1)`
+    const anchor=`translate(${round(x)} ${round(y)}) rotate(${round(p.hand[i])}) scale(${p.handLength[i]} 1)`
     assert.equal(svg.split(anchor).length,2,'each flat hand is drawn exactly once')
     return svg.indexOf(anchor)
   })
@@ -278,7 +317,7 @@ for(const id of ['3414','6754']){
 const panels={front:'M-57 104 Q-58 89 -48 69',heel:'M-55 101 Q-56 84 -46 51',side:'M-15 9 Q-14 4 -13 -8'}
 const checkShoes=(svg,view,key)=>assert.equal(svg.split(panels[view]).length-1,2,key+' '+view)
 const stacked=['0133','3414','6754']
-const forward=['9203','9101','9104','9105','9106','9107','9108','3411','4395','0791','8188','2922','5128','8617','8652',...stacked]
+const forward=['8431','9203','9101','9104','9105','9106','9107','9108','3411','4395','0791','8188','2922','5128','8617','8652',...stacked]
 for(const c of courses)checkShoes(thumb(c),['jaw','seat','desk','run','side','jump','jack','band','db'].includes(c.art)?'front':'side',c.id)
 for(const id of ids)for(const shoes of [false,true,'gpt'])for(const phase of [0,.25,.5,.75,1,1.5]){
   const p=pose(id,phase*(coach(id).period||20))

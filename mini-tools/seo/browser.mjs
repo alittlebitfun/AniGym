@@ -1,8 +1,9 @@
 import {chromium} from 'playwright'
+import {courses} from '../../mini/courses.js'
 import {product} from '../../mini/product.js'
 import assert from 'node:assert/strict'
 const origin=process.argv[2]||'http://127.0.0.1:8737'
-const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
 const root=origin+'/mini/'
 const errors=[]
 try{
@@ -39,7 +40,7 @@ try{
  for(const lang of ['en','zh','ja']){
   if(lang!=='en')await p.locator('.lang [lang="'+(lang==='zh'?'zh-CN':lang)+'"]').click()
   assert.equal(p.url(),root+'guide/'+lang+'/')
-  assert.equal(await p.locator('.card').count(),19)
+  assert.equal(await p.locator('.card').count(),courses.length)
   assert.equal(await p.locator('.items a').count(),100)
   await p.locator('.mascot').evaluate(im=>im.decode())
   await layout(lang)

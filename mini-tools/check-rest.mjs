@@ -20,7 +20,7 @@ for(const c of courses){
  assert.equal(before,JSON.stringify(withRest(c,null)))
 }
 const {chromium}=await import(process.env.PLAYWRIGHT_ENTRY||'playwright')
-const br=await chromium.launch({channel:'chrome',headless:true})
+const br=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true})
 try{
  const pg=await br.newPage({viewport:{width:360,height:760}})
  await pg.route('**/mini/api/courses',r=>r.fulfill({json:{}}))

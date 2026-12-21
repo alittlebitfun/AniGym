@@ -30,7 +30,7 @@ AniGym GitHub 开源仓库（新标签页打开）|AniGym on GitHub (opens in a 
 收藏|Favorites|お気に入り
 AniGym 次元健身房 · 二次元教练陪你运动|AniGym · Work out with an anime coach|AniGym · アニメコーチと一緒に運動
 无需注册，在浏览器里跟着中文、英文或日文口令和 2D、3D 动作示范训练。|Follow 2D and 3D demos with voice coaching in Chinese, English or Japanese. No sign-up required.|登録不要。日本語・英語・中国語の音声と2D・3Dのお手本でトレーニングできます。
-19 节居家课程|19 home workouts|19の自宅メニュー
+{n} 节居家课程|{n} home workouts|{n}の自宅メニュー
 100 个动作图解|100 exercise guides|100種目の図解
 角色与常见问题|Characters and FAQ|キャラクター・よくある質問
 量力而行，出现疼痛或头晕请暂停练习。|Go at your own pace. Stop if you feel pain or dizziness.|無理をせず、痛みやめまいを感じたら中止してください。
@@ -185,8 +185,12 @@ AniGym 次元健身房 · 二次元教练陪你运动|AniGym · Work out with an
 练习头颈姿势，不能局部减脂。头晕或疼痛就停。|Practice neck posture. Stop if you feel dizzy or have pain.|首の姿勢を整えます。痛みやめまいを感じたら中止してください。
 疼痛、张口受限或下颌卡住，请停练并及时就医。|Stop and seek medical advice for pain, jaw locking or limited opening.|痛みやあごの引っかかり、口の開けにくさがあれば中止し、受診してください。
 铺好瑜伽垫，手腕或膝盖不适就暂停。|Set out your mat. Pause if your wrists or knees hurt.|マットを敷き、手首や膝に違和感があれば休みましょう。
+选一把稳固、无滚轮的椅子，前方留出伸腿的空间。|Use a sturdy chair without wheels. Leave room to straighten your legs.|キャスターのない安定した椅子を選び、前に脚を伸ばせるスペースを確保しましょう。
+在平整的地面铺好垫子，仰卧屈膝。|Lay a mat on a level floor. Lie on your back with your knees bent.|平らな床にマットを敷き、仰向けで膝を立てましょう。
+找块平坦的空地，放下背包，先小步踏步。|Find a flat, open spot. Take off your pack and start with small steps in place.|平らで広い場所でリュックを下ろし、小さく足踏みしましょう。
 找一面稳固的墙，活动到舒服的幅度即可。|Use a sturdy wall and stay in a comfortable range.|安定した壁で無理のない範囲で動きましょう。
 用稳固、没有滚轮的椅子，后半段会起身扶椅练习。|Use a sturdy chair without wheels. Stand and hold it in the second half.|キャスターのない安定した椅子を使います。後半は立って椅子につかまります。
+用稳固、无滚轮的椅子，双脚踩实，前方留出出拳和伸腿的空间。|Use a sturdy chair without wheels. Plant both feet and leave room to punch and extend your legs.|キャスターのない安定した椅子に座り、両足を床につけます。前に手と脚を伸ばせるスペースを空けましょう。
 备好一对哑铃，第一轮用轻重量熟悉动作。|Start with a pair of light dumbbells to learn the moves.|軽めのダンベルを2個用意し、動きに慣れましょう。
 找一面稳固的墙，检查轻阻力长弹力带有无裂口。|Use a solid wall. Check your long, light band for tears.|丈夫な壁を使い、軽い負荷の長いバンドに亀裂がないか確認します。
 在墙边备好哑铃、长弹力带和垫子。每组留两次余力。|Set up dumbbells, a band and a mat by a wall. Leave two reps in reserve.|壁際にダンベル・バンド・マットを用意し、あと2回できる余力を残します。

@@ -62,15 +62,15 @@ export function newRow(id){
  const options=durations(id)
  return {id,sets:1,sec:options.find(n=>n>=30)||options.at(-1)}
 }
-function valid(r,draft=false){
+export function validRecipe(r,draft=false){
  return r&&((draft&&r.id===null)||isLocal(r.id))&&typeof r.name==='string'&&r.name.length<=32&&(draft||r.name.trim())&&
   Array.isArray(r.rows)&&(draft||r.rows.length)&&r.rows.every(x=>x&&indexed.has(x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=12&&durations(x.id).includes(x.sec))
 }
 export function readRecipes(){
- try{const list=JSON.parse(localStorage.getItem(key));return Array.isArray(list)?list.filter(r=>valid(r)):[]}catch{return []}
+ try{const list=JSON.parse(localStorage.getItem(key));return Array.isArray(list)?list.filter(r=>validRecipe(r)):[]}catch{return []}
 }
 export function readDraft(){
- try{const r=JSON.parse(localStorage.getItem(stash));if(valid(r,true)&&(!r.id||readRecipes().some(x=>x.id===r.id)))return r}catch{}
+ try{const r=JSON.parse(localStorage.getItem(stash));if(validRecipe(r,true)&&(!r.id||readRecipes().some(x=>x.id===r.id)))return r}catch{}
  return {id:null,name:'',rows:[]}
 }
 export function writeDraft(draft){
@@ -78,10 +78,17 @@ export function writeDraft(draft){
  else localStorage.removeItem(stash)
 }
 export function storeRecipe(id,recipe){
- if(!isLocal(id)||recipe&&(!valid(recipe)||recipe.id!==id))throw Error('课程格式不正确')
+ if(!isLocal(id)||recipe&&(!validRecipe(recipe)||recipe.id!==id))throw Error('课程格式不正确')
  const list=readRecipes().filter(r=>r.id!==id)
  if(recipe)list.unshift(recipe)
  localStorage.setItem(key,JSON.stringify(list))
+}
+// Preserve the rest slot (even at zero) so manual intervals and bookmarks
+// still refer to the same step. Only unweighted, same-move repeats qualify.
+const continuous=new Set(['2258','3004','4420'])
+const quickRepeat=new Set(['5481','5128','8652','8617','4395','3411','4361','3905','9108'])
+function repeatGap(id){
+ return continuous.has(id)?0:quickRepeat.has(id)?5:15
 }
 export function compile(recipe){
  const {id,name,rows}=recipe
@@ -94,6 +101,12 @@ export function compile(recipe){
  const level=levels[Math.max(...moves.map(m=>levels.indexOf(m.difficulty)))]
  const targets=list([...new Set(moves.map(m=>m.part))])
  const course=define(id,name.trim()||t(moves[0].name)+t('练习'),'自定义',level,equipment.join('、')||'无器械','peach',null,'',items)
+ for(const [i,step] of course.steps.entries()){
+  if(!step.rest||step.id!==course.steps[i+1].id)continue
+  const gap=repeatGap(step.id)
+  course.total+=gap-step.sec
+  step.sec=gap
+ }
  course.desc=rows.length+' '+t('个动作')+' · '+course.count+' '+t('组，主要练习')+targets+pick('。','.','。')
  course.custom=true
  course.cooldown=moves.every(m=>m.gear.includes('椅子'))?'seated':moves.some(m=>m.gear.includes('垫子'))?'mat':'standing'
@@ -106,5 +119,5 @@ export function localCourse(id){
  return r&&compile(r)
 }
 export function recordTitle(row,getCourse){
- return escapeText(isLocal(row.id)?row.title||getCourse(row.id)?.title||t('自定义课程'):t(getCourse(row.id).title))
+ return escapeText(row.id==='activity-timer'?row.title||pick('自由运动','Open workout','自由運動'):isLocal(row.id)?row.title||getCourse(row.id)?.title||t('自定义课程'):t(getCourse(row.id).title))
 }

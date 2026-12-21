@@ -95,6 +95,7 @@ const covers={
  db:['9101',.37,160,88,.332],band:['9104',.5,151,88,.331],rowDB:['9102',.48,154,82,.36],
  run:    ['3411',0,153,88,.335],
  seat:   ['8652',1.5,166,102,.414],
+ seatPunch:['8424',.5,133,102,.414],
  sleep:  ['9977',.45,153,125,.56],
  floor:  ['1241',.5,145,86,.45],
  jump:   ['9107',.5,155,87,.339],
@@ -114,8 +115,14 @@ export function thumb(c){
  const [move,phase,x,y,scale]=covers[c.art]
  const t=(coach(move).period||20)*phase,p=pose(move,t)
  p.gear=gear()
- return `<svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenery(c.scene,id)}
-  <g transform="translate(${x} ${y}) scale(${scale})">${props(move,t,p)}${body(id,p,t)}${overlay(move,t,p)}</g></svg>`
+ const figure=`<g transform="translate(${x} ${y}) scale(${scale})">${props(move,t,p)}${body(id,p,t)}${overlay(move,t,p)}</g>`
+ const background=scenery(c.scene,id)
+ // Tall mobile cards may crop the scenery, but the whole mat must fit.
+ if(c.art==='bridge'||c.art==='cat')return `<svg width="300" height="180" aria-hidden="true">
+  <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice">${background}</svg>
+  <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMax meet">${figure}</svg></svg>`
+ return `<svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${background}
+  ${figure}</svg>`
 }
 export function frame(id,t,focus='',accessory='',mood='calm'){
  const p=pose(id,t)

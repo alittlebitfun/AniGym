@@ -128,9 +128,9 @@ export const messages={
   "Follow 2D and 3D demos with voice coaching in Chinese, English or Japanese. No sign-up required.",
   "登録不要。日本語・英語・中国語の音声と2D・3Dのお手本でトレーニングできます。"
  ],
- "19 节居家课程": [
-  "19 home workouts",
-  "19の自宅メニュー"
+ "{n} 节居家课程": [
+  "{n} home workouts",
+  "{n}の自宅メニュー"
  ],
  "100 个动作图解": [
   "100 exercise guides",
@@ -748,6 +748,18 @@ export const messages={
   "Set out your mat. Pause if your wrists or knees hurt.",
   "マットを敷き、手首や膝に違和感があれば休みましょう。"
  ],
+ "选一把稳固、无滚轮的椅子，前方留出伸腿的空间。": [
+  "Use a sturdy chair without wheels. Leave room to straighten your legs.",
+  "キャスターのない安定した椅子を選び、前に脚を伸ばせるスペースを確保しましょう。"
+ ],
+ "在平整的地面铺好垫子，仰卧屈膝。": [
+  "Lay a mat on a level floor. Lie on your back with your knees bent.",
+  "平らな床にマットを敷き、仰向けで膝を立てましょう。"
+ ],
+ "找块平坦的空地，放下背包，先小步踏步。": [
+  "Find a flat, open spot. Take off your pack and start with small steps in place.",
+  "平らで広い場所でリュックを下ろし、小さく足踏みしましょう。"
+ ],
  "找一面稳固的墙，活动到舒服的幅度即可。": [
   "Use a sturdy wall and stay in a comfortable range.",
   "安定した壁で無理のない範囲で動きましょう。"
@@ -755,6 +767,10 @@ export const messages={
  "用稳固、没有滚轮的椅子，后半段会起身扶椅练习。": [
   "Use a sturdy chair without wheels. Stand and hold it in the second half.",
   "キャスターのない安定した椅子を使います。後半は立って椅子につかまります。"
+ ],
+ "用稳固、无滚轮的椅子，双脚踩实，前方留出出拳和伸腿的空间。": [
+  "Use a sturdy chair without wheels. Plant both feet and leave room to punch and extend your legs.",
+  "キャスターのない安定した椅子に座り、両足を床につけます。前に手と脚を伸ばせるスペースを空けましょう。"
  ],
  "备好一对哑铃，第一轮用轻重量熟悉动作。": [
   "Start with a pair of light dumbbells to learn the moves.",
@@ -2200,6 +2216,14 @@ export const messages={
   "Stay seated for heel slides, shoulder taps, shoulder blade squeezes and gentle shoulder rotations.",
   "椅子に座ったまま、かかとを滑らせて脚を動かし、肩タッチや肩甲骨寄せ、肩の外旋を行います。"
  ],
+ "坐姿拳击与核心": [
+  "Seated boxing and core",
+  "座ってパンチ＆体幹"
+ ],
+ "全程坐着练三轮。按 1× 示范，每轮左右各出拳 8 次、各伸膝 6 次，再后倾收腹 7 次。": [
+  "Stay seated for three rounds. At 1× speed, each round includes 8 punches per arm, 6 knee extensions per leg and 7 controlled lean-backs.",
+  "椅子に座ったまま3周します。等速では1周ごとに左右各8回のパンチと各6回の膝伸ばし、上体を後ろに倒して戻す動きを7回行います。"
+ ],
  "睡前肩颈放松": [
   "Bedtime neck and shoulder stretches",
   "寝る前の首・肩ストレッチ"
@@ -2295,6 +2319,30 @@ export const messages={
  "轻柔活动肩、髋、踝，再靠墙拉伸小腿，坐下放松腿后侧。": [
   "Circle the shoulders, hips and ankles. Finish with a standing calf stretch and seated hamstring stretch.",
   "肩、股関節、足首を回します。仕上げに壁を使ってふくらはぎを伸ばし、座ってもも裏を伸ばします。"
+ ],
+ "全程坐姿 · 肩背与腿": [
+  "Seated shoulders, back and legs",
+  "座ったまま肩・背中と脚の運動"
+ ],
+ "坐稳后左右脚分别提踵，再夹背、伸膝，最后坐着伸个懒腰。": [
+  "Stay seated for calf raises on each side, shoulder blade squeezes and knee extensions. Finish with a long stretch.",
+  "椅子に座ったまま、左右のかかと上げ、肩甲骨寄せ、膝伸ばしを行い、最後にゆっくり伸びをします。"
+ ],
+ "全程躺姿 · 臀腿与核心": [
+  "Glutes and core on your back",
+  "仰向けでお尻と体幹の運動"
+ ],
+ "仰卧做两轮臀桥、交替点地和死虫式。全程不用翻身。": [
+  "Do two rounds of bridges, alternating toe taps and dead bugs. Stay on your back the whole time.",
+  "仰向けのまま、ヒップリフト、左右交互のつま先タッチ、デッドバグを2周します。寝返りは不要です。"
+ ],
+ "徒步前热身": [
+  "Pre-hike warm-up",
+  "ハイキング前の準備運動"
+ ],
+ "在平地踏步、绕肩、转髋，接几次浅蹲和提膝。最后小步慢走，准备出发。": [
+  "March on level ground, roll your shoulders and circle your hips. Try a few shallow squats and knee lifts, then set off at an easy walk.",
+  "平らな場所で足踏みし、肩と腰を回します。浅いスクワットともも上げの後は、小さな歩幅でゆっくり歩き出しましょう。"
  ],
  "瑜伽舒展": [
   "Gentle yoga on the mat",

@@ -7,7 +7,8 @@
     "test:seo": "node mini-tools/seo/check.mjs",
     "build:seo": "node mini-tools/seo/build.mjs",
     "build": "sh mini-tools/lab/build.sh",
-    "test": "node mini-tools/check-catalog.mjs && node mini-tools/check-motion.mjs && node mini-tools/check-characters.mjs && node mini-tools/check-keyframes.mjs && node mini-tools/check-highlight.mjs",
+    "test": "node mini-tools/check-catalog.mjs && node mini-tools/check-motion.mjs && node mini-tools/check-characters.mjs && node mini-tools/check-keyframes.mjs && node mini-tools/check-highlight.mjs && node mini-tools/check-tempo.mjs",
+    "test:training": "node mini-tools/check-tempo.mjs http://127.0.0.1:8737 && node mini-tools/check-paced-workout.mjs && node mini-tools/check-activity-timer.mjs && node mini-tools/check-themes.mjs http://127.0.0.1:8737 && node mini-tools/check-rest.mjs http://127.0.0.1:8737 && node mini-tools/check-backup.mjs",
     "test:browser": "node mini-tools/check-overview.mjs && node mini-tools/check-custom.mjs && node mini-tools/check-expansion.mjs && node mini-tools/check-difficulty.mjs && node mini-tools/check-voice.mjs http://127.0.0.1:8737 && node mini-tools/check-3d.mjs http://127.0.0.1:8737 && node mini-tools/check-3d.mjs http://127.0.0.1:8737 male"
   },
   "devDependencies": {

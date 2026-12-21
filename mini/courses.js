@@ -28,9 +28,19 @@ const rounds=(count,label,...items)=>Array.from({length:count},(_,i)=>phase(labe
 // Keep short desk and bed sessions in one position. Alternate body regions
 // on the chair. On the bed, group each pair of sides and finish supine.
 const chair=[
- ...warm(set('5481',30,20),set('8652',30,20)),
- ...rounds(2,'肩背',set('5128',30),set('8617',30)),
- ...phase('舒展',set('5481',30,20),set('8652',30))
+ // Keep the full introduction to both shoulder movements. Once they
+ // are familiar, only a brief countdown separates the repeats.
+ ...warm(set('5481',30,10),set('8652',30)),
+ ...phase('肩背 1/2',set('5128',30),set('8617',30,5)),
+ ...phase('肩背 2/2',set('5128',30,5),set('8617',30,5)),
+ ...phase('舒展',set('5481',30,5),set('8652',30))
+]
+// Keep each alternating set even on both sides. At the default rest
+// setting: 90 s warm-up, three 160 s rounds and 30 s to wind down.
+const chairBox=[
+ ...warm(set('5481',30),set('8652',30)),
+ ...rounds(3,'循环',set('8424',32),set('8744',48),set('8423',35)),
+ ...phase('放松',set('11095',30))
 ]
 const bed=[
  ...warm(set('9977',45),set('5062',45)),
@@ -43,8 +53,8 @@ const wake=[
  ...rounds(2,'唤醒',set('9107',40,20),set('1197',40,20),set('9108',40,20))
 ]
 const lowImpact=[
- ...warm(set('4420',30),set('4395',45),set('3411',45),set('9107',30)),
- ...rounds(3,'循环',set('1197',40,20),set('9108',40,20),set('9107',40,20)),
+ ...warm(set('4420',30,10),set('4395',45,10),set('3411',45,10),set('9107',30)),
+ ...rounds(3,'循环',set('1197',40,20),set('9108',40,5),set('9107',40,20)),
  ...phase('减速',set('4395',30))
 ]
 const intervals=[
@@ -117,6 +127,26 @@ const recovery=[
 ]
 // The first course in each collection is playable in one tap. The two
 // related picks refer to existing IDs so history and rewards stay unified.
+// The posture-specific routines keep the same support throughout, even
+// during the optional cooldown. Each alternating movement ends on a pair.
+const seated=[
+ ...warm(set('5481',30),set('8652',30)),
+ ...phase('小腿',both('11650',24,15)),
+ ...phase('坐姿',set('5128',35),set('8744',40)),
+ ...phase('舒展',set('8431',42),set('11095',30))
+]
+const lying=[
+ ...warm(set('9977',30),set('3413',40)),
+ ...rounds(2,'仰卧',set('2471',40),set('6002',40),set('0276',45,20)),
+ ...phase('调息',set('9977',30))
+]
+// Trailhead warm-up on level ground. Walk into the hike instead of
+// requiring a chair, a wall, or a transition to the floor.
+const hike=[
+ ...warm(set('4420',90),set('4395',30),set('3411',30)),
+ ...phase('活动',set('1197',25),set('5537',20)),
+ ...phase('轻松走',set('2258',90))
+]
 const yoga=[
  ...warm(set('4580',60,20)),
  ...phase('平衡',set('1241',45)),
@@ -147,6 +177,9 @@ const jaw=[
  ...phase('放松',set('9203',60))
 ]
 export const themes=[
+ {...define('seated','全程坐姿 · 肩背与腿','放松','轻松','一把椅子','green','seat','坐稳后左右脚分别提踵，再夹背、伸膝，最后坐着伸个懒腰。',seated),related:['chair','chairbox']},
+ {...define('lying','全程躺姿 · 臀腿与核心','力量','适中','瑜伽垫','lagoon','bridge','仰卧做两轮臀桥、交替点地和死虫式。全程不用翻身。',lying),related:['bed','abs']},
+ {...define('hike','徒步前热身','有氧','适中','无器械','sun','run','在平地踏步、绕肩、转髋，接几次浅蹲和提膝。最后小步慢走，准备出发。',hike),related:['wake','step']},
  {...define('yoga','瑜伽舒展','放松','轻松','瑜伽垫','orchid','cat','跟着呼吸做猫牛式、鸟狗式和桥式。',yoga),related:['abs','bed']},
  {...define('posture','体态改善','力量','适中','一面墙','aqua','wall','靠墙滑臂，练习肩胛控制。',posture),related:['A','band']},
  {...define('desk','久坐疲劳缓解','放松','轻松','一把椅子','green','desk','先坐着松肩，再起身活动髋腿。',desk),related:['chair','D']},
@@ -156,6 +189,7 @@ export const themes=[
 export const courses=[
  define('wake','全身活力唤醒','有氧','轻松','无器械','sun','run','肩髋热身，接两轮侧点、深蹲和上背下拉。',wake),
  define('chair','工位坐姿舒展','放松','轻松','一把椅子','green','seat','坐着活动双腿，再用夹背和外旋放松肩颈。',chair),
+ define('chairbox','坐姿拳击与核心','有氧','适中','一把椅子','citrus','seatPunch','全程坐着练三轮。按 1× 示范，每轮左右各出拳 8 次、各伸膝 6 次，再后倾收腹 7 次。',chairBox),
  define('bed','睡前肩颈放松','放松','轻松','床或垫子','moon','sleep','仰卧收下巴，侧卧练肩袖和开书，最后放松呼吸。',bed),
  define('abs','核心稳定入门','力量','适中','瑜伽垫','pink','floor','仰卧学会稳住腰背，最后翻身做鸟狗式。',beginnerCore),
  define('step','低冲击全身有氧','有氧','适中','无器械','blue','jump','不用跳。深蹲、站姿下拉和左右侧点轮换。',lowImpact),
@@ -179,11 +213,11 @@ export function suggestedCourse(history,now=new Date()){
  const recent=history.filter(r=>r.complete&&r.when>=yesterday&&r.when<=now)
  if(!recent.length)return 'wake'
  if(recent[0].when>=today)return recent[0].id==='bed'?'chair':'bed'
- const main=recent.map(r=>r.id).filter(id=>!['bed','chair','wake','D','desk','yoga','chin','jaw'].includes(id))
+ const main=recent.map(r=>r.id).filter(id=>!['bed','chair','wake','D','desk','yoga','chin','jaw','seated','hike'].includes(id))
  if(!main.length)return 'A'
  if(main.some(id=>['combo','interval','dumbbells','C'].includes(id)))return 'D'
- const upper=main.some(id=>['A','band','abs','posture'].includes(id))
- const lower=main.some(id=>['lower','B','step'].includes(id))
+ const upper=main.some(id=>['A','band','abs','posture','chairbox'].includes(id))
+ const lower=main.some(id=>['lower','B','step','lying'].includes(id))
  if(upper&&lower)return 'D'
  if(upper)return 'B'
  return main.includes('B')?'C':'A'
@@ -193,6 +227,7 @@ const targets=Object.fromEntries(movements.map(m=>[m.id,m.group]))
 
 // Optional cooldowns reuse the regular player and never count as a second course.
 const stretchPlans={
+ trail:['站姿舒展','无器械',[set('4395',30),set('3411',30),set('2258',30)]],
  mat:['肩背舒展','床或垫子',[set('3413',40,20),set('3414',50,0,2,20)]],
  bed:['肩颈舒展','保持躺姿',[set('3413',60),set('5062',45)]],
  seated:['坐姿肩背与腿后侧舒展','一把椅子',[set('5128',30),both('10462',30,0)]],
@@ -200,7 +235,7 @@ const stretchPlans={
  legs:['小腿和腿后侧拉伸','椅子和墙面',[set('1377',30,30,2,15),set('10462',30,0,2,15)]]
 }
 export function stretchFor(id,cooldown){
- const kind=cooldown||({chin:'seated',jaw:'seated',desk:'seated',posture:'standing',yoga:'bed',chair:'seated',bed:'bed',B:'legs',lower:'legs',wake:'standing',step:'standing',interval:'standing'})[id]||'mat'
+ const kind=cooldown||({seated:'seated',lying:'bed',hike:'trail',chin:'seated',jaw:'seated',desk:'seated',posture:'standing',yoga:'bed',chair:'seated',chairbox:'seated',bed:'bed',B:'legs',lower:'legs',wake:'standing',step:'standing',interval:'standing'})[id]||'mat'
  const [title,gear,ex]=stretchPlans[kind]
  return {...define(id,title,'放松','轻松',gear,null,null,'',ex),stretch:true}
 }

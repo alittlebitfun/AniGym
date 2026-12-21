@@ -1,4 +1,5 @@
-import {t,lang,muscleText} from '../i18n.js'
+import {studioSpeeds,readSpeed,saveSpeed} from '../tempo.js'
+import {t,lang,muscleText,pick} from '../i18n.js'
 import {studioName} from '../characters.js'
 import {difficulty,levelBadge} from '../difficulty.js'
 import {createViewer} from './viewer.js'
@@ -37,7 +38,7 @@ for(const label of new Set(movements.map(m=>m.category))){
 }
 group(t('更多示范'),studioExtras)
 
-let viewer,move,lit=true,speed=1,play=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let viewer,move,lit=true,speed=readSpeed(true),play=!matchMedia('(prefers-reduced-motion: reduce)').matches
 let phase=0,flip=false,last=0,span
 const angle=i=>all('.angle button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
 function draw(){
@@ -78,7 +79,15 @@ all('.angle button').forEach((el,i)=>el.onclick=()=>viewer?.view(i))
 $('#play').onclick=()=>playing(!play)
 $('#glow').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',lit=!lit);draw()}
 $('#flip').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',flip=!flip);draw()}
-$('#speed').onclick=e=>{speed=speed===1?.5:speed===.5?.25:1;e.currentTarget.textContent=speed+'×'}
+const speedMenu=$('#speed')
+speedMenu.title=pick('动作倍速','Demo speed','動作の再生速度')
+speedMenu.setAttribute('aria-label',speedMenu.title)
+for(const rate of studioSpeeds)speedMenu.append(new Option(rate+'×',String(rate)))
+speedMenu.value=String(speed)
+speedMenu.onchange=()=>{
+ speed=Number(speedMenu.value)
+ saveSpeed(speed,true)
+}
 $('#seek').oninput=e=>{playing(false);phase=e.target.value/1000;draw()}
 $('#plus').onclick=()=>viewer?.magnify(1.18)
 $('#minus').onclick=()=>viewer?.magnify(1/1.18)

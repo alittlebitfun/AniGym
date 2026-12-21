@@ -65,6 +65,7 @@ html{scrollbar-gutter:auto}.wrap{width:calc(100% - 32px)}header .wrap{height:63p
 .customRest{display:flex;align-items:center;gap:9px;margin:16px 0;font-size:15px}
 .customRest input{margin-left:auto;width:110px;text-align:center;font-size:16px}
 .customRest input:focus{outline:2px solid var(--orange)}
+.restHint{padding:10px 12px;background:#f7f3ef;border-radius:14px;font-size:13px;line-height:1.55}
 .restSummary{text-align:center;color:#675d69;font-size:14px;line-height:1.5}
 .restDialog .primary:disabled{opacity:.45}
 @media(max-width:820px){
@@ -178,6 +179,16 @@ svg.star,.cover>svg,[data-coach]>svg,svg.mannequin,svg#motion,
 .guideBar a{min-height:36px}
 .guideBar a:hover,.learnMore a:hover,.start-guide a:hover{text-decoration:underline}
 .guideBar+.hero{margin-top:2px}
+.quickTools{justify-content:space-between;margin:3px 0 6px;gap:8px;flex-wrap:wrap}
+.quickTools a{flex:1;min-width:0;text-align:right;justify-content:flex-end;line-height:1.4}
+.quickTools .activityLink{min-height:34px;padding:5px 13px;gap:6px;border-radius:24px;background:#f1edfb;color:#5d4396;font-weight:700;font-variant-numeric:tabular-nums}
+.quickTools .activityLink:hover{background:#e6def9}
+.activityLink:is([data-state=running],[data-state=done]){background:#def4eb;color:#14634c}
+.activityLink[data-state=paused]{color:#a23b11;background:#ffe8dc}
+.trailOffer{background:#e4f5ef}
+.trailOffer p{color:#336254}
+.trailOffer>.primary{margin-top:16px;width:100%;background:#14745e}
+.trailOffer>div{margin-top:9px}
 .detailGuide{justify-content:flex-start;gap:13px;flex-wrap:wrap}
 .learnMore{margin:20px auto;font-size:14px;line-height:1.8;color:#665f74}
 .learnMore strong{font-size:17px;color:#322943}
@@ -229,3 +240,29 @@ html:not(:lang(zh)) .librarySwitch{gap:15px}
  html:not(:lang(zh)) .hero .courseCounts{font-size:10px;gap:4px}
 }
 @media(max-width:380px){html:not(:lang(zh)) .courseHeading{flex-wrap:wrap}}
+
+.tempoNote:not(:empty){padding:15px 0;border-top:1px solid #eae2da;font-size:14px;font-weight:600;color:#614b9d}
+.tempoNote:not(:empty)+.next{display:none}
+@media(max-width:660px){.tempoNote:not(:empty){padding:11px 0;font-size:13px}}
+.tempoPicker{display:flex;align-items:center;gap:3px;position:relative;min-height:36px;background:#f3eefc;border-radius:22px;padding:0 11px;color:#614b9d;font-size:13px;font-weight:650}
+.tempoPicker select{border:0;font:inherit;appearance:none;cursor:pointer;color:inherit;background:transparent;min-height:36px;padding:0 13px 0 2px;text-align:center;text-align-last:center;font-variant-numeric:tabular-nums}
+.tempoPicker::after{content:"";pointer-events:none;position:absolute;right:13px;top:calc(50% - 5px);width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tempoPicker:focus-within{outline:2px solid #8366ef;outline-offset:2px}
+.tempoPicker select:focus{outline:0}
+.dimensionBar .loadState:empty+.cameras[hidden]+.tempoPicker{margin-left:auto}
+@media(max-width:860px){
+ .tempoPicker{font-size:12px;min-height:34px;padding-inline:9px}
+ .tempoPicker select{min-height:34px}
+ .tempoPicker::after{right:10px}
+ .dimensionBar .coachPicker:not([hidden])~.tempoPicker span{display:none}
+}
+@media(max-width:520px),(max-height:510px) and (orientation:landscape){
+ .dimensionBar .cameras{order:2}
+ .dimensionBar .loadState:not(:empty){order:3;width:100%;text-align:center}
+}
+@media(max-width:370px){
+ .dimensionBar .coachPicker{padding:5px 8px;gap:6px}
+ .dimensionBar .dimensions button{padding-inline:6px}
+}
+.rec>div,.event>div{min-width:0;overflow-wrap:anywhere}
+.rec>b,.event>b:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}

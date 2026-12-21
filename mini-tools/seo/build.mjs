@@ -83,7 +83,7 @@ const alt=(suffix)=>langs.map((l,i)=>`<link rel="alternate" hreflang="${codes[i]
 const cover=i=>guide+'media/share-'+langs[i]+'.jpg'
 const labels=['次元健身房','Anime Fitness','アニメと宅トレ']
 const pitch=['跟二次元教练一起运动','Work out with anime coaches','アニメコーチとおうちで運動']
-const titles=['二次元健身指南｜19 节居家跟练课与 100 个动作','Anime workout guide: 19 home workouts and 100 exercises','アニメキャラと自宅で筋トレ｜19のメニューと100種目']
+const titles=[`二次元健身指南｜${courses.length} 节居家跟练课与 100 个动作`,`Anime workout guide: ${courses.length} home workouts and 100 exercises`,`アニメキャラと自宅で筋トレ｜${courses.length}のメニューと100種目`]
 const intros=langs.map(l=>product[l].summary)
 const goal=['我们的愿景是让每个人都能和自己喜欢的角色一起运动。','Our goal is to let everyone train with a character they love.','目指すのは、誰もが自分の推しと一緒に運動できる場所です。']
 const player=['在首页齿轮设置中切换语言，界面和教练语音会同步更新。','Opens in English. Use Settings to change the interface and coach audio together.','日本語で開きます。ホームの設定で画面と音声をまとめて変更できます。']
@@ -91,16 +91,25 @@ const faq=[
  [['可以上传自己喜欢的动漫角色吗？','当前可选择两位教练，并在 2D 模式下搭配发型、上衣、下装和鞋子。开发者可以按模板适配新角色。目前没有一键导入图片、Live2D 或 VRM 的功能。'],
   ['如何切换教练语音？','在首页齿轮设置的「语言」里选择中文、English 或日本語。两位教练都能用三种语言讲动作、数次数、提示换边和休息。浏览器会记住你的选择。'],
   ['一定要用器械吗？','不需要。可以先试 8 分钟全身活力唤醒，或试试不跳跃的低冲击全身有氧。每节课都列出了需要准备的物品。'],
+  ['调快示范后，课程会提前结束吗？','课程按实际时间进行。跟练时可选 0.5× 到 2×，示范次数按完整动作调整。休息时长单独设置。'],
+  ['怎么记录一次徒步？','在「主题推荐」里完成 6 分钟徒步前热身，再点「徒步计时」。也可以从首页打开「运动计时」，选择正计时或倒计时。热身和徒步分别记录在本机运动日历里。'],
+  ['换手机后怎么恢复训练记录？','在首页齿轮中打开「数据备份与恢复」，导出 JSON 文件。把文件传到新手机，在同一入口导入并核对记录数。恢复会覆盖当前浏览器里的 AniGym 数据，请先备份。'],
   ['能自己排课吗？','在首页打开「自定义课程」，从 100 个动作中选择，调整顺序、时长和组数。自定义课程、训练历史和体重记录保存在当前浏览器。预设课的练习与收藏次数由站点单独统计。'],
   ['AniGym 和 openGym 是什么关系？','AniGym 受 openGym 启发，独立开发和维护。100 个动作中有 89 个沿用了 openGym v1.4.7 的编号。两者无需共用账户或后端。']],
  [['Can I import my own anime character?','Choose between two built-in coaches and mix hairstyles, tops, bottoms and shoes in 2D. Developers can adapt character templates in the source. The app does not yet import images, Live2D or VRM files directly.'],
   ['Can I work out with English voice coaching?','Yes. Both coaches explain exercises, count reps and cue side changes and breaks in English, Japanese or Mandarin Chinese. Open Settings and choose Language to change both the interface and the audio. This browser remembers your choice.'],
   ['Do I need equipment?','Start with the 8-minute full-body warm-up or the no-jump cardio workout. Both are equipment-free. Each workout lists what you need.'],
+  ['Does a faster demo shorten my workout?','The timer stays at normal speed. Pick a demo speed from 0.5× to 2× and the number of full reps adjusts. You can set rest intervals separately.'],
+  ['How do I log a hike?','Finish the six-minute pre-hike warm-up under Themes, then select Time my hike. You can also open Activity timer on the home page for a stopwatch or countdown. The calendar in this browser logs your warm-up and hike separately.'],
+  ['How do I move my workout history to a new phone?','Open Settings → Backup & restore and export your JSON file. Transfer it to the new phone, import it from the same menu and check the counts. Restoring replaces the current browser’s AniGym data. Save a copy first.'],
   ['Can I build a routine?','Select Custom in the player, choose exercises, and change their order, duration and sets. Routines, training history and weight entries stay in this browser. The site counts practices and favorites for preset workouts separately.'],
   ['How is AniGym related to openGym?','AniGym is independently developed and maintained. It draws inspiration from openGym and shares 89 exercise IDs with openGym v1.4.7. It runs without an openGym account or server.']],
  [['推しのキャラクターを読み込めますか？','現在は2人のコーチから選べます。2Dでは髪型、トップス、ボトムス、靴を組み合わせられます。開発者向けのキャラクターテンプレートはありますが、画像やLive2D、VRMの直接読み込みにはまだ対応していません。'],
   ['日本語の音声ガイドはありますか？','はい。2人のコーチが日本語・英語・中国語で動きを説明し、回数を数え、左右の切り替えや休憩をお知らせします。ホームの設定で選んだ言語はブラウザに保存されます。'],
   ['器具がなくても始められますか？','8分の全身ウォームアップやジャンプなしの有酸素運動は器具なしで始められます。必要なものは各メニューで確認できます。'],
+  ['お手本を速くすると早く終わりますか？','運動時間は同じです。0.5〜2倍速の範囲でお手本の速度を選ぶと、動作の回数を調整します。休憩時間は別に設定できます。'],
+  ['ハイキングの時間を記録するには？','「テーマ」で6分間の準備運動を終えたら「ハイキングを計測」を選びます。ホームの「運動タイマー」ではストップウォッチとカウントダウンを選べます。準備運動とハイキングはブラウザ内のカレンダーに別々に記録されます。'],
+  ['スマホを替えても運動履歴を引き継げますか？','設定の「バックアップと復元」で JSON ファイルを書き出し、新しいスマホに転送します。同じ画面でファイルを読み込み、件数を確認します。復元すると現在のデータが上書きされるため、先にバックアップを取ってください。'],
   ['自分用のメニューを作れますか？','「カスタム」から種目を選び、順番、時間、セット数を調整できます。作成したメニューや運動履歴、体重の記録はこのブラウザに保存されます。既定メニューの実施回数とお気に入り数はサイト側で別途集計します。'],
   ['openGym との関係は？','AniGym は openGym に着想を得て独自に開発・運営しています。100種目のうち89種目は openGym v1.4.7 と共通の番号を使用しています。openGym のアカウントやサーバーは不要です。']]
 ]
@@ -244,9 +253,9 @@ for(const [i,lang] of langs.entries()){
  const head=meta(i,p.path,h.title,h.description,[application(i),page])+'\n'+alternates
  const links=langs.map((l,j)=>`<a lang="${codes[j]}" href="${product[l].path}">${names[j]}</a>`).join(' · ')
  const copy=[
-  ['19 节居家课程','100 个动作图解','从 6 分钟工位坐姿舒展开始','请开启 JavaScript 播放课程。关掉脚本也可以阅读指南和动作图解。'],
-  ['19 home workouts','100 exercise guides','Try six minutes of seated desk stretches','Enable JavaScript to play a workout. The guides and illustrations work without it.'],
-  ['19のメニュー','100種目の図解','椅子に座ったまま6分間ストレッチ','再生にはJavaScriptが必要です。ガイドや種目の図解はそのまま読めます。']
+  [`${courses.length} 节居家课程`,'100 个动作图解','从 5 分钟工位坐姿舒展开始','请开启 JavaScript 播放课程。关掉脚本也可以阅读指南和动作图解。'],
+  [`${courses.length} home workouts`,'100 exercise guides','Try five minutes of seated desk stretches','Enable JavaScript to play a workout. The guides and illustrations work without it.'],
+  [`${courses.length}のメニュー`,'100種目の図解','椅子に座ったまま5分間ストレッチ','再生にはJavaScriptが必要です。ガイドや種目の図解はそのまま読めます。']
  ][i]
  const body=`<section class="start-guide"><h1>${esc(p.heading)}</h1><p>${esc(h.description)}</p>
 <p><a href="${local}#workouts">${copy[0]}</a> · <a href="${local}#moves">${copy[1]}</a></p>
@@ -263,7 +272,7 @@ ${urls.map(u=>`<url><loc>${site+u}</loc></url>`).join('\n')}
 </urlset>\n`)
 write('llms.txt',`# AniGym · 次元健身房
 
-> AniGym is a free, open-source anime fitness app with two virtual coaches, 19 home workouts and 100 exercises. The player interface, voice coaching and workout guides are available in Chinese, English and Japanese.
+> AniGym is a free, open-source anime fitness app with two virtual coaches, ${courses.length} home workouts and 100 exercises. The player interface, voice coaching and workout guides are available in Chinese, English and Japanese.
 
 Customize the built-in 2D avatars, build timed routines and unlock stickers by finishing sets. The local workout tracker records sessions and duration. Rep counts follow the demo. No camera or motion controller is required.
 

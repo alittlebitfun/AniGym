@@ -89,5 +89,5 @@ try{
   }
  }
  assert.deepEqual(errors,[])
- console.log('Passed two browsers, toggles, totals, rest, resume, replay, validation, 19 courses × 4 widths.')
+ console.log('Passed two browsers, toggles, totals, rest, resume, replay, validation, all courses × 4 widths.')
 }finally{await br.close()}

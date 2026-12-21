@@ -6,7 +6,7 @@
 
 AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换装，跟着三语口令和 2D、3D 示范在家运动。完成两组坐姿夹背可解锁小猫贴纸，训练日历会在当前浏览器里记录你练过的课程和时长。无需下载或注册。
 
-[19 节课程](https://gym.aibitfun.com/mini/guide/zh/#workouts) · [100 个动作图解](https://gym.aibitfun.com/mini/guide/zh/#moves) · [English guide](https://gym.aibitfun.com/mini/guide/en/) · [日本語ガイド](https://gym.aibitfun.com/mini/guide/ja/)
+[23 节课程](https://gym.aibitfun.com/mini/guide/zh/#workouts) · [100 个动作图解](https://gym.aibitfun.com/mini/guide/zh/#moves) · [English guide](https://gym.aibitfun.com/mini/guide/en/) · [日本語ガイド](https://gym.aibitfun.com/mini/guide/ja/)
 
 [在线跟练](https://aibitfun.com/anigym) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [3D 模型格式](#3d-模型格式) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
 
@@ -14,13 +14,16 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 ## 从今天想练的一组开始
 
-- 在工位坐了很久？跟着做一节 [6 分钟工位坐姿舒展](https://gym.aibitfun.com/mini/guide/zh/workouts/chair/)，只需要一把椅子。
-- 想在家安静地运动？试试 [13 分钟低冲击有氧](https://gym.aibitfun.com/mini/guide/zh/workouts/step/)，全程不用跳。
+- 在工位坐了很久？跟着做一节 [5 分钟工位坐姿舒展](https://gym.aibitfun.com/mini/guide/zh/workouts/chair/)，只需要一把椅子。
+- 想在家安静地运动？试试 [12 分钟低冲击有氧](https://gym.aibitfun.com/mini/guide/zh/workouts/step/)，全程不用跳。
 - 想看清一个动作？打开[哑铃弯举](https://gym.aibitfun.com/mini/guide/zh/moves/9101/)，进入 3D 动作室，转到侧面，暂停看手肘的位置。
 
 ## 可以怎么玩
 
-- **选一节现成的课**　14 节精选课和 5 节主题课，开始前可以查看动作顺序、目标肌群和预计时长。
+- **选一节现成的课**　15 节精选课和 8 节主题课，开始前可以查看动作顺序、目标肌群和预计时长。
+- **按场景跟练**　在「主题推荐」里选全程坐姿、全程躺姿或徒步前热身。做完 6 分钟徒步热身，可直接打开徒步计时。
+- **调节节奏**　跟练支持 0.5× 到 2× 倍速，3D 动作室另外提供 0.25×。示范按整次动作调整，课程时长不变。按课程休息时，连续的自定义走路或踏步组可以无间隔衔接。
+- **运动计时**　首页可选正计时或最长 99 小时 59 分钟的倒计时，收起后继续计时。暂停时间不计入运动日历。浏览器冻结后台页面时，恢复后会补算时长，提醒可能延迟。
 - **自己排课**　从 100 个动作中按部位和器械筛选，调整顺序、时长和组数，保存到当前浏览器。
 - **换个角度看动作**　跟练时可在 2D 和 3D 之间切换。进入动作室后，可以旋转模型、暂停或拖动进度条。橙色高亮表示目标部位。
 - **跟着口令练**　两位教练每人每种语言各有 249 条口令。在首页齿轮的「语言」中选择一次，界面和语音同步切换。浏览器会记住选择。训练支持换边、组间休息和断点续练。
@@ -76,6 +79,8 @@ python3 dev.py
 
 自定义课程、训练历史、体重、教练和换装偏好保存在当前浏览器。清除站点数据会清除这些记录，共用浏览器的其他人也能看到它们。
 
+在首页齿轮中打开 **数据备份与恢复**，选择 **导出当前数据**。换设备时，用同一入口导入 JSON 文件，核对时间和记录数后确认。恢复会覆盖当前浏览器里的 AniGym 数据，建议先导出一份原记录。计时器恢复后会暂停在导出时的进度。文件含昵称、体重等个人数据，未经加密，请妥善保管。
+
 收藏和练习次数由同一站点的 `/mini/api/courses` 统计。浏览器发送预设课编号、操作类型和随机键，服务用摘要去重。自定义课不参与统计。本地运行时，计数写入当前目录的 `counters.sqlite`，可用 `MINI_DB` 指定其他路径。
 
 ### 自行部署
@@ -106,7 +111,9 @@ npm run build
 npm test
 ```
 
-浏览器回归测试使用本机 Google Chrome。测试会操作本机测试数据库中的收藏和练习次数。先关闭已有预览服务，在独立终端中运行 `MINI_DB=test.sqlite python3 dev.py`，再运行 `npm run test:browser`。
+跟练、倍速、计时器、专题和休息间隔可以用 `npm run test:training` 在独立的 Edge 测试窗口验证。先启动本地预览服务，默认端口为 8737。也可以用 `BROWSER_CHANNEL=chrome npm run test:training` 切换到 Chrome。
+
+完整浏览器回归测试使用本机 Google Chrome。测试会操作本机测试数据库中的收藏和练习次数。先关闭已有预览服务，在独立终端中运行 `MINI_DB=test.sqlite python3 dev.py`，再运行 `npm run test:browser`。
 
 ### 三语指南和搜索入口
 

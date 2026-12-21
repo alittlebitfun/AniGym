@@ -1,0 +1,44 @@
+dialog.activityTimer{width:min(438px,94vw);max-height:92dvh;padding:clamp(16px,5vw,26px)}
+.activityTimer .atView{margin-top:18px}
+.atView [hidden]{display:none}
+.atModes,.atPresets,.atFields,.atActions,.atFoot,.atStats{display:flex;align-items:center;gap:8px}
+.atModes{background:#f1ede9;border-radius:22px;padding:4px}
+.atView button{min-height:42px;min-width:0;font-weight:650;font-size:14px}
+.atModes button{border-radius:18px;flex:1;color:#645d64;padding:0 4px}
+.atModes button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #45363514;color:#b33614}
+.atSetup label{font-size:14px;font-weight:600;color:#564d55}
+.atSetup .atName{display:block;margin:20px 0}
+.atSetup input,.atPresets button{border-radius:14px;background:#fff;border:1px solid #e6ddd5;color:var(--ink)}
+.atSetup input{display:block;min-width:0;width:100%;height:46px;font:inherit;font-size:16px;padding:0 12px;margin-top:8px;font-weight:500}
+.atSetup input:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.atPresets button{flex:1;white-space:nowrap}
+.atPresets button[aria-pressed=true]{color:#a43511;background:#fff0e8;border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.atFields{margin:14px 0 0;gap:16px}
+.atFields label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.atFields input{flex:1;text-align:center;font-size:23px;font-weight:750;margin:0;padding:0 4px;font-variant-numeric:tabular-nums}
+.atGoal [role=alert]{color:#a43511;margin:8px 0 0}
+.atView p.atHint{font-size:13px;line-height:1.55;margin:16px 0 0}
+.atView .primary,.atView .soft{min-height:50px;font-size:16px;padding:10px 5px}
+.atSession{text-align:center}
+.atSession h3{overflow-wrap:anywhere;font-size:18px;margin:0 0 14px}
+.atDisplay{padding:20px 16px 16px;background:linear-gradient(135deg,#ffebdb,#fff3e5);color:#a33612;border-radius:20px}
+.atDisplay[data-state=paused]{color:#654c98;background:#eee9fa}
+.atDisplay[data-state=done]{color:#126751;background:#dff5ed}
+.atDisplay strong,.atStats{font-size:13px}
+.atDigits{font:800 clamp(36px,13vw,64px)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:var(--ink);margin:4px 0 8px}
+.atDisplay progress{color:inherit;display:block;width:100%;height:7px;appearance:none;border:none;border-radius:12px;background:white;overflow:hidden}
+.atDisplay progress::-webkit-progress-bar{background:white}
+.atDisplay progress::-webkit-progress-value{background:currentColor;border-radius:12px}
+.atDisplay progress::-moz-progress-bar{background:currentColor;border-radius:12px}
+.atStats{justify-content:space-between;margin-top:9px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.atFoot,.atConfirm{margin-top:10px}
+.atFoot{justify-content:space-between}
+.atFoot button,.atConfirm button{color:#625861;padding:0 12px}
+.atConfirm p{margin:0 0 6px}
+.atConfirm [data-at=discard]{color:#b33614}
+@media(max-width:365px){
+ .atModes button,.atPresets button{font-size:13px}
+ .atStats{font-size:12px}
+ .atDisplay{padding:16px 10px}
+ .atView .primary,.atView .soft{font-size:14px}
+}

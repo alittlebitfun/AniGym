@@ -337,7 +337,7 @@ function hand(p,i,far){
       tip(31.52,4,-79,.64)+
       art('M-2 -2 Q5 -3 12 .5 L18 1.9 L24.5 3.45 C27.4 4.2 26.4 6.5 24 6.42 L13 6.5 Q3 7.5 -3 5.5',c,.53)+
       tip(26.06,4.88,-78,.58,.88)
-    return group(...wrist,deg,1,normal,base+(visibleThumb?radial:ulnar))
+    return group(...wrist,deg,p.handLength?.[i]??1,normal,base+(visibleThumb?radial:ulnar))
   }
   let g
   if(p.curl!=null){

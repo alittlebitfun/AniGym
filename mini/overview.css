@@ -46,7 +46,9 @@
 .schedule li{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 0;font-size:14px;border-top:1px solid var(--edge);font-weight:650}
 .schedule li p,.schedule .courseNote{font-size:13px;font-weight:400}
 .schedule .courseNote{margin-top:14px}
-.schedule li time{margin-left:auto;margin-right:6px}
+.schedule li time{margin-left:auto;margin-right:6px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.schedule li time span{display:block;font-weight:500;font-size:11px;color:#756d78;margin-top:3px}
+.schedule .moveInfo{min-width:0;overflow-wrap:anywhere}
 .schedule li small{color:#a59ba5}
 .noReviews{justify-content:center;flex-direction:column;gap:10px;padding:15px 0 24px;font-size:14px;color:var(--muted)}
 .noReviews svg{color:#b6afb6}

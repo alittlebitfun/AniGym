@@ -34,23 +34,30 @@ export function bindArm(root,i,{socket,gear,paint}){
  const fill=sleeve==='gpt'?paint.satin:sleeve?(male?paint.suitSleeve:paint.ocean):paint.arm
  const shade=sleeve==='gpt'?'#b4a6d1':sleeve?'#161737':male?'#e6a985':'#f4a391'
  const w=male?1.14:1
+ // Both outlines sit behind both fills. At the elbow each overlapping
+ // segment masks the other's outline, leaving only the outside silhouette.
+ const foreShape='M-8 1 Q-10 -13 -10 -22 C-10 -32 -6 -44 -6 -56 H6 C6 -43 11 -30 10 -19 Q10 -5 8 1 Q6 10 -1 8 Q-7 8 -8 1'
  root.setAttribute('transform','scale('+(i?1:-1)+' 1)')
  root.innerHTML=`<g fill="${fill}">
-  <path class="bicep" stroke="#382441" stroke-width="1.55"/>
+  <g fill="none" stroke="#382441" stroke-width="1.65">
+   <path class="upperEdge"/>
+   <path class="foreEdge" d="${foreShape}"/>
+  </g>
+  <path class="bicep"/>
   <path class="underArm" fill="${shade}"/>
   <path class="armLight" fill="none" stroke="#fff" opacity=".65" stroke-width="1.8"/>
   <g class="fore">
    <g transform="scale(${w} 1)">
-    <path d="M-8 1 Q-10 -13 -10 -22 C-10 -32 -6 -44 -6 -56 H6 C6 -43 11 -30 10 -19 Q10 -5 8 1 Q6 10 -1 8 Q-7 8 -8 1" stroke="#382441" stroke-width="1.55"/>
-    <path d="M-7 1 Q-9 -12 -9 -21 Q-9 -30 -5 -45 C-7 -27 -6 -2 -2 6 Q-6 6 -7 1" fill="${shade}"/>
+    <path d="${foreShape}"/>
+    <path d="M-7 -5 Q-9 -13 -9 -21 Q-9 -30 -5 -45 C-7 -27 -6 -12 -3 1 Q-6 -1 -7 -5" fill="${shade}" opacity=".65"/>
     <path d="M7 -28 Q9 -20 7 -14" fill="none" stroke="#fff" opacity=".75" stroke-width="1.6"/>
-    <path d="M-5 0 Q0 -4 4 0 Q0 -2 -5 0" fill="${shade}"/>
    </g>
    ${glove(i)}
   </g>
  </g>`
  const bicep=root.querySelector('.bicep'),shadow=root.querySelector('.underArm')
  const rim=root.querySelector('.armLight'),forearm=root.querySelector('.fore')
+ const upperEdge=root.querySelector('.upperEdge'),foreEdge=root.querySelector('.foreEdge')
  let previous
  return lift=>{
   if(previous===lift)return
@@ -61,13 +68,17 @@ export function bindArm(root,i,{socket,gear,paint}){
   const point=(along,across)=>[x+s*along+c*across*w,y+c*along-s*across*w].join(' ')
   const outer=male?'23 -126':'23 -130'
   const inner=male?'32 -96':'29 -100'
-  bicep.setAttribute('d',`M${outer} C${male?34:31} ${male?-126:-129} ${point(0,13)} ${point(14,12)}
+  const upperShape=`M${outer} C${male?34:31} ${male?-126:-129} ${point(0,13)} ${point(14,12)}
    C${point(32,12)} ${point(44,9)} ${point(60,8)}
    C${point(71,8)} ${point(70,-8)} ${point(60,-8)}
-   Q${point(33,-12)} ${point(20,-11)} Q${point(9,-12)} ${inner}`)
+   Q${point(33,-12)} ${point(20,-11)} Q${point(9,-12)} ${inner}`
+  upperEdge.setAttribute('d',upperShape)
+  bicep.setAttribute('d',upperShape)
   shadow.setAttribute('d',`M${point(53,-6.7)} Q${point(31,-10)} ${point(17,-10)} L${inner} Q${point(17,-6)} ${point(25,-6)}Z`)
   rim.setAttribute('d',`M${point(10,9)} Q${point(17,10)} ${point(24,9)}`)
-  forearm.setAttribute('transform',`translate(${ex} ${ey}) rotate(${fore*180/Math.PI})`)
+  const transform=`translate(${ex} ${ey}) rotate(${fore*180/Math.PI})`
+  foreEdge.setAttribute('transform',transform+` scale(${w} 1)`)
+  forearm.setAttribute('transform',transform)
   root.dataset.frame=String(Math.round(lift*60))
  }
 }

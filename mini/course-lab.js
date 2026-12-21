@@ -51,7 +51,11 @@ export function labCard(icon){
 
 // Only look up local keys on the Themes page. Bump the version when replacing media.
 const cacheName='anigym-rhythm-v1'
-const url=name=>new URL(name.endsWith('.jpg')?name:'audio/'+name,import.meta.url).href
+const url=name=>{
+ const src=new URL(name.endsWith('.jpg')?name:'audio/'+name,import.meta.url)
+ if(name.startsWith('fireline-'))src.searchParams.set('mix','2')
+ return src.href
+}
 const temporary=new Map()
 async function storage(){
  try{return await caches.open(cacheName)}catch{return null}
@@ -86,6 +90,7 @@ async function loadAssets(files,signal,progress){
    // In private browsing or when storage is full, reuse the files for this tab.
    if(cache)await cache.put(src,new Response(blob)).catch(()=>temporary.set(name,blob))
    else temporary.set(name,blob)
+   if(cache&&name.startsWith('fireline-'))await cache.delete(src.split('?')[0]).catch(()=>{})
   }
   assets.set(name,blob)
   progress.value=assets.size

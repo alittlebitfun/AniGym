@@ -39,7 +39,7 @@
 .beatRail{position:absolute;left:calc(.5 * var(--size));right:0;top:16%;height:68%;background:linear-gradient(90deg,#271c55f2,#362971ca);border-block:3px solid #191238;box-shadow:0 2px #ffffffa8,0 -2px #ffffffa8}
 .beatRail:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff6 2px,transparent 2.5px) left center / 32px 100%;border-bottom:3px solid var(--accent)}
 .beatFall{position:absolute;inset:0}
-.beatFall i{position:absolute;left:var(--distance);top:50%;transform:translate(-50%,-50%);width:calc(.78 * var(--size));aspect-ratio:1;z-index:2;pointer-events:none}
+.beatFall i{position:absolute;left:var(--distance);top:50%;transform:translate(-50%,-50%);width:calc(.78 * var(--size));aspect-ratio:1;z-index:3;pointer-events:none}
 .beatFall svg{width:100%;filter:drop-shadow(0 2px white)}
 .beatFall i:before{content:'';position:absolute;inset:30% -58% 24% 52%;z-index:-1;background:linear-gradient(90deg,var(--accent),transparent);clip-path:polygon(0 0,100% 0,64% 40%,90% 48%,50% 80%,70% 100%,0 100%)}
 .beatPad,.beatPad:disabled{position:relative;width:var(--size);height:var(--size);border:4px solid var(--ink);color:var(--ink);background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px white,inset 0 0 0 4px #fff8,0 6px 0 2px var(--ink);font:1000 calc(var(--size)*.4) system-ui;opacity:1;touch-action:none}
@@ -51,7 +51,7 @@
  .rhythm[data-state=playing] .beatFall svg{animation:beatFloat .6s infinite alternate ease-in-out}
  .rhythm[data-state=playing] .beatRail:before{animation:beatScroll .6s infinite linear}
  @keyframes beatBurst{from{transform:scale(.7)}to{transform:scale(1.2);opacity:.1}}
- @keyframes beatFloat{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+ @keyframes beatFloat{from{rotate:-6deg}to{rotate:6deg}}
  @keyframes beatScroll{to{background-position:-32px center}}
 }
 .beatBottom{position:relative;z-index:3;border-top:4px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;padding:clamp(14px,2.7vh,32px) 15px;background:radial-gradient(#fff1 1px,transparent 1.6px) 0 0/8px 8px,#241c50;color:white;box-shadow:inset 0 4px #6551aa}
@@ -112,7 +112,7 @@
  .beatRecord button{padding:4px 8px}
  .beatHeading p{padding:2px 12px}
  .beatAvatar{height:49%;bottom:28%;left:15%;width:70%}
- .beatTracks{top:75%;bottom:0;left:0;padding-left:5vw;background:repeating-linear-gradient(120deg,#342674,#342674 10px,#403084 10px,#403084 20px);border-top:3px solid var(--ink)}
+ .beatTracks{top:75%;bottom:1.5%;left:0;padding-left:7.25vw;background:repeating-linear-gradient(120deg,#342674,#342674 10px,#403084 10px,#403084 20px);border-top:3px solid var(--ink)}
  .beatLane{--size:clamp(34px,min(6.9vh,13vw),68px)}
  .beatPad,.beatPad:disabled{border-width:3px;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff8}
  .isBeat .beatPad{box-shadow:0 0 0 3px white,0 0 0 6px var(--accent),0 0 20px white}
@@ -215,7 +215,7 @@
  @keyframes beatDown{to{background-position:center 32px}}
 }
 @media(max-aspect-ratio:1/1),(max-width:590px) and (min-height:501px){
- [data-layout=vertical] .beatTracks{inset:33% 5% 7%}
+ [data-layout=vertical] .beatTracks{inset:33% 7.25% 7%}
  .rhythm[data-layout=vertical]:not([data-state=done]) .beatHeading{left:0;width:100%;top:0;height:26%}
  [data-layout=vertical] .beatGrade{top:26%}
 }
@@ -236,4 +236,24 @@
  [data-layout=vertical] .beatTracks{inset:14% 6% 8%}
  .rhythm[data-layout=vertical]:not([data-state=done]) .beatHeading{height:36%}
  .rhythm[data-layout=vertical]:not([data-state=done]) .beatAvatar{height:60%}
+}
+
+/* The outer edge reaches the rim exactly on the beat. */
+.approach{position:absolute;inset:0 auto auto 0;width:var(--size);height:var(--size);border:clamp(2px,.36vh,4px) solid var(--accent);border-radius:50%;box-shadow:0 0 0 1px #fff9,0 0 10px var(--accent),inset 0 0 8px var(--accent);background:radial-gradient(circle,transparent 49%,color-mix(in srgb,var(--accent) 23%,transparent) 69%);pointer-events:none;z-index:1}
+[data-layout=vertical] .approach{top:auto;bottom:0}
+.beatPad{z-index:2}
+.beatFall svg{transform:translateX(-3%) rotate(-9deg)}
+[data-layout=vertical] .beatLane[data-lane="1"] .beatFall svg{transform:translateX(4%) scaleX(-1) rotate(-13deg)}
+[data-layout=vertical] .beatLane[data-lane="2"] .beatFall svg{transform:translateX(-4%) rotate(-13deg)}
+[data-layout=vertical] .beatLane[data-lane="1"] .beatFall svg rect[rx="10"]{transform:translateX(-3px)}
+[data-layout=vertical] .beatLane .beatFall svg path[stroke-width="3.8"]{transform:translateX(-3px)}
+.rhythm .isBeat .beatPad{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--accent),inset 0 4px 0 #cc781e52,0 0 18px var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .rhythm[data-state=playing] .isBeat .beatPad:disabled{animation:beatPress .18s ease-out both}
+ @keyframes beatPress{
+  0%{transform:translateY(3px) scale(.93)}
+  22%{transform:translateY(5px) scale(.86)}
+  71%{transform:translateY(-1px) scale(1.05)}
+  100%{transform:none}
+ }
 }

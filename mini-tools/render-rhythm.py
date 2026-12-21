@@ -244,117 +244,6 @@ def render(speed, kit=None):
     return np.int16(x*32767)
 
 
-# OST 02 / 赤焰脉冲. 32 bars in E minor. Each step is an eighth note.
-# Low staccato guitars yield to a half-time bridge, then a harmonised reprise.
-fire_chords={
- 'e':(28,[52,55,59,66]), 'C':(36,[48,55,59,64]), 'G':(31,[50,55,59,62]),
- 'D':(38,[50,54,57,64]), 'a':(33,[52,57,60,64]), 'B':(35,[51,54,59,63]),
- 'b':(35,[50,54,59,62])
-}
-fire_hook=[
- 'C 76 - - 74 76 - 79 83', 'D 81 - - - 78 - 76 74',
- 'e 79 - 78 76 - 71 74 76', 'G 74 - - - . 71 74 79',
- 'C 84 - - 83 79 - 76 74', 'a 81 - - 79 76 74 72 -',
- 'B 71 - 75 - 78 81 83 -', 'e 76 - - - - . 71 74'
-]
-fire_lines=[
- 'e 64 - . 67 69 - 71 -','e . 71 74 71 - . 67 66',
- 'C 64 - - 67 72 - 71 -','B 66 - - - . 63 66 71',
- 'e 76 - . 74 71 - 67 69','G 71 - 74 71 - . 67 66',
- 'a 69 - 72 - 76 74 72 -','B 71 - 75 - 78 - 81 83'
-]+fire_hook+[
- 'C 79 - - - 76 - 74 -','G 71 - - - . . 74 76',
- 'a 72 - - - 76 - 79 -','B 78 - . 75 78 81 83 .'
-]+fire_hook[:7]+[
- 'e 83 - - 81 79 - 78 -','C 76 - - 74 76 - 79 -',
- 'D 81 - - - 78 - 74 -','B 75 - 78 - 81 - 83 -','e 76 - - - - - - -'
-]
-
-def overdrive(key,length,muted):
-    t=clock(length)
-    p=tau*hz(key)*t+.32*(1-exp(-100*t))
-    x=sum(sin(k*p+.21*k)/k for k in range(1,10))
-    x+=.85*sin(1.499*p)+.55*sin(2.997*p)+.37*noise(t,3200)*exp(-75*t)
-    x=np.tanh((3.2 if muted else 2.5)*x)
-    x=filt(filt(x,125,'highpass'),2400 if muted else 4450,'lowpass',4)
-    return x*env(t,.001,.028)*(.33+.67*exp(-t*(13 if muted else 3)))
-
-def render_fire(speed):
-    global rng
-    rng=np.random.default_rng(761)
-    u=.25/speed
-    length=round(256*u*SR)
-    beat,band,lead=[np.zeros((length,2),np.float32) for _ in range(3)]
-    kick,snare,hat,opened,crash=drums()
-    t=clock(.63)
-    tom=sin(tau*(84*t+3.6*(1-exp(-38*t))))*exp(-8*t)*env(t)
-    assert len(fire_lines)==32
-    for bar,line in enumerate(fire_lines):
-        code,*notes=line.split()
-        assert len(notes)==8
-        bass,keys=fire_chords[code]
-        bridge=16<=bar<20
-        full=8<=bar<16 or 20<=bar<31
-        for i,note in enumerate(notes):
-            at=(bar*8+i)*u
-            if bar in (0,4,8,12,16,20,24,28,31) and not i:
-                put(beat,at,crash,.24,.32)
-                put(beat,at,tom,.26)
-            if note.isdigit():
-                k=int(note)
-                n=1
-                while i+n<8 and notes[i+n]=='-':n+=1
-                span=n*u*.97
-                # Bends and delayed vibrato on the long notes.
-                t=clock(span)
-                p=tau*hz(k)*t-1.15*(1-exp(-68*t))+.58*sin(tau*5.6*t)*np.clip((t-.10)*7,0,1)
-                voice=np.tanh(1.45*sin(p)+.48*sin(2*p)+.37*sin(3*p)+.31*sin(p*2.004))
-                put(lead,at,voice*env(t,.012,.08),.12 if bridge else .195)
-                put(lead,at,wave(k-12,span,'lead'),.089,-.2)
-                if full and n>=2:
-                    harmony=next(h for h in range(k-3,k-6,-1) if h%12 in (0,2,4,6,7,9,11))
-                    put(lead,at+.012,wave(harmony,span,'lead'),.078,.55)
-                if bridge or bar<4:put(lead,at,ping(k+12,u*2),.079,.35)
-            if not i:
-                for j,key in enumerate(keys):
-                    put(band,at,wave(key,7.98*u,'pad'),.049 if bridge else .03,.65*(-1)**j)
-            if bar==31 and i:continue
-            if i in ([0,4] if bridge else [0,2,3,4,6] if full else [0,3,4,7]):
-                put(beat,at,kick,.63)
-            if i in ([4] if bridge or bar<4 else [2,6]):
-                put(beat,at,snare,.39,-.09)
-            if bar in (3,7,15,19,23,27,30) and i>=4:
-                for sub in (0,.5):
-                    put(beat,at+sub*u,tom if i<6 else snare,.14+.037*(i-4),.25*(i-6))
-            put(beat,at,opened if full and i%2 else hat,.094 if i%2 else .061,.52)
-            if bridge:
-                put(band,at,wave(keys[[0,2,1,3,0,2,1,3][i]]+12,2.1*u,'pluck'),.107,(-1)**i*.61)
-            if not bridge or i%4==0:
-                span=7.7 if bar==31 else 3.82 if bridge else .94
-                put(band,at,wave(bass,span*u,'bass'),.226)
-            if (bridge and i) or (full and i in (1,4,7)):continue
-            muted=not (bridge or full or i in (0,3,6))
-            span=7.85 if bridge or bar==31 else 1.94 if full and i in (0,3,6) else .83
-            for side in (-1,1):
-                put(band,at+.006*(1+side),overdrive(bass+12+side*.064,span*u,muted),
-                    .06 if bridge else .138,.86*side)
-        if bar in (6,18,26):
-            t=clock(16*u)
-            put(beat,bar*8*u,noise(t,2700)*env(t,.05,.08)*np.linspace(0,1,len(t))**3,.097)
-    for delay,gain in [(1.5,.16),(3,.09),(4.5,.052)]:
-        n=round(delay*u*SR)
-        band[n:]+=gain*lead[:-n,::-1]
-    for c in range(2):
-        t=clock(1.16)
-        ir=filt(rng.normal(size=len(t)),6500)*exp(-t*5.2)*env(t,.019)
-        send=filt(lead[:,c]+.28*beat[:,c]+.37*band[:,c],370,'highpass')
-        band[:,c]+=.175*signal.fftconvolve(send,ir/np.linalg.norm(ir))[:length]
-    x=.92*np.tanh(1.73*filt(beat+band+lead,32,'highpass'))
-    x[-SR:]*=np.linspace(1,0,SR)[:,None]
-    print('Fireline',speed,len(x)/SR,'seconds, peak',round(abs(x).max(),3),'rms',round(np.sqrt((x*x).mean()),3),flush=True)
-    return np.int16(x*32767)
-
-
 def export_kit(folder,bank):
     import mido
     folder.mkdir(parents=True,exist_ok=True)
@@ -397,17 +286,10 @@ if __name__=='__main__':
     parser.add_argument('--effects-only', action='store_true')
     parser.add_argument('--preview',type=Path,help='Also export a dry SFX reel and lossless song master here')
     parser.add_argument('--kit',type=Path,help='Export 10 one-shots, MIDI and 3 premaster stems (requires mido)')
-    parser.add_argument('--fire-only',action='store_true',help='Render only track 02')
     args=parser.parse_args()
     if not args.effects_only:
-        for speed in [1,.75,.5]:
-            pcm=render_fire(speed)
-            dest=OUT/f'fireline-{int(speed*100)}.mp3'
-            subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(SR),'-ac','2','-i','-',
-                            '-metadata','title=赤焰脉冲 / Fireline','-metadata','artist=AniGym',
-                            '-b:a','192k',str(dest)],input=pcm.tobytes(),check=True)
-    if args.fire_only:
-        raise SystemExit
+        import sys
+        subprocess.run([sys.executable, str(Path(__file__).with_name('render-fireline.py'))],check=True)
     bank=sfx()
     if args.preview:
         args.preview.mkdir(exist_ok=True,parents=True)

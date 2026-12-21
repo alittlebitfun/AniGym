@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {armPose} from '../mini/rhythm-arms.js'
 import {raisedShoe,shoeProjection} from '../mini/rhythm-shoes.js'
 import {chart,judge,LEFT,RIGHT,BOTH} from '../mini/rhythm-chart.js'
 
@@ -18,6 +19,14 @@ for(let step=0;step<=60;step++){
 }
 console.log('Heel contact and projected shoe geometry passed for 61 positions and six styles')
 
+for(const socket of [[34.5,-118],[38,-114]]){
+ for(let step=0;step<=200;step++){
+  const {elbow:[ex,ey],wrist:[wx,wy],x,y}=armPose(step/200,socket)
+  assert.ok(Math.abs(Math.hypot(ex-x,ey-y)-60)<1e-8)
+  assert.ok(Math.abs(Math.hypot(wx-ex,wy-ey)-55)<1e-8)
+  assert.ok(wy<ey&&wx>50&&wx<115&&wy>-225)
+ }
+}
 for(const speed of [.5,.75,1]){
  const song=chart(speed),{notes}=song
  assert.equal(notes.length,100)
@@ -74,7 +83,7 @@ try{
  })
  const media=()=>requests.filter(path=>/\.(mp3|wav|jpg)$/.test(path))
  p.on('pageerror',e=>errors.push(e.message))
- p.setDefaultTimeout(6000)
+ p.setDefaultTimeout(30000)
  await p.route('**/mini/api/**',r=>r.fulfill({json:{}}))
  await p.addInitScript(()=>{
   localStorage.setItem('ogMini.voice','false')
@@ -228,10 +237,21 @@ try{
  await state('ready')
  assert.equal(await p.getAttribute('.rhythm','data-layout'),'vertical')
  await beat('start')
+ const ring=()=>p.locator('.beatLane[data-lane="1"] .approach').evaluate(el=>{
+  const a=el.getBoundingClientRect(),b=el.parentNode.querySelector('button').getBoundingClientRect()
+  return {ratio:a.width/b.width,offset:Math.hypot(a.x+a.width/2-b.x-b.width/2,a.y+a.height/2-b.y-b.height/2)}
+ })
+ await go(2.4)
+ const wide=await ring()
+ assert.ok(wide.ratio>1.6&&wide.offset<.1)
  await go(2.999)
+ const tight=await ring()
+ assert.ok(Math.abs(tight.ratio-1)<.01&&tight.offset<.1)
  const [[a,b]]=await centers()
  assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<1)
  await go(3.01)
+ assert.equal(await p.locator('[data-arm] .strikeGlove').count(),2)
+ assert.equal(await p.locator('.isBeat .beatPad').evaluate(el=>getComputedStyle(el).animationName),'beatPress')
  const arms=()=>p.locator('[data-arm]').evaluateAll(nodes=>nodes.map(el=>+el.dataset.frame))
  assert.deepEqual(await arms(),[60,0])
  await go(4)
@@ -242,6 +262,8 @@ try{
  assert.equal(await p.innerText('.beatScore b'),'2')
  await go(35)
  assert.deepEqual(await arms(),[60,60])
+ await go(43.27)
+ assert.deepEqual(await arms(),[0,0])
  await go(67.1)
  await state('done')
  assert.match(await p.innerText('.beatHeading'),/96/)

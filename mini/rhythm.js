@@ -1,3 +1,4 @@
+import {bindArm} from './rhythm-arms.js'
 import {pick,t} from './i18n.js'
 import {nonce} from './overview.js'
 import {body} from './body.js'
@@ -33,10 +34,8 @@ function seatedCoach(accessory,mood,time,kit,armSlots){
  p.gear=kit;p.accessory=accessory;p.mood=mood;p.toeRaises=true
  p.el=[[-55,-51],[55,-51]]
  p.wr=[[-37,-6],[37,-6]]
- if(armSlots){
-  p.armSlots=armSlots
-  p.hands=['fist','fist']
- }else p.handLength=[.74,.74]
+ if(armSlots)p.armSlots=armSlots
+ else p.handLength=[.74,.74]
  p.headAngle=2*Math.sin(time*2)
  // A recessed chair base leaves both heels visible at full extension.
  const chair=`<g fill="#9f91ff" stroke="#282255" stroke-width="3" stroke-linejoin="round">
@@ -55,6 +54,7 @@ function lane(side,fists){
  const label=left?pick('左','L','左'):pick('右','R','右')
  return `<div class="beatLane" data-lane="${side}">
   <div class="beatRail"><div class="beatFall">${('<i>'+comet(left)+'</i>').repeat(8)}</div></div>
+  <div class="approach" aria-hidden="true"></div>
   <button class="beatPad" aria-label="${fists?hand:left?pick('左脚','Left','左足'):pick('右脚','Right','右足')}" aria-keyshortcuts="${left?'A ArrowLeft':'D ArrowRight'}">${label}</button>
  </div>`
 }
@@ -130,24 +130,10 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
  root.style.setProperty('--beat-city',`url("${city}")`)
  const curtain=query('.beatCurtain'),coach=query('.beatFigure'),grade=query('.beatGrade')
  const lanes=Array.from(root.querySelectorAll('.beatLane'),(el,i)=>({
-  el,pad:el.querySelector('button'),side:i?RIGHT:LEFT,foot:query('.beatFeet').children[i],shadow:root.querySelectorAll('.toeShadow')[i],notes:[...el.querySelectorAll('i')]
+  el,pad:el.querySelector('button'),ring:el.querySelector('.approach'),side:i?RIGHT:LEFT,foot:query('.beatFeet').children[i],shadow:root.querySelectorAll('.toeShadow')[i],notes:[...el.querySelectorAll('i')]
  }))
  const kit=gear(),shoeFrames=new Map()
  let toes,arms
- const armFrames=[new Map(),new Map()]
- function liftFist(i,lift){
-  const step=Math.round(lift*60)
-  if(arms[i].dataset.frame===String(step))return
-  if(!armFrames[i].has(step)){
-   // Rotate two fixed-length limb segments. The wrist stays above the elbow.
-   const sign=i?1:-1,angle=.58+1.62*step/60,fore=-.32+.42*step/60
-   const elbow=[sign*(46+57*Math.sin(angle)),-118+57*Math.cos(angle)]
-   const wrist=[elbow[0]+sign*55*Math.sin(fore),elbow[1]-55*Math.cos(fore)]
-   armFrames[i].set(step,armSlots[i](elbow,wrist))
-  }
-  arms[i].innerHTML=armFrames[i].get(step)
-  arms[i].dataset.frame=step
- }
  function moveShoe(i,lift){
   const step=Math.round(60*lift)
   const toe=toes[i]
@@ -161,8 +147,8 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   coach.innerHTML=seatedCoach(accessory,mood,time,kit,armSlots)
   toes=[...coach.querySelectorAll('[data-toe]')]
   if(fists){
-   arms=[...coach.querySelectorAll('[data-arm]')]
-   if(state!=='playing'){liftFist(0,0);liftFist(1,0)}
+   arms=[...coach.querySelectorAll('[data-arm]')].map((node,i)=>bindArm(node,i,armSlots[i]))
+   if(state!=='playing'){arms[0](0);arms[1](0)}
   }
   if(fists||state!=='playing'){moveShoe(0,0);moveShoe(1,0)}
   lastBody=time
@@ -311,27 +297,40 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   if(!reduced)curtain.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${i*37%100}%;animation-delay:${i%11*.12}s"></i>`).join('')
  }
  function drawLanes(time,index){
-  const rise=(fists?.24:.18)/speed,lower=(fists?.37:.31)/speed
-  for(const {el,side,notes,foot} of lanes){
-   let visible=0,lift=0,hit=false
+  const rise=(fists?.39:.18)/speed,lower=(fists?.53:.31)/speed
+  for(const {el,side,notes,foot,ring} of lanes){
+   let visible=0,lift=0,hit=false,until=Infinity
    for(let i=Math.max(0,index-2);i<song.notes.length;i++){
     const n=song.notes[i],delta=n.at-time
     if(delta>travel)break
     if(!(n.lane&side))continue
+    if(delta>-.08)until=Math.min(until,delta)
     if(delta>0){
      notes[visible++].style.setProperty('--distance',delta/travel*100+'%')
     }
     // Peak on the audible beat.
-    if(delta<=rise&&delta>-lower){
-     const phase=delta>0?delta/rise:-delta/lower
+    // A repeated punch gets a shorter recovery, avoiding the mid-air reversal
+    // caused by overlapping envelopes when the same arm strikes twice.
+    const up=fists&&(song.notes[i-1]?.lane&side)?Math.min(rise,(n.at-song.notes[i-1].at)*.46):rise
+    const down=fists&&(song.notes[i+1]?.lane&side)?Math.min(lower,(song.notes[i+1].at-n.at)*.54):lower
+    if(delta<=up&&delta>-down){
+     const phase=delta>0?delta/up:-delta/down
      lift=Math.max(lift,.5+.5*Math.cos(Math.PI*phase))
      if(delta<=0&&delta>-.18)hit=true
     }
    }
    for(let i=0;i<notes.length;i++)notes[i].hidden=i>=visible
+   // Keep the ring on the same clock as the note, including seeks and pauses.
+   const approach=Math.min(.78/speed,1.25)
+   ring.hidden=until>approach
+   if(!ring.hidden){
+    const f=Math.max(0,until/approach)
+    ring.style.transform='scale('+(reduced?1:1+f*1.05)+')'
+    ring.style.opacity=String(Math.min(1,(1-f)*5,1+until/.08))
+   }
    el.classList.toggle('isBeat',hit)
    foot.classList.toggle('lit',hit)
-   if(fists)liftFist(side===LEFT?0:1,lift)
+   if(fists)arms[side===LEFT?0:1](lift)
    else moveShoe(side===LEFT?0:1,lift)
   }
  }
@@ -384,7 +383,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   const time=fmt(Math.ceil(song.end-Math.max(position,leadIn)))
   if(clock.textContent!==time)clock.textContent=time
   if(position-lastGrade>.42&&grade.textContent)grade.textContent=''
-  if(!reduced&&Math.abs(position-lastBody)>.17)drawCoach(position)
+  if(!fists&&!reduced&&Math.abs(position-lastBody)>.17)drawCoach(position)
   drawLanes(position,count)
   cue(position)
   const number=position<leadIn?String(Math.ceil(leadIn-position)):''
@@ -396,7 +395,11 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   audio.fx(lane===LEFT?'left':'right',.54,lane===LEFT?-.5:.5)
   feedback(score.tap(elapsed(),lane))
   const pad=lanes[lane===LEFT?0:1].pad
-  if(!reduced)pad.animate([{transform:'scale(.87)'},{transform:'scale(1)'}],130)
+  if(!reduced)pad.animate([
+   {transform:'translateY(4px) scale(.87)',offset:0},
+   {transform:'translateY(-1px) scale(1.04)',offset:.68},
+   {transform:'none'}
+  ],170)
  }
  listen(root,'pointerdown',e=>{
   const pad=e.target.closest('.beatPad,[data-beat=leftKey],[data-beat=rightKey]')

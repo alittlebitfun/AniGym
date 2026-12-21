@@ -862,11 +862,7 @@ export function body(id,pose,t=0){
   // A seated rhythm coach can animate the arms without rebuilding the torso and face.
   function renderArm(i){
     if(!p.armSlots)return armLayer(arm(p,i,t))
-    p.armSlots[i]=(el,wr)=>{
-      p.el[i]=el
-      p.wr[i]=wr
-      return armLayer(arm(p,i,t))
-    }
+    p.armSlots[i]={socket:p.sh[i],gear:p.gear,paint}
     return `<g data-arm="${i}"></g>`
   }
   const left=renderArm(0),right=renderArm(1)

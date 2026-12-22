@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {armPose} from '../mini/rhythm-arms.js'
 import {raisedShoe,shoeProjection} from '../mini/rhythm-shoes.js'
 import {chart,judge,LEFT,RIGHT,BOTH} from '../mini/rhythm-chart.js'
+import {musicBlocks} from '../mini/rhythm-stretch.js'
 
 // The heel stays planted. At no point may the foot or laces collapse in width.
 let previous=Infinity
@@ -69,19 +70,72 @@ for(const speed of [.5,.75,1]){
  assert.equal(run.stats.perfect,96)
 }
 console.log('Both charts, three speeds, chord timing and missed notes passed')
+// A stereo 440 Hz reference exposes pitch shifts, phase errors and dropped
+// samples at block boundaries, including streams started mid-song.
+function createBuffer(numberOfChannels,length,sampleRate){
+ const channels=Array.from({length:numberOfChannels},()=>new Float32Array(length))
+ return {numberOfChannels,length,sampleRate,getChannelData:i=>channels[i],
+  copyToChannel:(samples,i)=>channels[i].set(samples)}
+}
+for(const hz of [44100,48000]){
+ const reference=createBuffer(2,hz*3,hz)
+ const [left,right]=[0,1].map(i=>reference.getChannelData(i))
+ for(let i=0;i<left.length;i++)right[i]=-(left[i]=Math.sin(2*Math.PI*440*i/hz))
+ for(const rate of [.5,.75]){
+  const skip=.137
+  let samples=Math.round(skip*hz),crossings=0,previous=0
+  for(const {data,at} of musicBlocks({createBuffer},reference,rate,skip)){
+   assert.equal(Math.round(at*hz),samples)
+   assert.ok(data.length<hz*.4)
+   samples+=data.length
+   const a=data.getChannelData(0),b=data.getChannelData(1)
+   for(let i=0;i<a.length;i++){
+    assert.ok(Math.abs(a[i]+b[i])<1e-6)
+    if(previous<0&&a[i]>=0)crossings++
+    previous=a[i]
+   }
+  }
+  assert.equal(samples,Math.round(reference.length/rate))
+  assert.ok(Math.abs(crossings/(samples/hz-skip)-440)<1)
+ }
+}
+console.log('Practice tempo preserves 440 Hz pitch, stereo phase and sample counts')
 if(!process.argv[2])process.exit(0)
 const origin=process.argv[2]
 assert.ok(['localhost','127.0.0.1','[::1]'].includes(new URL(origin).hostname))
 const {chromium}=await import(process.env.PLAYWRIGHT_ENTRY||'playwright')
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge'})
 try{
+ // A direct visit with sound enabled should only fetch Beat media. Older
+ // installs may already have the original JPEG and WAV in Cache Storage.
+ const legacy=await browser.newPage()
+ await legacy.route('**/mini/api/**',r=>r.fulfill({json:{}}))
+ const unwanted=[]
+ legacy.on('request',r=>{
+  if(/\/mini\/voice-.*\.mp3/.test(r.url()))unwanted.push(r.url())
+ })
+ await legacy.goto(origin+'/mini/?view=themes')
+ await legacy.waitForSelector('.courseLab')
+ await legacy.evaluate(async()=>{
+  const cache=await caches.open('anigym-rhythm-v1')
+  await cache.addAll(['/mini/rhythm-city.jpg','/mini/audio/arcade.wav','/mini/audio/skyline-100.mp3'])
+ })
+ await legacy.route(/\.(?:webp|jpg|mp3|wav|flac)(?:\?|$)/,r=>{unwanted.push(r.request().url());return r.abort()})
+ await legacy.goto(origin+'/mini/?view=rhythm')
+ await legacy.waitForSelector('.rhythm[data-state=ready]')
+ await legacy.waitForFunction(()=>getComputedStyle(document.querySelector('.beatScene')).backgroundImage.includes('data:image/jpeg'))
+ assert.deepEqual(unwanted,[])
+ await legacy.close()
  const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true})
  const errors=[],requests=[]
+ const skyline=['/mini/rhythm-city.webp','/mini/audio/arcade.flac','/mini/audio/skyline-100.mp3']
+ const both=[...skyline,'/mini/audio/fireline-100.mp3?mix=2']
  p.on('request',req=>{
-  const path=new URL(req.url()).pathname
-  if(/^\/mini\/(rhythm[.-]|audio\/)/.test(path))requests.push(path)
+  const {pathname,search}=new URL(req.url())
+  if(/^\/mini\/(rhythm[.-]|audio\/)/.test(pathname))requests.push(pathname+search)
  })
- const media=()=>requests.filter(path=>/\.(mp3|wav|jpg)$/.test(path))
+ const media=()=>requests.filter(path=>/\.(mp3|flac|webp|wav|jpg)(?:\?|$)/.test(path))
+ const downloads=(expected,from=0)=>assert.deepEqual(media().slice(from).sort(),[...expected].sort())
  p.on('pageerror',e=>errors.push(e.message))
  p.setDefaultTimeout(30000)
  await p.route('**/mini/api/**',r=>r.fulfill({json:{}}))
@@ -100,40 +154,62 @@ try{
  const log=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ogMini.history')||'[]'))
  const fits=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight))
  for(const lang of ['en','ja','zh']){
+  const beforeHome=requests.length
   await p.goto(origin+'/mini/?lang='+lang)
   await p.waitForSelector('[data-library=themes]')
-  assert.equal(await p.locator('[data-op=rhythm]').count(),0)
+  assert.equal(await p.locator('.beatHome [data-op=rhythm][data-track=auto]:visible').count(),1)
+  assert.equal(await p.locator('.courseLab').count(),0)
+  assert.deepEqual(requests.slice(beforeHome),[],'Home guide must not preload BEAT assets')
   await p.click('[data-library=themes]')
   const lab=p.locator('.themeGrid > .labPair:first-child [data-track=skyline]')
   await lab.waitFor()
-  assert.equal(await p.locator('.courseLab').count(),2)
+  assert.equal(await p.locator('.courseLab').count(),9)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   if(lang==='en'){
    assert.match(await p.innerText('.labPair'),/Course Lab/)
-   assert.match(await lab.innerText(),/7\.2 MB/)
+   assert.match(await lab.innerText(),/1\.7 MB/)
+   assert.match(await p.innerText('.courseLab[data-track=fireline]'),/1\.9 MB/)
    assert.deepEqual(requests,[],'No rhythm assets before opting in')
+   // A workout-only fast rate must survive opening the slower rhythm controls.
+   await p.evaluate(async()=>{
+    localStorage.setItem('ogMini.speed','1.5')
+    const cache=await caches.open('anigym-rhythm-v1')
+    for(const song of ['skyline-50.mp3','fireline-75.mp3?mix=2','fireline-100.mp3']){
+     await cache.put('/mini/audio/'+song,new Response('obsolete'))
+    }
+   })
   }else{
-   await p.waitForFunction(()=>!document.querySelector('.labAction')?.textContent.includes('MB'))
+   await p.waitForFunction(()=>!document.querySelector('[data-track=skyline] .labAction')?.textContent.includes('MB'))
   }
   await lab.click()
   await state('ready')
-  assert.equal(media().length,5,'Read downloaded assets from cache on later visits')
-  assert.equal(new Set(media()).size,5)
-  assert.ok(await p.locator('.beatScene').evaluate(el=>getComputedStyle(el).backgroundImage.includes('blob:')))
-  assert.equal(await p.getAttribute('.rhythm','data-layout'),'horizontal')
+  downloads(skyline)
+  assert.equal(await p.getAttribute('[data-beat="1"]','aria-pressed'),'true')
+  if(lang==='en')assert.equal(await p.evaluate(()=>localStorage.getItem('ogMini.speed')),'1.5')
+  await p.waitForFunction(()=>getComputedStyle(document.querySelector('.beatScene')).backgroundImage.includes('data:image/'))
+  assert.equal(await p.getAttribute('.rhythm','data-layout'),'vertical')
   await fits()
   await screenshot(lang)
   await beat('0.5')
   assert.match(await p.innerText('.beatHeading'),/01:48/)
+  assert.equal(await p.evaluate(()=>localStorage.getItem('ogMini.speed')),'0.5')
+  await beat('1')
   await beat('tap')
   await fits()
   await beat('back')
   await lab.waitFor()
+  await p.waitForFunction(()=>document.querySelector('.courseLab[data-track=fireline] .labAction').textContent.includes('1.5 MB'))
   assert.equal(new URL(p.url()).searchParams.get('view'),'themes')
  }
  await p.goto(origin+'/mini/?view=rhythm')
  await beat('start')
  await go(3.02)
+ // Rotating an unpinned layout keeps the active run and its score.
+ for(const [width,height,layout] of [[844,390,'horizontal'],[320,568,'vertical']]){
+  await p.setViewportSize({width,height})
+  await p.waitForSelector('.rhythm[data-state=playing][data-layout='+layout+']')
+  await fits()
+ }
  assert.equal(await p.innerText('.beatScore b'),'1')
  assert.equal(await p.locator('.isBeat').count(),2)
  // Measure the actual outsole path on screen, including layout shifts.
@@ -189,6 +265,8 @@ try{
  assert.match(await p.innerText('.beatGrade'),/Good × 2/)
  await go(135.02)
  await state('done')
+ assert.equal(await p.textContent('.beatHeading h1'),'命中 2 / 100')
+ assert.equal(await p.textContent('.beatHeading p'),'最高连击 × 2')
  assert.match(await p.innerText('.beatBottom'),/Perfect 1.*Good 1.*Miss 98/)
  assert.equal((await log()).length,1)
  await screenshot('results')
@@ -201,30 +279,63 @@ try{
  await p.goto(origin+'/mini/?view=rhythm')
  await p.evaluate(()=>{
   window.decoded=[]
+  window.tracksPlayed=[]
   const decode=AudioContext.prototype.decodeAudioData
   AudioContext.prototype.decodeAudioData=async function(bytes){
    const b=await decode.call(this,bytes)
    decoded.push(Math.round(b.duration))
    return b
   }
+  const start=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...args){
+   if(Math.round(this.buffer.duration)!==10)tracksPlayed.push({
+    duration:this.buffer.duration,at:args[0],offset:args[1]||0
+   })
+   return start.apply(this,args)
+  }
  })
+ // Slower previews must actually play without decoding a second music file.
+ const preview=async(action,duration)=>{
+  await p.evaluate(()=>{tracksPlayed.length=0})
+  await beat(action)
+  if(duration){
+   await p.waitForFunction(n=>tracksPlayed.some(t=>Math.round(t.duration)===n),duration)
+  }else{
+   await p.waitForFunction(()=>tracksPlayed.length>=4)
+   const blocks=await p.evaluate(()=>tracksPlayed.slice(-3))
+   for(const [i,b] of blocks.entries()){
+    assert.ok(b.duration>.38&&b.duration<.39)
+    if(i)assert.ok(Math.abs(b.at-blocks[i-1].at-blocks[i-1].duration)<.0001)
+   }
+  }
+  assert.ok(await p.isHidden('.beatError'))
+ }
  await beat('effects')
+ await preview('listen',54)
+ await preview('0.75')
+ await preview('0.5')
  await beat('listen')
- await p.waitForFunction(()=>decoded.includes(10)&&decoded.includes(54))
- await beat('0.75')
- await p.waitForFunction(()=>decoded.includes(72))
- await beat('0.5')
- await p.waitForFunction(()=>decoded.includes(108))
- await beat('listen')
- assert.ok(await p.isHidden('.beatError'))
+ assert.deepEqual(await p.evaluate(()=>decoded.slice().sort((a,b)=>a-b)),[10,54])
+ downloads(skyline)
  // The second course reuses the shared scene and samples. Test the same note
  // on both axes, during playback and after changing the saved preference.
  await beat('back')
  await p.waitForSelector('.courseLab[data-track=fireline]')
  await p.click('.courseLab[data-track=fireline]')
  await state('ready')
- assert.equal(media().length,8)
+ downloads(both)
  assert.match(await p.innerText('.beatHeading'),/96/)
+ assert.match(await p.innerText('.beatMeta'),/60 BPM.*02:08/,'Reuse the previous course speed')
+ await preview('listen')
+ await preview('0.75')
+ await preview('1',64)
+ await beat('listen')
+ assert.deepEqual(await p.evaluate(()=>decoded.filter(n=>n>10)),[54,64])
+ downloads(both)
+ await p.waitForFunction(async expected=>{
+  const keys=await (await caches.open('anigym-rhythm-v1')).keys()
+  return keys.length===expected.length&&keys.every(k=>expected.includes(k.url))
+ },both.map(path=>origin+path))
  assert.match(await p.innerText('.beatMeta'),/120 BPM.*01:04/)
  await beat('vertical')
  const centers=()=>p.evaluate(()=>[...document.querySelectorAll('.beatLane')].map(l=>{
@@ -279,44 +390,113 @@ try{
  assert.match(await p.innerText('.beatGrade'),/Perfect/)
  await go(134.2)
  await state('done')
+ assert.equal(await p.textContent('.beatHeading h1'),'命中 1 / 96')
+ assert.equal(await p.textContent('.beatHeading p'),'最高连击 × 1')
  assert.match(await p.innerText('.beatBottom'),/Perfect 1.*Miss 95/)
  assert.equal((await log()).length,2)
  await beat('back')
  await p.waitForSelector('.labPair')
+ downloads(both)
  console.log('Vertical and horizontal alignment, live layout change, arm poses, 96 hits and separate history passed')
- // Cancel an in-progress download, then retry a failed request without reloading good files.
- const city='**/mini/rhythm-city.jpg'
+ // Keep settings responsive with no audio yet, and cancel cleanly mid-download.
+ const city='**/mini/rhythm-city.webp',song='**/mini/audio/skyline-100.mp3'
  await p.evaluate(async()=>{
   for(const key of await caches.keys())if(key.startsWith('anigym-rhythm-'))await caches.delete(key)
  })
  await p.goto(origin+'/mini/?view=themes')
  let resume
  const held=new Promise(resolve=>{resume=resolve})
- await p.route(city,async route=>{await held;await route.abort()},{times:1})
- const started=p.waitForRequest(city)
- await p.click('.courseLab')
+ await p.route(song,async route=>{await held;await route.abort()},{times:1})
+ const started=Promise.all(skyline.map(path=>p.waitForRequest(origin+path)))
+ await p.click('.courseLab[data-track=skyline]')
  await started
- await p.click('[data-cancel]')
+ await p.waitForFunction(async()=>{
+  const cache=await caches.open('anigym-rhythm-v1')
+  return (await cache.keys()).length===2
+ })
+ await state('loading')
+ assert.ok(await p.isDisabled('[data-beat=start]'))
+ assert.ok(await p.isDisabled('[data-beat=listen]'))
+ await beat('horizontal')
+ await beat('tap')
+ await beat('0.75')
+ assert.equal(await p.getAttribute('.rhythm','data-layout'),'horizontal')
+ assert.equal(await p.getAttribute('[data-beat=tap]','aria-pressed'),'true')
+ assert.match(await p.innerText('.beatMeta'),/75 BPM/)
+ await fits()
+ await beat('back')
  await p.waitForSelector('.courseLab')
  resume()
- await p.route('**/mini/audio/arcade.wav',route=>route.abort(),{times:1})
- await p.click('.courseLab')
+ // Reload to drop tab-only files. Keep successful requests, then fail just
+ // the missing song so a retry must use the other two cached files.
+ await p.reload()
+ await p.route(song,route=>route.abort(),{times:1})
+ await p.click('.courseLab[data-track=skyline]')
  await p.waitForSelector('.labLoader [data-retry]')
  const before=media().length
  await p.click('[data-retry]')
  await state('ready')
- assert.equal(media().length-before,4)
+ downloads([skyline[2]],before)
+ // A missing stage must never prevent playback.
+ await p.evaluate(async()=>{await (await caches.open('anigym-rhythm-v1')).delete('/mini/rhythm-city.webp')})
+ const pending=new Promise(resolve=>{resume=resolve})
+ await p.route(city,async route=>{await pending;await route.abort()},{times:1})
+ await p.reload()
+ await state('ready')
+ await beat('start')
+ await state('playing')
+ resume()
+ await beat('pause')
+ await beat('reset')
+ await beat('back')
  // Cache Storage is unavailable on some mobile browsers and plain HTTP hosts.
  await p.addInitScript(()=>Object.defineProperty(window,'caches',{value:undefined}))
  await p.goto(origin+'/mini/?view=themes')
  const uncached=media().length
  for(let i=0;i<2;i++){
-  await p.click('.courseLab')
+  await p.click('.courseLab[data-track=skyline]')
   await state('ready')
   await beat('back')
   await p.waitForSelector('.courseLab')
  }
- assert.equal(media().length-uncached,5)
+ downloads(skyline,uncached)
+ // Scale the stall timeout down for this test. Keep bytes arriving for
+ // longer than one full timeout, then try a completely stalled request.
+ await p.evaluate(()=>{
+  const timer=window.setTimeout,fetchFile=window.fetch
+  window.setTimeout=(fn,ms,...args)=>timer(fn,ms===45000?1000:ms,...args)
+  window.fetch=async(...args)=>{
+   const res=await fetchFile(...args)
+   if(!String(args[0]).includes('fireline-100.mp3'))return res
+   const bytes=new Uint8Array(await res.arrayBuffer())
+   let start=0
+   return new Response(new ReadableStream({
+    async pull(stream){
+     await new Promise(resolve=>timer(resolve,250))
+     const end=Math.min(start+250000,bytes.length)
+     stream.enqueue(bytes.subarray(start,end))
+     start=end
+     if(end===bytes.length)stream.close()
+    }
+   }),{headers:res.headers})
+  }
+ })
+ await p.click('.courseLab[data-track=fireline]')
+ await p.waitForFunction(()=>parseInt(document.querySelector('[data-beat=start]:disabled')?.style.getPropertyValue('--loaded'))>55)
+ await state('ready')
+ await beat('back')
+ await p.reload()
+ await p.evaluate(()=>{
+  const timer=window.setTimeout
+  window.setTimeout=(fn,ms,...args)=>timer(fn,ms===45000?1000:ms,...args)
+ })
+ const stalled=new Promise(resolve=>{resume=resolve})
+ await p.route(song,async route=>{await stalled;await route.abort()},{times:1})
+ await p.click('.courseLab[data-track=skyline]')
+ await p.waitForSelector('.labLoader [data-retry]',{timeout:5000})
+ resume()
+ console.log('Slow transfers finish and stalled downloads offer retry')
+ assert.equal(media().filter(path=>/-(50|75)\.mp3/.test(path)).length,0)
  assert.deepEqual(errors,[])
  console.log('Course Lab first entry, deferred downloads, cache, cancellation, retry and memory fallback passed')
  console.log('Rhythm screens in zh/en/ja, pause, stage changes, touch, keyboard, replay and calendar passed')

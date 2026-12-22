@@ -141,3 +141,31 @@ export function chair(id,t=0,d=0){
   default:return null
  }
 }
+
+// Independent chart envelopes, in screen order. The front camera looks
+// along +Z, so the character's right limb appears on the left of the screen.
+export function beatChair(fists,lifts){
+ const p=seated('5481',0,{side:0,u:0})
+ p.yaw=fists?.08:.36
+ p.pitch=.12
+ p.target=[0,fists?.81:.67,-.12]
+ p.radius=fists?.92:.79
+ p.width=.57
+ for(const [i,s] of [-1,1].entries()){
+  const u=lifts[1-i]
+  if(fists){
+   const a=1.04+1.52*u
+   const elbow=[s*(.109+.207*Math.sin(a)),.953-.207*Math.cos(a),-.044]
+   p.elbows[i]=elbow
+   p.wrists[i]=[elbow[0]+s*(.028+.037*u),elbow[1]+.204,elbow[2]-.048]
+   p.hands[i]=[s*.15,1,-.17]
+   p.palms[i]=[-s,0,.18]
+   p.curl=1
+  }else{
+   const a=.49*u
+   p.shoes[i]=a
+   p.feet[i]=[s*.113,heel(a),-.345+.137*Math.sin(a)+.078*(1-Math.cos(a))]
+  }
+ }
+ return p
+}

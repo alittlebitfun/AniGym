@@ -2,11 +2,14 @@ import {activeSide} from '../../mini/keyframes.js'
 import {preferences,modelPath} from './coach.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {iceRig} from './ice.js'
+import {importedRig} from './import-rig.js'
 import {rig} from './rig.js'
+import {nahidaRig,extraPose} from './nahida.js'
 import {outfit,unis} from './fabric.js'
 import {equipment} from './props.js'
 import {stand} from './stand.js'
-import {chair} from './chair.js'
+import {chair,beatChair} from './chair.js'
 import {floor} from './floor.js'
 
 function mirror(p){
@@ -29,14 +32,15 @@ export function pose(id,t,d,flip=false){
  return flip?mirror(p):p
 }
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
-export async function createViewer(canvas,onError,onCamera,kit=preferences()){
+export async function createViewer(canvas,onError,onCamera,kit=preferences(),packed){
+ const pmx=kit==='robin'||kit==='boothill'||kit==='phainon',custom=kit==='nahida'||pmx
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,25)
  const events=new AbortController(),signal=events.signal
  let lastFlip,yaw=0,pitch=.12,zoom=1,model,act,eyes,p,id,disposed=false,manual=false,prevWidth,prevHeight
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
  if(!context)throw Error('WebGL 2 unavailable')
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
- renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+
  const props=equipment(scene)
 const light=new T.DirectionalLight(0xfff6ee,2.04)
 light.position.set(-2,4,-3)
@@ -49,14 +53,23 @@ for(const r of [.54,.58]){
  ring.rotation.x=-Math.PI/2;ring.position.y=.001;base.add(ring)
 }
 // Embedded textures are decoded from the GLB without secondary blob: fetches.
-const loader=new GLTFLoader()
+// PMX atlases can use the next UV tile (e.g. Phainon's cape). The
+// embedded decoder bypasses GLTFLoader's sampler setup, so restore it here.
+const wrap=mode=>mode===33071?T.ClampToEdgeWrapping:mode===33648?T.MirroredRepeatWrapping:T.RepeatWrapping
+const imported=packed?.kind==='humanoid'
+const manager=new T.LoadingManager()
+if(imported)manager.setURLModifier(()=>{throw Error('External model file')})
+const loader=new GLTFLoader(manager)
 loader.register(parser=>({
  name:'EmbeddedTexture',
  async loadTexture(i){
-  const image=parser.json.images[parser.json.textures[i].source]
+  const {source,sampler}=parser.json.textures[i]
+  const image=parser.json.images[source],params=parser.json.samplers?.[sampler]
   const bytes=await parser.getDependency('bufferView',image.bufferView)
   const bitmap=await createImageBitmap(new Blob([bytes],{type:image.mimeType}),{premultiplyAlpha:'none',colorSpaceConversion:'none'})
-  const tex=new T.Texture(bitmap);tex.flipY=false;tex.needsUpdate=true
+  const tex=new T.Texture(bitmap)
+  tex.wrapS=wrap(params?.wrapS);tex.wrapT=wrap(params?.wrapT)
+  tex.flipY=false;tex.needsUpdate=true
   return tex
  }
 }))
@@ -72,11 +85,18 @@ loader.register(parser=>({
   })
   for(const v of items){v?.dispose();if(v?.isTexture)v.image?.close?.()}
   renderer.dispose()
+  renderer.forceContextLoss()
  }
  function draw(){
   const w=canvas.clientWidth,h=canvas.clientHeight
   if(!p||disposed||!w||!h)return
-  if(w!==prevWidth||h!==prevHeight){renderer.setSize(w,h,false);prevWidth=w;prevHeight=h}
+  // Render small high-DPI coaches at native resolution. Bound the extra
+  // cost on large displays, keeping at least the previous resolution.
+  const ratio=kit==='phainon'?Math.min(devicePixelRatio,3,Math.max(2,Math.sqrt(1600000/(w*h)))):Math.min(devicePixelRatio,2)
+  if(w!==prevWidth||h!==prevHeight||ratio!==renderer.getPixelRatio()){
+   renderer.setDrawingBufferSize(w,h,ratio)
+   prevWidth=w;prevHeight=h
+  }
   const r=Math.max(p.radius||1.04,(p.width||(p.mat?1.15:.69))*h/w,p.mat&&manual?Math.max(1.08*h/w,.56+.59*Math.sin(pitch)):0)/zoom
   cam.top=r;cam.bottom=-r;cam.left=-r*w/h;cam.right=-cam.left;cam.updateProjectionMatrix()
   const goal=new T.Vector3(...(p.target||[0,.825,0]))
@@ -92,9 +112,16 @@ loader.register(parser=>({
  const observer=new ResizeObserver(draw);observer.observe(canvas)
  listen('webglcontextlost',e=>{e.preventDefault();if(!disposed)onError?.()})
  try{
-  const glb=await loader.loadAsync(new URL(modelPath(kit),import.meta.url).href)
+  const glb=packed?await loader.parseAsync(imported?packed.bytes:packed,''):await loader.loadAsync(new URL(modelPath(kit),import.meta.url).href)
   model=glb.scene
-  scene.add(model);eyes=outfit(model,kit);act=rig(model,kit)
+  scene.add(model)
+  if(imported){
+   // Leave the imported base colours intact and avoid clipping highlights.
+   light.intensity=1.45;rim.intensity=1.1
+   eyes=[];act=importedRig(glb,packed.bones)
+  }
+  else if(custom){eyes=[];act=pmx?iceRig(glb,unis,kit):nahidaRig(glb,unis)}
+  else {eyes=outfit(model,kit);act=rig(model,kit)}
  }catch(e){dispose();throw e}
  function view(index=3){
   if(!p)return
@@ -103,17 +130,23 @@ loader.register(parser=>({
   pitch=index===3?(p.pitch??(p.mat?.45:.12)):(p.mat?.31:.11)
   zoom=1;onCamera?.(index);draw()
  }
- function show(code,t,d,flip,lit){
+ function show(code,t,d,flip,lit,beat){
   const demo=typeof code==='number'
   const phase=d?.5-.5*Math.cos(t/d*Math.PI*2):1
   const key=code
-  p=demo?{hip:[0,.94,0],yaw:[.78,.49,2.52,2.91,.15][code],width:code===4?.88:.65}:pose(code,t,d,flip)
+  p=beat?.lifts?beatChair(code==='8633',beat.lifts):demo?{hip:[0,.94,0],yaw:[.78,.49,2.52,2.91,.15][code],width:code===4?.88:.65} :beat?.dancePose??pose(code,t,d,flip)
+  if(custom&&demo)p=extraPose(code,phase)
+  // Hold a common framing across the three standing intervals and rests.
+  if(beat?.interval){
+   p.yaw=beat.boxing?.78:.26;p.pitch=.1;p.target=[0,.94,0];p.radius=1.125;p.width=.8
+  }
   base.visible=!p.mat
-  props(p)
   unis.exercise.value=Number(code)
   unis.strength.value=lit?.76+.24*phase:0
   unis.side.value=(flip?-1:1)*(p.active??activeSide(code,t,d))
-  act(demo?code:p,phase)
+  if(custom)act(p,String(code),t,d,flip,beat)
+  else act(demo?code:p,phase)
+  props(p)
   const blink=Math.max(0,1-Math.abs((t+1.38)%4.5-3)/.097)
   const lid=kit ? .12 : 0
   for(const e of eyes){
@@ -125,7 +158,7 @@ loader.register(parser=>({
   }
   const changedSide=flip!==lastFlip
   lastFlip=flip
-  if(id!==key){id=key;view();return}
+  if(id!==key){id=key;if(!beat?.interval||!manual){view();return}}
   if(changedSide&&!manual)yaw=p.yaw??yaw
   draw()
  }

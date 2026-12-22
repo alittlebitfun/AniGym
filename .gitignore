@@ -9,7 +9,7 @@
 *.log
 __pycache__/
 *.pyc
-node_modules/
+node_modules
 .venv/
 *.vrm
 *.wav
@@ -29,3 +29,8 @@ test-results/
 !/mini/audio/fireline-*.mp3
 !/mini/audio/arcade.wav
 !/mini/rhythm-city.jpg
+
+!/mini/audio/arcade.flac
+!/mini/audio/relay-100.mp3
+!/mini/rhythm-city.webp
+/.local-beat

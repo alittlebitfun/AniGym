@@ -1,0 +1,66 @@
+import * as T from 'three'
+import {solve} from './two-link.js'
+
+const V=(...args)=>new T.Vector3(...args),Q=()=>new T.Quaternion()
+const world=o=>o.getWorldPosition(V())
+const rotation=o=>o.getWorldQuaternion(Q())
+const angles=r=>Q().setFromEuler(new T.Euler(...(Array.isArray(r)?r:[r||0,0,0])))
+const orient=(o,q)=>o.quaternion.copy(rotation(o.parent).invert().multiply(q))
+
+// Imported rigs may have arbitrary bone axes and twist joints. Map by node
+// index, preserve the bind rotations, and solve each chain in world space.
+export function importedRig(glb,ids){
+ const root=glb.scene,nodes=[],bones={}
+ root.traverse(o=>{
+  const index=glb.parser.associations.get(o)?.nodes
+  if(index!=null)nodes[index]=o
+  if(o.isSkinnedMesh)o.frustumCulled=false
+ })
+ for(const [key,i] of Object.entries(ids)){
+  if(!nodes[i])throw Error('missing joint '+key)
+  bones[key]=nodes[i]
+ }
+ const {hips,spine,head,chest}=bones
+ const across=world(bones.rightUpperLeg).sub(world(bones.leftUpperLeg))
+ const legLength=world(hips).y-(world(bones.leftFoot).y+world(bones.rightFoot).y)/2
+ if(!(legLength>1e-5&&world(head).y>world(hips).y&&Math.hypot(across.x,across.z)>1e-6))throw Error('expected an upright humanoid')
+ root.rotateY(Math.atan2(across.z,across.x))
+ root.scale.multiplyScalar(.803/legLength)
+ root.updateMatrixWorld(true)
+ const bind=new Map(Object.values(bones).map(o=>[o,rotation(o)]))
+ const rest=new Map(Object.values(bones).map(o=>[o,o.quaternion.clone()]))
+ const limb=(a,b,c)=>{
+  const one=world(b).sub(world(a)),two=world(c).sub(world(b))
+  const l1=one.length(),l2=two.length()
+  if(!(l1>.015&&l2>.015&&l1+l2<2))throw Error('invalid limb')
+  one.normalize();two.normalize()
+  return (goal,bend,fallback)=>{
+   const [u,v]=solve(l1,l2,world(a),V(...goal),bend,fallback)
+   orient(a,Q().setFromUnitVectors(one,u.normalize()).multiply(bind.get(a)))
+   orient(b,Q().setFromUnitVectors(two,v.normalize()).multiply(bind.get(b)))
+  }
+ }
+ const sides=['left','right'].map((side,i)=>{
+  const bone=k=>bones[side+k]
+  const s=i?1:-1,thigh=bone('UpperLeg'),upper=bone('UpperArm'),foot=bone('Foot')
+  const leg=limb(thigh,bone('LowerLeg'),foot)
+  const arm=limb(upper,bone('LowerArm'),bone('Hand'))
+  return p=>{
+   leg(p.feet[i],p.knees?.[i]?V(...p.knees[i]):world(thigh).add(V(s*.12,0,-1)),V(0,0,-1))
+   orient(foot,angles(p.shoes?.[i]).multiply(bind.get(foot)))
+   arm(p.wrists[i],p.elbows?.[i]?V(...p.elbows[i]):world(upper).add(V(s*.2,-.3,.5)),V(0,-1,0))
+  }
+ })
+ function tilt(o,r){
+  if(!o)return
+  const parent=rotation(o.parent)
+  const local=parent.clone().invert().multiply(angles(r)).multiply(parent)
+  o.quaternion.copy(local.multiply(rest.get(o)))
+ }
+ return p=>{
+  hips.position.copy(hips.parent.worldToLocal(V(...p.hip)))
+  orient(hips,angles(p.rot).multiply(bind.get(hips)))
+  tilt(spine,p.spine);tilt(chest,p.chest);tilt(head,p.head)
+  for(const show of sides)show(p)
+ }
+}

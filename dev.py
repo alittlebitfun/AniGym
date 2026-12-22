@@ -15,6 +15,13 @@ class Preview(server.Handler, SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def translate_path(self, path):
+        # The local test song is never part of the public mini/ tree.
+        name = urlsplit(path).path
+        if name in {f"/audio/{song}-100.mp3" for song in ("flare", "robin-cosmos", "robin-heart", "robin-hope", "robin-wind")}:
+            return str(ROOT.parent / ".local-beat" / Path(name).name)
+        return super().translate_path(path)
+
     def static(self, head=False):
         path = urlsplit(self.path).path
         if path in ("/", "/mini"):

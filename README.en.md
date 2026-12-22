@@ -27,20 +27,20 @@ Choose **Themes** for seated or supine workouts, or a six-minute pre-hike warm-u
 
 Each coach has 249 spoken cues per language. Mix hairstyles, tops, bottoms and shoes in 2D. Complete workouts to unlock accessories and collectible photos. Use **Custom** to choose exercises, adjust their order, change the duration and set rest intervals.
 
-Our goal is to let everyone train with a character they love. Developers can adapt [character templates](mini-tools/characters.md) for original or licensed designs. Direct uploads of images, Live2D and VRM characters are not available yet.
+Our goal is to let everyone train with a character they love. Developers can adapt [character templates](mini-tools/characters.md) for original or licensed designs. [Custom BEAT](https://gym.aibitfun.com/mini/?view=rhythm&track=auto) can import your music and a rigged VRM or GLB coach locally.
 
 Curious where the idea came from? Read [how Ring Fit Adventure inspired a two-minute routine](https://gym.aibitfun.com/mini/blog/en/anime-fitness-games/), [what you can change about a coach](https://gym.aibitfun.com/mini/blog/en/avatar-customization/) and [how to compare the same exercise in 2D and 3D](https://gym.aibitfun.com/mini/blog/en/2d-vs-3d-fitness/).
 
 ## 3D model formats
 
-Choose a **GLB (glTF 2.0) with a full-body humanoid rig, skin weights and embedded textures**. AniGym drives the skeleton at runtime, so the model needs no animation clips for the 100 exercises. The player lets you choose integrated coaches. It does not accept model uploads.
+Choose a **GLB (glTF 2.0) with a full-body humanoid rig, skin weights and embedded textures**. AniGym drives the skeleton at runtime, so the model needs no animation clips for the 100 exercises. Custom BEAT supports VRM humanoid mappings and Mixamo or VRoid GLB joint names.
 
 | What you have | How to prepare it |
 | --- | --- |
 | Rigged `.glb` | Check the skin weights, joint hierarchy, rest pose, body proportions and materials against the coach rig. |
 | Static `.glb` or `.obj` | Add a skeleton and paint skin weights so the limbs and clothing follow the joints. Format conversion alone cannot add a rig. |
 | `.gltf` + `.bin` + textures | Keep the files together, pack them into one GLB with embedded textures and check that the rig and weights survived export. |
-| `.vrm`, `.fbx`, `.pmx` or `.usdz` | Keep the source and textures, check the rig, then convert to GLB and adapt it. The [conversion script](mini-tools/lab/prepare.py) only handles [two specific VRM samples](NOTICE.md#3d-渲染与模型). |
+| `.fbx`, `.pmx` or `.usdz` | Keep the source and textures, check the rig, then convert to GLB and adapt it. The [conversion script](mini-tools/lab/prepare.py) only handles [two specific VRM samples](NOTICE.md#3d-渲染与模型). |
 
 **What should I look for?** Choose a model marked **Rigged** and **Skinned**. Both the [female coach](mini/lab/coach.glb) and [male coach](mini/lab/coach-male.glb) work without any recorded animation clips. Before publishing, check that the license allows modification and public distribution of the model.
 

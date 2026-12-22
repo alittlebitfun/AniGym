@@ -2,6 +2,7 @@ import {movement} from './movements.js'
 import {progress} from './coaching.js'
 
 export const workoutSpeeds=Object.freeze([.5,.75,1,1.25,1.5,2])
+export const rhythmSpeeds=Object.freeze(workoutSpeeds.filter(n=>n<=1))
 export const studioSpeeds=Object.freeze([.25,...workoutSpeeds])
 const key=studio=>studio?'ogMini.studioSpeed':'ogMini.speed'
 const valid=(value,studio)=>(studio?studioSpeeds:workoutSpeeds).includes(value)
@@ -15,6 +16,38 @@ export function readSpeed(studio=false){
 export function saveSpeed(value,studio=false){
  if(!valid(value,studio))return false
  try{localStorage.setItem(key(studio),String(value));return true}catch{return false}
+}
+
+// One preference for the player and Course Lab. Restrict rhythm charts to
+// their authored range without overwriting a faster workout on entry.
+export function bindSpeedPicker(el,{mode='workout',value,onChange}){
+ const studio=mode==='studio',rhythm=mode==='rhythm'
+ const rates=studio?studioSpeeds:rhythm?rhythmSpeeds:workoutSpeeds
+ let current=rates.includes(value)?value:1
+ function choose(rate){
+  if(!rates.includes(rate)||rate===current)return
+  current=rate
+  if(rhythm)paint()
+  onChange(rate,saveSpeed(rate,studio))
+ }
+ function paint(){
+  for(const b of el.children)b.setAttribute('aria-pressed',String(Number(b.dataset.beat)===current))
+ }
+ if(rhythm){
+  el.replaceChildren(...rates.map(rate=>{
+   const button=document.createElement('button')
+   button.type='button'
+   button.dataset.beat=String(rate)
+   button.textContent=rate+'×'
+   button.onclick=()=>choose(rate)
+   return button
+  }))
+  paint()
+ }else{
+  el.replaceChildren(...rates.map(rate=>new Option(rate+'×',String(rate))))
+  el.value=String(current)
+  el.onchange=()=>choose(Number(el.value))
+ }
 }
 
 // Only the demonstration is retimed. Work, rest, and the side-change cue

@@ -1,4 +1,5 @@
 """AniGym OST 01 / 逆光宣言 + OST 02 / 赤焰脉冲. Render with Python, numpy, scipy and ffmpeg.
+Render one full-speed MP3 per track. The player handles tempo changes locally.
 Run from the repository root. No sample packs or network access required.
 """
 from pathlib import Path
@@ -71,6 +72,8 @@ def sfx():
     put(bank,5,filt(noise(t,1200),6800)*sin(np.pi*t/.29)**2,.19)
     bank = np.tanh(bank)
     wavfile.write(OUT/'arcade.wav',SR,np.int16(bank*32500))
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(OUT/'arcade.wav'),
+                    '-compression_level','12',str(OUT/'arcade.flac')],check=True)
     return bank
 
 # A bar is four 200 BPM pulses. Tuple lengths use the eighth-note grid.
@@ -150,10 +153,10 @@ def drums():
     crash=filt(noise(t,5100),12500)*env(t,.002)*exp(-3.5*t)
     return kick,snare,hat*exp(-55*clock(.36)),hat*exp(-14*clock(.36)),crash
 
-def render(speed, kit=None):
+def render(kit=None):
     global rng
     rng = np.random.default_rng(921)
-    unit=.15/speed
+    unit=60/100/4  # Sixteenth note at the exercise tempo of 100 BPM.
     length=round(360*unit*SR)
     beat,back,melody=[np.zeros((length,2),np.float32) for _ in range(3)]
     kick,snare,hat,openhat,crash=drums()
@@ -240,7 +243,7 @@ def render(speed, kit=None):
     x=.93*np.tanh(1.61*x)
     fade=round(.36*SR)
     x[-fade:]*=np.linspace(1,0,fade)[:,None]
-    print(speed,len(x)/SR,'seconds, peak',round(abs(x).max(),3),'rms',round(np.sqrt((x*x).mean()),3),flush=True)
+    print('Skyline Oath',len(x)/SR,'seconds, peak',round(abs(x).max(),3),'rms',round(np.sqrt((x*x).mean()),3),flush=True)
     return np.int16(x*32767)
 
 
@@ -301,11 +304,10 @@ if __name__=='__main__':
         raise SystemExit
     if args.kit:
         export_kit(args.kit,bank)
-    for speed in [1,.75,.5]:
-        pcm=render(speed,args.kit if speed==1 else None)
-        if speed==1 and args.preview:
-            wavfile.write(args.preview/'逆光宣言.wav',SR,pcm)
-        dest=OUT/f'skyline-{int(speed*100)}.mp3'
-        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(SR),'-ac','2','-i','-',
-                        '-metadata','title=逆光宣言 / Skyline Oath','-metadata','artist=AniGym',
-                        '-b:a','192k',str(dest)],input=pcm.tobytes(),check=True)
+    pcm=render(args.kit)
+    if args.preview:
+        wavfile.write(args.preview/'逆光宣言.wav',SR,pcm)
+    dest=OUT/'skyline-100.mp3'
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(SR),'-ac','2','-i','-',
+                    '-metadata','title=逆光宣言 / Skyline Oath','-metadata','artist=AniGym',
+                    '-b:a','192k',str(dest)],input=pcm.tobytes(),check=True)

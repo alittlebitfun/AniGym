@@ -8,13 +8,13 @@ export function equipment(root){
    mesh.position.set(x,y,z);group.add(mesh);return mesh
  }
  const block=(g,w,h,d,c,x,y,z,r=.012,o=1)=>add(g,new RoundedBoxGeometry(w,h,d,2,r),c,x,y,z,o)
- const legs=[]
+ const legs=[],back=[]
  for(const i of [-1,1]){
   for(const j of [-1,1])legs.push(block(chair,.026,1,.026,0x584677,.192*i,-.24,.18*j))
-  block(chair,.024,.46,.028,0x584677,.193*i,.204,.19)
+  back.push(block(chair,.024,.46,.028,0x584677,.193*i,.204,.19))
  }
  block(chair,.46,.045,.44,0x9387c6,0,-.024,0,.02)
- block(chair,.46,.148,.035,0xa99dd6,0,.375,.19,.016,.67)
+ back.push(block(chair,.46,.148,.035,0xa99dd6,0,.375,.19,.016,.67))
  block(wall,1.24,2,.024,0x8a81cd,0,1,-.012,.012,.16)
  for(const x of [-.62,.62])block(wall,.012,2,.018,0x9787ca,x,1,0)
  for(const y of [.08,.48,.88,1.28,1.68])block(wall,1.24,.005,.005,0xada4da,0,y,0,.001,.5)
@@ -45,7 +45,7 @@ export function equipment(root){
   band.visible=!!p.band
   for(const g of weights)g.visible=!!p.weight
   if(p.weight||p.band){
-   const grips=p.wrists.map((w,i)=>{
+   const grips=p.grips||p.wrists.map((w,i)=>{
     const v=new T.Vector3(...w)
     const dir=p.hands?new T.Vector3(...p.hands[i]):v.clone().sub(new T.Vector3(...p.elbows[i]))
     return v.addScaledVector(dir.normalize(),.068).addScaledVector(new T.Vector3(...p.palms[i]),.018)
@@ -65,6 +65,7 @@ export function equipment(root){
    if(data){group.position.set(...data.slice(0,3));group.rotation.y=data[3]||0}
   }
   place(chair,p.chair);place(pillow,p.pillow)
+  if(p.chair)for(const m of back)m.visible=!p.stool
   if(p.chair)for(const l of legs){l.position.y=-p.chair[1]/2;l.scale.y=p.chair[1]}
   wall.visible=Number.isFinite(p.wall);wall.position.z=p.wall||0
   mat.visible=!!p.mat

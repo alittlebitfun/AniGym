@@ -68,7 +68,7 @@ try{
  const now=Date.now(),title='徒步 <b>30</b>'
  const recipe={id:'local-'+'2'.repeat(32),name:'Chair <em>日</em>',rows:[{id:'5481',sets:2,sec:30}]}
  const data={
-  lang:'en',rhythmLayout:'vertical',coach:'male',coach3d:'male',voice:false,highlight:true,restSeconds:20,speed:1.25,studioSpeed:.25,
+  lang:'en',rhythmDisplay:'bottom',rhythmLayout:'vertical',coach:'male',coach3d:'nahida',voice:false,highlight:true,restSeconds:20,speed:1.25,studioSpeed:.25,
   'profile-v1':{name:'Ani <i>小猫</i>',weights:{'2025-10-23':62.5,'2025-10-24':62.3}},
   'custom-v1':[recipe],'composer-v1':{...recipe,name:'Draft'},
   'gear-v1':{hair:'gpt',top:true,bottom:false,shoes:true},

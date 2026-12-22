@@ -66,3 +66,9 @@ footer{gap:12px;padding:18px 4px 28px}summary{cursor:pointer}footer a{text-decor
 .pick{justify-content:center}
 footer{flex-wrap:wrap}
 footer>a{display:inline-block;white-space:nowrap;margin-right:8px}
+.cap .coachPicker{display:inline-flex;position:relative;align-items:center;pointer-events:auto;gap:10px;background:white;padding:7px 14px;min-height:36px;border-radius:22px;box-shadow:inset 0 0 0 1px #dacfee;color:#5c469e;white-space:nowrap}
+.coachPicker::after{content:'';width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+.coachPicker:focus-within{outline:3px solid #8366ef;outline-offset:2px}
+.coachPicker select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:16px}
+.cap i{display:none}
+@media(max-width:510px){.cap small{display:none}.cap .coachPicker{padding:6px 10px}.cap #glow{font-size:12px}}

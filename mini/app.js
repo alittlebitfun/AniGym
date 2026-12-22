@@ -1,4 +1,5 @@
-import {labCard,updateLabStatus,enterLab} from './course-lab.js'
+import {updateBanner,showUpdates,readUpdate} from './updates.js'
+import {modeGuide,labCard,updateLabStatus,enterLab} from './course-lab.js'
 import {initActivityTimer,openActivityTimer,timerStatus} from './activity-timer.js'
 import {product} from './product.js'
 import {t,pick,locale,lang,courseTitle,gearText,muscleText,phaseText,setLanguage} from './i18n.js'
@@ -13,7 +14,7 @@ import {openBackup,notifyRestored} from './backup.js'
 import {entry,showGear,settings} from './gear.js'
 import * as bag from './gifts.js'
 import {coach} from './coaching.js'
-import {workoutSpeeds,readSpeed,saveSpeed,makeTempo,retimeTempo,restoreTempo,tempoProgress} from './tempo.js'
+import {bindSpeedPicker,readSpeed,makeTempo,retimeTempo,restoreTempo,tempoProgress} from './tempo.js'
 import {prime,enableAudio,warm,chime,play,duration,silence as hush} from './voice.js'
 import {courses,themes,suggestedCourse,group,stretchFor,resumeFor,withRest,retimeRest} from './courses.js'
 import {bounds,frame,heroBody,horizon,thumb} from './art.js'
@@ -69,7 +70,6 @@ function recommend(){
 }
 recommend()
 bag.init(getLog())
-if(sound)prime()
 const fmt=s=>[...(s>=3600?[Math.floor(s/3600)]:[]),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')
 function activityLabel(){
  return pick('运动计时','Activity timer','運動タイマー')
@@ -220,6 +220,7 @@ function clearDetail(){
  }
 }
 function openCourse(c,push=true){
+ if(sound)prime()
  editor=null
  cancelAnimationFrame(raf)
  if(push){
@@ -248,7 +249,15 @@ let leaveRhythm
 function openRhythm(track){
  const url=new URL(location.href)
  url.searchParams.set('view','rhythm')
- if(track==='fireline')url.searchParams.set('track',track)
+ url.searchParams.delete('move')
+ url.searchParams.delete('part')
+ url.searchParams.delete('level')
+ url.searchParams.delete('compact')
+ if(track==='flare-hard'){
+  track='flare'
+  url.searchParams.set('level','hard')
+ }
+ if(track!=='skyline')url.searchParams.set('track',track)
  else url.searchParams.delete('track')
  url.hash=''
  history.replaceState({offset:scrollY},'',location.href)
@@ -260,6 +269,10 @@ function closeRhythm(){
  const url=new URL(location.href)
  url.searchParams.set('view','themes')
  url.searchParams.delete('track')
+ url.searchParams.delete('move')
+ url.searchParams.delete('part')
+ url.searchParams.delete('level')
+ url.searchParams.delete('compact')
  history.replaceState(null,'',url)
  navigate()
 }
@@ -282,11 +295,14 @@ function navigate(){
 }
 window.addEventListener('popstate',navigate)
 function home(){
+ // Direct visits to Beat and Themes need no spoken workout cues.
+ if(sound&&library!=='themes')prime()
  clearDetail()
  refresh()
  cancelAnimationFrame(raf)
- app.innerHTML=`<header><div class="wrap between"><a class="brand" href="/mini/"><img src="/mini/mark.svg" alt=""><b>AniGym</b><em>${t('次元健身房')}</em></a><nav class="flex">${entry()}${bagButton()}${soundButton()}<button aria-label="${t('用户档案')}" title="${t('用户档案')}" data-op="profile">${icon('profile',22)}<span class="history-label">${t('用户档案')}</span></button><button aria-label="${t('设置')}" title="${t('设置')}" data-op="settings">${icon('settings',21)}</button><i class="divider"></i><a class="repoLink" href="https://github.com/alittlebitfun/AniGym" target="_blank" rel="noopener noreferrer" aria-label="${t('AniGym GitHub 开源仓库（新标签页打开）')}" title="${t('在 GitHub 查看 AniGym 源代码')}">GitHub ${icon('link',16)}</a></nav></div></header>
- <main class="wrap"><div class="guideBar quickTools"><button class="activityLink" data-op="activityTimer" aria-haspopup="dialog">${icon('clock',17)}<span></span></button><a href="/mini/guide/${lang}/">${t('课程与动作指南')}</a></div><section class="hero"></section><div class="selector between"><div class="courseHeading flex"><div class="librarySwitch flex" role="group" aria-label="${t('选课方式')}"><button data-library="featured" aria-controls="courseGrid">${t('精选课程')}</button><button data-library="themes" aria-controls="courseGrid">${t('主题推荐')}</button><button data-library="custom" aria-controls="courseGrid">${t('自定义课程')}</button></div>${restButton()}</div><div class="tabs flex" role="group" aria-label="${t('课程分类')}">${['全部','进阶','器械','力量','有氧','放松','收藏'].map(k=>`<button data-filter="${k}">${t(k)}</button>`).join('')}</div></div><div class="grid" id="courseGrid"></div><footer><div class="learnMore"><strong>${product[lang].heading}</strong><p>${product[lang].summary}</p><p>${product[lang].tracker}</p><a href="/mini/guide/${lang}/#workouts">${t('{n} 节居家课程').replace('{n}',courses.length)}</a> · <a href="/mini/guide/${lang}/#moves">${t('100 个动作图解')}</a> · <a href="/mini/guide/${lang}/#faq">${t('角色与常见问题')}</a></div>${t('量力而行，出现疼痛或头晕请暂停练习。')}</footer></main>`
+ app.innerHTML=`<header><div class="wrap between"><a class="brand" href="/mini/"><img src="/mini/mark.svg" alt=""><b>AniGym</b><em>${t('次元健身房')}</em></a><nav class="flex">${entry()}${bagButton()}${soundButton()}<button aria-label="${t('用户档案')}" title="${t('用户档案')}" data-op="profile">${icon('profile',22)}<span class="history-label">${t('用户档案')}</span></button><button aria-label="${t('设置')}" title="${t('设置')}" data-op="settings">${icon('settings',21)}</button><i class="divider"></i><a class="repoLink" href="https://github.com/alittlebitfun/AniGym" target="_blank" rel="noopener noreferrer" aria-label="${t('AniGym GitHub 开源仓库（新标签页打开）')}" title="${t('在 GitHub 查看 AniGym 源代码')}">GitHub ${icon('link',16)}</a><a href="/" aria-label="${t('打开 openGym')}" title="${t('打开 openGym')}">openGym ${icon('link',17)}</a></nav></div></header>
+ <main class="wrap"><div class="guideBar quickTools"><button class="activityLink" data-op="activityTimer" aria-haspopup="dialog">${icon('clock',17)}<span></span></button><a class="blogLink" href="/mini/blog/${lang}/">${pick('健身博客','Blog','ブログ')}</a><a href="/mini/guide/${lang}/">${t('课程与动作指南')}</a></div><section class="hero"></section><div class="selector between"><div class="courseHeading flex"><div class="librarySwitch flex" role="group" aria-label="${t('选课方式')}"><button data-library="featured" aria-controls="courseGrid">${t('精选课程')}</button><button data-library="themes" aria-controls="courseGrid">${t('主题推荐')}</button><button data-library="custom" aria-controls="courseGrid">${t('自定义课程')}</button></div>${restButton()}</div><div class="tabs flex" role="group" aria-label="${t('课程分类')}">${['全部','进阶','器械','力量','有氧','放松','收藏'].map(k=>`<button data-filter="${k}">${t(k)}</button>`).join('')}</div></div><div class="grid" id="courseGrid"></div><footer><div class="learnMore"><strong>${product[lang].heading}</strong><p>${product[lang].summary}</p><p>${product[lang].tracker}</p><a href="/mini/guide/${lang}/#workouts">${t('{n} 节居家课程').replace('{n}',courses.length)}</a> · <a href="/mini/guide/${lang}/#moves">${t('100 个动作图解')}</a> · <a href="/mini/guide/${lang}/#faq">${t('角色与常见问题')}</a></div>${t('量力而行，出现疼痛或头晕请暂停练习。')}</footer></main>`
+ $('.hero').insertAdjacentHTML('beforebegin',updateBanner(get)+modeGuide(icon))
  showTime(timerStatus());showHero();grid()
 }
 function grade(c){
@@ -339,6 +355,7 @@ function grid(){
 }
 function showHero(){
  cancelAnimationFrame(raf)
+ $('.modeGuide').hidden=library!=='featured'
  $('.hero').hidden=library==='custom'
  if(library==='custom'){$('.hero').replaceChildren();return}
  let c=courses[selected]
@@ -385,17 +402,16 @@ const side=s=>pairs.includes(s.id)?(s.n===1?t('第一侧'):t('换另一侧')):''
 function speedPicker(){
  const label=pick('动作倍速','Demo speed','動作の速度')
  return `<label class="tempoPicker" title="${label}"><span>${pick('倍速','Speed','速度')}</span>
- <select data-speed aria-label="${label}">${workoutSpeeds.map(n=>`<option value="${n}">${n}×</option>`).join('')}</select></label>`
+ <select data-speed aria-label="${label}"></select></label>`
 }
-function changeSpeed(e){
- const s=session,speed=Number(e.target.value)
- if(!s||!workoutSpeeds.includes(speed)||s.speed===speed)return
+function changeSpeed(speed,saved){
+ const s=session
+ if(!s||s.speed===speed)return
  const previewing=s.ready||s.step.rest
  const elapsed=previewing?s.artTime%s.preview.sec:s.len-s.left
  s.tempo=retimeTempo(s.tempo,elapsed,speed)
  s.speed=speed
  if(!previewing)s.counted=Math.max(s.counted,tempoProgress(s.tempo,elapsed).done)
- const saved=saveSpeed(speed)
  paint();persist()
  const hint=$('.tempoNote')
  hint.textContent=!saved?t('浏览器未能保存，仅本页有效'):!coach(s.preview.id).period?
@@ -419,9 +435,7 @@ function start(c,restore){
  <div class="coach"><div class="phase"></div><h2></h2><div class="clock"></div><div class="targetText"></div><p class="tip"></p><div class="tempoNote" role="status"></div><div class="next"></div><div class="controls"><button class="round" data-op="prev" aria-label="${t('上一步')}">${icon('prev')}</button><button data-op="pause" class="primary"></button><button class="round" data-op="next" aria-label="${t('下一步')}">${icon('next')}</button></div></div></div></main>`
  window.scrollTo(0,0)
  $('.dimensionBar').insertAdjacentHTML('beforeend',speedPicker())
- const rate=$('[data-speed]')
- rate.value=String(session.speed)
- rate.onchange=changeSpeed
+ bindSpeedPicker($('[data-speed]'),{value:session.speed,onChange:changeSpeed})
  // Keep the view choice within this workout, including pauses and set changes.
  session.visual=connect($('.stage'),paint,false,value=>{
   if(value&&get('highlight',null)===null){focus=true;updateCoach()}
@@ -735,6 +749,22 @@ document.addEventListener('click',e=>{
  if(b.dataset.filter){filter=b.dataset.filter;grid();return}
  switch(b.dataset.op){
  case 'courses':if(history.state?.overview)history.back();else{home();window.scrollTo(0,0)}break
+ case 'updates':showUpdates(modal,pop,put);break
+ case 'updateGo':
+  readUpdate(put)
+  if(pop.open)pop.close()
+  if(b.dataset.target==='packs')import('./pack-picker.js').then(({showPacks})=>showPacks(modal,pop))
+  else if(b.dataset.target==='beat-display'){showSettings();pop.querySelector('[data-beat-display]').focus()}
+  else if(b.dataset.target==='backup')openBackup({modal,pop})
+  else openRhythm(b.dataset.target)
+  break
+ case 'guideEasy':openCourse(getCourse('chair'));break
+ case 'guideHard':openCourse(getCourse('interval'));break
+ case 'beatShelf':
+  $('[data-library=themes]').click()
+  $('.labPair').scrollIntoView({block:'start'})
+  $('.labPair button')?.focus({preventScroll:true})
+  break
  case 'rhythm':openRhythm(b.dataset.track);break
  case 'activityTimer':openActivityTimer({modal,pop});break
  case 'trailTimer':
@@ -782,4 +812,15 @@ if(!detail&&launchURL.searchParams.get('view')==='timer'){
  launchURL.searchParams.delete('view')
  history.replaceState(history.state,'',launchURL)
  openActivityTimer({modal,pop})
+}
+
+if(pageURLForSettings()){
+ showSettings()
+}
+function pageURLForSettings(){
+ const url=new URL(location.href)
+ if(!url.searchParams.has('settings')||detail)return false
+ url.searchParams.delete('settings')
+ history.replaceState(history.state,'',url)
+ return true
 }

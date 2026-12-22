@@ -61,9 +61,10 @@ function bookmark(r,data){
 const checks={
  lang:v=>['zh','en','ja'].includes(v),
  coach:v=>['female','male'].includes(v),
- coach3d:v=>['female','male'].includes(v),
+ coach3d:v=>['female','male','nahida','robin','boothill','tsaritsa','phainon'].includes(v),
  voice:bool,highlight:bool,
  restSeconds:v=>v===null||Number.isInteger(v)&&v>=5&&v<=180,
+ rhythmDisplay:v=>['normal','compact','bottom'].includes(v),
  rhythmLayout:v=>['horizontal','vertical'].includes(v),
  speed:v=>workoutSpeeds.includes(v),studioSpeed:v=>studioSpeeds.includes(v),
  'gear-v1':gear,'gear-v1.male':gear,'bag-v1':bag,

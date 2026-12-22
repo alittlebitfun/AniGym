@@ -96,9 +96,31 @@ export function resolve2D(kit){
  }
  return {gear,fit,hipColor}
 }
-// The viewer's public argument stays null for the original GLB and {} for
-// the default male preview. Never change saved gear when previewing a link.
+// A 3D-only choice never changes the SVG wardrobe or the voice. Until one
+// is chosen, follow the existing coach setting. Query previews are transient.
+const modelKey='ogMini.coach3d'
+export const models3D=['female','male','nahida','robin','boothill','phainon']
+export function readModel3D(preview){
+ if(models3D.includes(preview))return preview
+ try{
+  const id=localStorage.getItem(modelKey)
+  if(models3D.includes(id))return id
+ }catch{}
+ return readMale()?'male':'female'
+}
+export function saveModel3D(id){
+ if(!models3D.includes(id))return
+ try{localStorage.setItem(modelKey,id)}catch{}
+}
+export function kit3D(id=readModel3D(),preview=false){
+ if(id==='phainon'||id==='robin'||id==='boothill'||id==='nahida')return id
+ return id==='male'?(preview?{}:loadGear(true)):null
+}
 export function resolve3D(kit){
+ if(kit==='phainon')return {label:'白厄'}
+ if(kit==='robin')return {label:'知更鸟·晴歌'}
+ if(kit==='boothill')return {label:'波提欧'}
+ if(kit==='nahida')return {label:'纳西妲'}
  const template=templateFor(kit)
  if(template.fixed3D)return template.fixed3D
  const result={label:skinFor(template,kit.hair).label}
@@ -106,7 +128,7 @@ export function resolve3D(kit){
  return result
 }
 export function studioName(preview){
- return resolve3D(preview?{}:readMale()?loadGear(true):null).label
+ return resolve3D(preview?{}:kit3D()).label
 }
 
 // All skins use the same reference joints. The body adapter fits the sockets;

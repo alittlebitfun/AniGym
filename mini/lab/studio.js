@@ -1,8 +1,7 @@
-import {studioSpeeds,readSpeed,saveSpeed} from '../tempo.js'
 import {t,lang,muscleText,pick} from '../i18n.js'
-import {studioName} from '../characters.js'
+import {modelPicker,modelSwitcher,modelCredit} from '../dimensions.js'
+import {studioSpeeds,readSpeed,saveSpeed} from '../tempo.js'
 import {difficulty,levelBadge} from '../difficulty.js'
-import {createViewer} from './viewer.js'
 import {movements,movement,studioExtras} from '../movements.js'
 
 const $=s=>document.querySelector(s)
@@ -20,8 +19,9 @@ for(const el of all('body *:not(script)')){
  }
  if(el.hasAttribute('aria-label'))el.setAttribute('aria-label',t(el.getAttribute('aria-label')))
 }
-const preview=query.get('coach')==='male'
-$('#coachName').textContent=t(studioName(preview))
+$('#coachName').outerHTML=modelPicker(true)
+$('footer details').insertAdjacentHTML('beforeend','<p>Genshin impact - Nahida · '+modelCredit+' · '+pick('由 AniGym 改制','Adapted by AniGym','AniGym が改変')+'</p>')
+$('footer details').insertAdjacentHTML('beforeend','<p>知更鸟·晴歌 / 波提欧 / 白厄 · miHoYo · 流云景</p>')
 const moves=[]
 const menu=$('#pickAll')
 function group(label,items){
@@ -38,12 +38,22 @@ for(const label of new Set(movements.map(m=>m.category))){
 }
 group(t('更多示范'),studioExtras)
 
-let viewer,move,lit=true,speed=readSpeed(true),play=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let move,lit=true,speed=readSpeed(true),play=!matchMedia('(prefers-reduced-motion: reduce)').matches
 let phase=0,flip=false,last=0,span
 const angle=i=>all('.angle button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+const model=modelSwitcher($('#view'),$('.coachPicker'),{
+ onCamera:angle,
+ progress(text){$('#loading').textContent=text},
+ loading(){
+  $('#scene').classList.remove('loaded')
+  $('#loading').textContent=t('正在准备教练模型…')
+ },
+ ready(){draw();if(model.viewer)$('#scene').classList.add('loaded')},
+ failed
+})
 function draw(){
  const elapsed=phase*span
- viewer?.show(move.id,elapsed,move.period,flip,lit)
+ try{model.viewer?.show(move.id,elapsed,move.period,flip,lit)}catch(e){model.fail(e);return}
  $('#seek').value=Math.round(phase*1000)
  $('#sec').textContent=elapsed.toFixed(1)+' / '+span.toFixed(1)+` ${t('秒')}`
  $('#step').textContent=move.first?(phase<.5?t(move.first):t(move.last)):!move.period?t('静态保持'):move.side==='alternate'?(phase<.5?t('第一侧'):t('另一侧')):t('动作示范')
@@ -75,7 +85,7 @@ for(const key of ['1197','5128','0276','1241']){
  el.onclick=()=>select(key)
  $('#options').append(el)
 }
-all('.angle button').forEach((el,i)=>el.onclick=()=>viewer?.view(i))
+all('.angle button').forEach((el,i)=>el.onclick=()=>model.viewer?.view(i))
 $('#play').onclick=()=>playing(!play)
 $('#glow').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',lit=!lit);draw()}
 $('#flip').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',flip=!flip);draw()}
@@ -89,24 +99,24 @@ speedMenu.onchange=()=>{
  saveSpeed(speed,true)
 }
 $('#seek').oninput=e=>{playing(false);phase=e.target.value/1000;draw()}
-$('#plus').onclick=()=>viewer?.magnify(1.18)
-$('#minus').onclick=()=>viewer?.magnify(1/1.18)
-$('#reset').onclick=()=>viewer?.view(3)
+$('#plus').onclick=()=>model.viewer?.magnify(1.18)
+$('#minus').onclick=()=>model.viewer?.magnify(1/1.18)
+$('#reset').onclick=()=>model.viewer?.view(3)
 function animate(ms){
- if(play&&!document.hidden&&ms-last>=1000/30){
+ if(play&&model.viewer&&!document.hidden&&ms-last>=1000/30){
   phase=(phase+Math.min(.1,(ms-last)/1000)*speed/span)%1
   last=ms;draw()
- }else if(!play||document.hidden)last=ms
+ }else if(!play||!model.viewer||document.hidden)last=ms
  requestAnimationFrame(animate)
 }
-function failed(){
+function failed(error){
+ console.warn('3D demonstration unavailable',error)
  playing(false)
  $('#scene').classList.remove('loaded')
  $('#loading').textContent=t('无法加载 3D。请刷新重试，或返回课程使用 2D 示范。')
 }
 select(query.get('move')||'1197')
 playing(play)
-createViewer($('#view'),failed,angle,preview?{}:undefined).then(v=>{
- viewer=v;draw();$('#scene').classList.add('loaded')
- requestAnimationFrame(animate)
-}).catch(failed)
+model.load()
+requestAnimationFrame(animate)
+window.addEventListener('pagehide',event=>{if(!event.persisted)model.close()})

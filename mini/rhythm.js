@@ -1,18 +1,25 @@
+import {connect,surface,toolbar} from './dimensions.js'
+import {frame as exerciseFrame,bounds} from './art.js'
+import {movement} from './movements.js'
+import {movePicker,moveMeta,intervalCue,flareParts} from './rhythm-moves.js'
 import {bindArm} from './rhythm-arms.js'
 import {pick,t} from './i18n.js'
 import {nonce} from './overview.js'
 import {body} from './body.js'
 import {pose} from './poses.js'
 import {comet,rhythmLabel} from './course-lab.js'
-import {gear} from './gear.js'
+import {gear,beatDisplay} from './gear.js'
 import {raisedShoe} from './rhythm-shoes.js'
-import {chart,judge,leadIn,travel,LEFT,RIGHT} from './rhythm-chart.js'
+import {chart,judge,motionAt,leadIn,travel,LEFT,RIGHT} from './rhythm-chart.js'
+import {bindSpeedPicker,readSpeed} from './tempo.js'
 import {soundtrack} from './rhythm-audio.js'
 
 const follow=()=>pick('跟练','Follow','お手本')
 const game=()=>pick('打拍挑战','Tap game','タップ')
 const toeHint=()=>pick('脚跟踩稳，音符到达判定圈时勾起脚尖','Keep your heels down. Lift your toes when notes reach the circles.','かかとを床につけ、音符が丸に重なったらつま先を上げよう')
-const controls=()=>pick('点左 / 右键或按 A / D，双音同时按','Tap the circles or press A / D. Hit pairs together.','左右の丸をタップ、または A / D キー。ペアは同時押し')
+const controls=()=>matchMedia('(pointer: coarse)').matches
+ ?pick('轻触左右判定圈，双音同时按','Tap the circles. Hit pairs together.','左右の丸をタップ。ペアは同時押し')
+ :pick('点左 / 右键或按 A / D，双音同时按','Tap the circles or press A / D. Hit pairs together.','左右の丸をタップ、または A / D キー。ペアは同時押し')
 const sequence=()=>pick('左 左 右 双','L  L  R  Both','左 左 右 両')
 const pattern=()=>({
  lift:pick('左右慢举','Slow lifts','ゆっくり交互に'),
@@ -59,13 +66,30 @@ function lane(side,fists){
  </div>`
 }
 
-export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,assets,track,get,put}){
- const fists=track.id==='fireline'
+export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,assets,track,get,put,dance}){
+ const fists=track.id==='fireline',hiit=track.id==='hiit',remix=track.id==='remix'
+ const params=new URLSearchParams(location.search)
+ const hardLabel=pick('高强度','Hard','高強度')
+ const flare=track.id==='flare',workout=hiit||remix||flare||!!dance||!!track.auto
+ if(remix){
+  track.move=movement(new URL(location.href).searchParams.get('move')||'5537')?.id||'5537'
+  track.boost=true
+ }
+ if(flare){
+  track.hard=params.get('level')==='hard'
+  const part=Number(params.get('part'))
+  track.part=!track.hard&&[1,2,3].includes(part)?part:0
+  if(track.hard&&params.has('part')){
+   const url=new URL(location.href)
+   url.searchParams.delete('part')
+   history.replaceState(history.state,'',url)
+  }
+ }
+ const moveTitle=()=>remix?t(movement(track.move).name):track.title
+ const challenge=()=>dance?track.name:flare?track.name+' · '+flareParts()[track.part]+(track.hard?' · '+hardLabel:''):remix?moveTitle():track.challenge.replace(/<\/?em>/g,'')
  const armSlots=fists?[]:null
  const instructions=()=>fists?pick('坐稳，跟拍举拳，落回肩旁','Lift on the beat and return to shoulder level.','座って拍に合わせて拳を上げ、肩の横に戻そう'):toeHint()
- const songAt=speed=>chart(speed,track)
- const {stages,notes}=songAt(1)
- const total=notes.length
+ const songAt=speed=>track.auto?track.makeSong(speed,tapMode):dance?dance.score(track.id,speed,leadIn):chart(speed,{...track,tap:tapMode})
  const controller=new AbortController()
  const audio=soundtrack(assets,track,()=>{if(!controller.signal.aborted)query('.beatError').hidden=false})
  let sfx=sound,listening=false
@@ -73,16 +97,17 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const query=s=>app.querySelector(s)
  const labels=pattern()
- let speed=1,tapMode=false,song=songAt(1),score,position=0,origin=0,frame,lock
+ let speed=Math.min(1,readSpeed()),tapMode=false,song=songAt(speed),score,position=0,origin=0,frame,lock
  let state='ready',count=0,lastCue='',lastBody=-1,lastGrade=-1
  const now=()=>performance.now()/1000
- const elapsed=()=>Math.max(position,audio.clock()??(now()-origin))
+ const elapsed=stopping=>Math.max(position,audio.clock(stopping)??(now()-origin))
  const duration=()=>fmt(Math.round(song.end-leadIn))
  const action=(name,text,style='')=>`<button data-beat="${name}" class="${style}">${text}</button>`
  app.innerHTML=`<main class="rhythm" data-track="${track.id}">
   <div class="beatTop">
    <button data-beat="back" aria-label="${pick('返回','Back','戻る')}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <div class="beatLogo">AniGym <span>BEAT</span></div>
+   ${toolbar()}
    <div class="beatLayout" role="group" aria-label="${pick('音轨方向','Lane direction','レーンの向き')}">
     ${action('horizontal',pick('横轨','Across','横'))}${action('vertical',pick('竖轨','Sides','縦'))}
    </div>
@@ -94,7 +119,8 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
    <div class="beatHeading"></div>
    <div class="beatStage">
     <div class="beatAvatar">
-     <svg class="beatCoach" viewBox="${fists?'-153 -255 306 438':'-124 -255 248 438'}"  preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+     ${surface()}
+     <svg id="motion" class="beatCoach" viewBox="${fists?'-153 -255 306 438':'-124 -255 248 438'}"  preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <g class="beatContact" fill="#161138">
        <ellipse cy="146" rx="68" ry="9" opacity=".26"/>
        <ellipse cy="145" rx="28" ry="4" opacity=".58"/>
@@ -125,14 +151,79 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
    b.setAttribute('aria-pressed',String(b.dataset.beat===value))
   }
  }
- layout(get('rhythmLayout','horizontal')==='vertical'?'vertical':'horizontal')
- const city=URL.createObjectURL(assets.get('rhythm-city.jpg'))
- root.style.setProperty('--beat-city',`url("${city}")`)
+ // Keep an explicit lane choice. Otherwise follow the device as it rotates,
+ // without restarting the song or changing its clock.
+ const portrait=matchMedia('(orientation: portrait)')
+ const variant=params.get('compact')
+ const display=variant==='1'?'compact':variant==='bottom'?'bottom':beatDisplay()
+ const compact=display!=='normal'
+ // A shared portrait preview must not overwrite the saved lane direction.
+ let manualLayout
+ function autoLayout(){
+  const preferred=get('rhythmLayout',portrait.matches?'vertical':'horizontal')
+  const vertical=preferred==='vertical'||(compact&&portrait.matches&&!tapMode)
+  layout(manualLayout||(vertical?'vertical':'horizontal'))
+ }
+ autoLayout()
+ listen(portrait,'change',autoLayout)
+ // The hosted site allows data: images but blocks blob: URLs.
+ const city=new FileReader()
+ city.onload=()=>root.style.setProperty('--beat-city',`url("${city.result}")`)
  const curtain=query('.beatCurtain'),coach=query('.beatFigure'),grade=query('.beatGrade')
  const lanes=Array.from(root.querySelectorAll('.beatLane'),(el,i)=>({
   el,pad:el.querySelector('button'),ring:el.querySelector('.approach'),side:i?RIGHT:LEFT,foot:query('.beatFeet').children[i],shadow:root.querySelectorAll('.toeShadow')[i],notes:[...el.querySelectorAll('i')]
  }))
- const kit=gear(),shoeFrames=new Map()
+ const kit=gear(),shoeFrames=new Map(),lifts=[0,0]
+ const svg=query('#motion'),scene=query('.beatScene')
+ if(workout){
+  svg.querySelector('.beatContact').remove()
+  svg.querySelector('.beatFeet').remove()
+  for(const lane of lanes)lane.pad.setAttribute('aria-label',sides()[lane.side-1])
+ }
+ let spatial,lastPaint=-1,notice
+ const previewTime=()=>workout?song.notes[0].at-1.25:leadIn-song.tick
+ const redraw=()=>{
+  lastPaint=-1
+  drawLanes(state==='playing'||state==='paused'?position:previewTime(),count)
+ }
+ if(dance)query('[data-coach3d]').dataset.defaultCoach='robin'
+ spatial=connect(scene,redraw,!!track.avatar||!!dance||!!query('[data-coach3d] option[value=phainon]')&&params.get('coach')==='phainon',()=>{},message=>{
+  const status=query('.loadState')
+  status.textContent=message
+  clearTimeout(notice)
+  notice=setTimeout(()=>{if(status.textContent===message)status.textContent=''},4200)
+ },track.avatar)
+ function exercise(time){
+  const intro=state!=='playing'&&state!=='paused'
+  if(dance){
+   const state=dance.motion(song,intro?song.notes[0].at:time)
+   const label=dance.moves[state.pose][0]
+   if(spatial.frame('0',time,4,false,false,label,{dancePose:dance.pose3d(state)}))return
+   if(!intro&&Math.abs(time-lastPaint)<1/32&&svg.dataset.move===state.pose)return
+   lastPaint=time
+   svg.dataset.move=state.pose
+   svg.setAttribute('viewBox','-228 -262 456 520')
+   const p=dance.pose2d(state,pose('9107',0))
+   p.gear=kit;p.accessory=accessory
+   coach.innerHTML=body('rhythm',p,time)
+   return
+  }
+  const first=(hiit||flare)&&intro?song.blocks[1]:song.blocks[0]
+  const at=intro?first.at+first.step*.5:time
+  const {id,time:local,d,flip,block}=motionAt(song,at)
+  const name=t(block.m.name)
+  // The 3D trainer faces the viewer, so world +X is screen left.
+  const mirror=block.m.side==='none'?flip:!flip
+  if(spatial.frame(id,local,d,mirror,false,name,(hiit||flare||track.auto&&track.style!=='seat')?{interval:true,boxing:flare||track.style==='box',power:block.power}:undefined))return
+  if(!intro&&Math.abs(time-lastPaint)<1/32&&svg.dataset.move===id)return
+  lastPaint=time
+  if(svg.dataset.move!==id){
+   svg.dataset.move=id
+   svg.setAttribute('viewBox',bounds(id))
+  }
+  svg.style.transform=flip?'scaleX(-1)':''
+  coach.innerHTML=exerciseFrame(id,local,'',accessory)
+ }
  let toes,arms
  function moveShoe(i,lift){
   const step=Math.round(60*lift)
@@ -144,6 +235,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   lanes[i].shadow.setAttribute('opacity',.5-.39*lift)
  }
  function drawCoach(time,mood='calm'){
+  if(workout)return exercise(time)
   coach.innerHTML=seatedCoach(accessory,mood,time,kit,armSlots)
   toes=[...coach.querySelectorAll('[data-toe]')]
   if(fists){
@@ -160,6 +252,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
  function music(){
   for(const [name,on,label] of [['music',sound,pick('音乐','Music','楽曲')],['effects',sfx,pick('音效','SFX','効果音')]]){
    const button=query('[data-beat='+name+']')
+   button.setAttribute('aria-label',label)
    button.innerHTML=icon(on?(name==='music'?'music':'sound'):'mute',16)+label
    button.setAttribute('aria-pressed',String(on))
   }
@@ -174,12 +267,12 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   if(on){
    sound=true
    music()
-   audio.listen(speed,()=>audition(false))
+   audio.listen(speed,()=>audition(false),song.clip)
   }
   else audio.stopPreview()
  }
  function playMusic(){
-  audio.start(song,position,sound,sfx,tapMode,speed)
+  audio.start(song,position,sound,sfx,tapMode)
   origin=now()-position
  }
  function toggle(setting){
@@ -188,9 +281,9 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   else sfx=!sfx
   music()
   if(state==='playing'){
-   position=elapsed()
+   position=elapsed(!(sound||sfx))
    if(silent||!(sound||sfx))playMusic()
-   else if(setting==='music')audio.musicOn(sound,speed)
+   else if(setting==='music')audio.musicOn(sound)
    else audio.effectsOn(sfx)
   }else{
    if(setting==='music'&&!sound){audition(false);audio.musicOn(false)}
@@ -202,31 +295,78 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   cancelAnimationFrame(frame)
   audio.stop()
   mode('ready')
+  delete root.dataset.section
   position=count=0
   lastGrade=-1
   lastCue=''
   curtain.replaceChildren()
   grade.replaceChildren()
   drawCoach(0)
-  heading.innerHTML=`<div class="beatRecord"><b>TRACK ${track.number}</b> ${track.name} ${action('listen','')}</div>
-   <h1>${track.challenge}</h1><p class="beatMeta"></p>`
+  heading.innerHTML=`<div class="beatRecord"><b>${dance?'HOYO-MiX × Chevy':flare?'HOYO-MiX × YMIR':remix?'REMIX':'TRACK '+track.number}</b> ${track.name} ${action('listen','')}</div>
+   ${remix?`<div class="beatRemix"><label><span class="beatMoveName"></span><select data-remix aria-label="${pick('选择动作','Choose exercise','動作を選ぶ')}"></select></label>${action('boost','')}</div>`:`<h1>${track.challenge}</h1>`}${flare?`<div class="flareSettings"><p class="beatMeta"></p>
+   <div class="flareLevels" role="group" aria-label="${pick('难度','Difficulty','難易度')}">${action('normal',pick('标准','Normal','標準'))}${action('hard',icon('level',14)+hardLabel)}</div></div>`:'<p class="beatMeta"></p>'}`
+  if(remix)movePicker(heading,track,preview)
   audition(false)
-  bottom.innerHTML=`<div class="beatChoices">
+  bottom.innerHTML=`${flare?`<div class="beatParts" role="group" aria-label="${pick('选关','Stage','ステージ')}">${flareParts().map((name,i)=>`<button data-part="${i}">${i?i+' · ':''}${name}</button>`).join('')}</div>`:''}<div class="beatChoices">
     <div role="group" aria-label="${rhythmLabel()}">${action('follow',follow())}${action('tap',game())}</div>
-    <div role="group" aria-label="${pick('速度','Speed','速度')}">${[.5,.75,1].map(n=>action(String(n),n+'×')).join('')}</div>
+    <div role="group" data-rhythm-speed aria-label="${pick('速度','Speed','速度')}"></div>
    </div><p class="beatHint"></p>
    ${action('start',icon('play',17)+pick('开始挑战','Start','スタート'),'primary')}`
+  if(flare)query('.beatParts').onclick=e=>{
+   const button=e.target.closest('button')
+   if(track.hard||!button||button.getAttribute('aria-pressed')==='true')return
+   const resume=listening
+   audition(false)
+   track.part=Number(button.dataset.part)
+   const url=new URL(location.href)
+   if(track.part)url.searchParams.set('part',track.part)
+   else url.searchParams.delete('part')
+   history.replaceState(history.state,'',url)
+   preview()
+   if(resume)audition(true)
+  }
+  bindSpeedPicker(query('[data-rhythm-speed]'),{mode:'rhythm',value:speed,onChange:rate=>{
+   audio.effectsOn(sfx)
+   audio.fx('select')
+   speed=rate
+   preview()
+   if(listening)audition(true)
+  }})
   preview()
  }
  function preview(){
+  root.classList.toggle('beatCompact',compact&&!tapMode)
+  root.classList.toggle('beatDock',display==='bottom'&&!tapMode)
+  autoLayout()
   song=songAt(speed)
-  for(const b of bottom.querySelectorAll('[role=group] button')){
+  for(const b of bottom.querySelectorAll('[data-beat=follow],[data-beat=tap]')){
    const name=b.dataset.beat
-   b.setAttribute('aria-pressed',String(name===(tapMode?'tap':'follow')||Number(name)===speed))
+   b.setAttribute('aria-pressed',String(name===(tapMode?'tap':'follow')))
   }
-  query('.beatMeta').textContent=`${track.bpm*speed} BPM　·　${duration()}　·　${pick('3 关','3 stages','全3ステージ')}`
-  query('.beatHint').textContent=tapMode?controls():instructions()
-  drawLanes(leadIn-song.tick,0)
+  for(const b of bottom.querySelectorAll('[data-part]'))b.setAttribute('aria-pressed',String(Number(b.dataset.part)===track.part))
+  if(flare){
+   query('.beatParts').hidden=track.hard
+   heading.querySelector('h1').innerHTML=track.part||track.hard
+    ? pick('燃动拳击','Beat Boxing','ボクシング')+' · <em>'+flareParts()[track.part]+'</em>'
+    : track.challenge
+   root.dataset.level=track.hard?'hard':'normal'
+   for(const button of heading.querySelectorAll('.flareLevels button'))button.setAttribute('aria-pressed',String(button.dataset.beat===root.dataset.level))
+  }
+  const n=song.notes.length
+  const info=workout?pick(n+' 拍',n+' beats',n+' 拍'):pick('3 关','3 stages','全3ステージ')
+  query('.beatMeta').textContent=`${Number((track.bpm*speed).toFixed(2))} BPM　·　${duration()}　·　${info}`
+  const work=16/speed,rest=4/speed
+  const tips=flare&&[
+   pick('直拳 → 侧点 → 提膝 · 钢琴段踏步恢复','Punch → Step → Knee drive · March at the piano break','パンチ → 横ステップ → 膝上げ · ピアノで足踏み'),
+   pick('吉他起拍 · 交替直拳 → 侧点开合','Guitar pickup · Punch → Step','ギター · パンチ → 横ステップ'),
+   pick('贝斯变奏 · 提膝 → 直拳 → 侧点 → 直拳','Bass break · Knee → Punch → Step → Punch','ベース · 膝上げ → パンチ → 横ステップ → パンチ'),
+   pick('重鼓回归 · 提膝 → 侧点 → 连续直拳','Drums return · Knee → Step → Punch combo','ドラム · 膝上げ → 横ステップ → 連続パンチ')
+  ]
+  const punches=flare&&song.blocks.filter(b=>b.power).reduce((n,b)=>n+b.cycles,0)
+  const tip=track.auto?track.tip:dance?pick('跟着左右圈点地，双圈一起亮时展开双臂','Step with the circles. Spread both arms for pairs.','左右の丸に合わせてステップ。両方光ったら両腕を広げよう'):flare&&track.hard?pick(punches+' 拳 · 重拳蓄力，连拳每拍交替',punches+' punches · Power hits and quick combos',punches+' 発 · 強打と連打を交互に'):flare?tips[track.part]:remix?moveMeta(heading,track,song,tapMode):hiit?
+   pick(`开合跳 → 深蹲 → 侧点开合 · 每轮 ${Math.round(work)} 秒，间隔 ${Math.round(rest)} 秒`,`Jacks → Squats → Step jacks · ${Math.round(work)}s on / ${Math.round(rest)}s off`,`ジャンプ → スクワット → 横ステップ · ${Math.round(work)}秒＋休憩${Math.round(rest)}秒`):instructions()
+  query('.beatHint').textContent=tapMode?controls():tip
+  drawLanes(previewTime(),0)
  }
  async function wake(){
   try{
@@ -242,12 +382,14 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
  }
  function start(){
   audition(false)
+  const {stages,notes}=song,total=notes.length
   score=judge(song)
   count=position=0
   lastCue=''
   lastGrade=-1
   grade.replaceChildren()
-  heading.innerHTML=`<div class="beatTrackName">♫　${track.name}</div><div class="beatScore"><span>${track.title}</span><b>0</b> / ${total}<span class="beatTime"></span></div>
+  heading.innerHTML=`<div class="beatMast beatLogo">AniGym <span>BEAT</span></div>
+   <div class="beatTrackName">♫　${track.name}${flare&&track.hard?' · '+hardLabel:''}</div><div class="beatScore"><span>${workout?pick('第 1 轮','Round 1','第1ラウンド'):track.title}</span><div class="beatTotal"><b>0</b> / ${total}</div><span class="beatTime"></span></div>
    <div class="beatProgress">${stages.map(n=>`<div style="flex:${n}"><i></i></div>`).join('')}</div>`
   bottom.innerHTML=`<div class="beatCue" aria-live="polite"></div><p class="beatHint"></p>
    <div class="beatKeys">
@@ -255,6 +397,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
     ${action('pause',icon('pause',17)+pick('暂停','Pause','一時停止'),'beatPause')}
     ${tapMode?action('rightKey',sides()[1]+' <kbd>D</kbd>'):''}
    </div>`
+  query('.beatPause').setAttribute('aria-label',pick('暂停','Pause','一時停止'))
   resume()
  }
  function resume(){
@@ -267,6 +410,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
  }
  function pause(){
   if(state!=='playing')return
+  position=elapsed(true)
   mode('paused')
   release()
   audio.stop()
@@ -279,18 +423,22 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   release()
   mode('done')
   drawCoach(0,'wink')
+  if(!workout)spatial.frame(fists?'8633':'5481',0,1,false,false,moveTitle(),{lifts:[0,0]})
   grade.replaceChildren()
-  const stats=score.stats
+  const stats=score.stats,total=song.notes.length
   let message
   if(tapMode){
    message=`Perfect ${stats.perfect}　Good ${stats.good}　Miss ${stats.miss}`
   }else{
    const saved=recordActivity({id:'activity-timer',key:nonce(),when:Date.now(),seconds:Math.round(song.end-leadIn),
-    title:rhythmLabel()+' · '+track.challenge.replace(/<\/?em>/g,''),complete:true})
+    title:rhythmLabel()+' · '+challenge(),complete:true})
    message=saved?pick('已记入运动日历','Saved to your calendar','運動カレンダーに記録しました'):pick('浏览器未能保存记录','Could not save workout','記録を保存できませんでした')
   }
-  heading.innerHTML=`<h1>${tapMode?pick('命中','Hits','ヒット')+' <em>'+(total-stats.miss)+'</em> / ${total}':pick('跟练完成！','Workout complete!','お疲れさま！')}</h1>
-   <p>${tapMode?pick('最高连击','Best combo','最大コンボ')+' × '+stats.best:track.title+' × '+total+'　·　'+duration()}</p>`
+  const resultTitle=tapMode
+   ? `${pick('命中','Hits','ヒット')} <em>${total-stats.miss}</em> / ${total}`
+   : pick('跟练完成！','Workout complete!','お疲れさま！')
+  heading.innerHTML=`<h1>${resultTitle}</h1>
+   <p>${tapMode?pick('最高连击','Best combo','最大コンボ')+' × '+stats.best:(workout?moveTitle()+' · '+pick(total+' 拍',total+' beats',total+' 拍'):track.title+' × '+total)+'　·　'+duration()}</p>`
   bottom.innerHTML=`<strong>${message}</strong><div class="beatActions">
    ${action('reset',pick('换个玩法','Options','設定'))}
    ${action('start',icon('play',16)+pick('再来一次','Play again','もう一度'),'primary')}</div>`
@@ -329,18 +477,36 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
     ring.style.opacity=String(Math.min(1,(1-f)*5,1+until/.08))
    }
    el.classList.toggle('isBeat',hit)
-   foot.classList.toggle('lit',hit)
-   if(fists)arms[side===LEFT?0:1](lift)
-   else moveShoe(side===LEFT?0:1,lift)
+   if(!workout){
+    foot.classList.toggle('lit',hit)
+    lifts[side-1]=lift
+    if(fists)arms[side-1](lift)
+    else moveShoe(side-1,lift)
+   }
   }
+  if(workout)exercise(time)
+  else spatial.frame(fists?'8633':'5481',time,1,false,false,moveTitle(),{lifts})
  }
  function cue(time){
+  if(workout){
+   const {badge,label,hint,stage,section}=dance?dance.cue(song,time,tapMode):intervalCue(song,time,tapMode)
+   if(flare&&root.dataset.section!==section)root.dataset.section=section
+   const key=badge+label+hint+stage
+   if(key!==lastCue){
+    lastCue=key
+    query('.beatScore span').textContent=stage
+    query('.beatCue').innerHTML=`<span>${badge}</span>${label}`
+    query('.beatHint').textContent=hint
+   }
+   return
+  }
   const name=time<leadIn?'ready':time>=song.rest&&time<song.notes[50].at?'rest':song.notes[count-1].section
   const next=song.notes[count]
   const soon=next&&next.section!==name&&next.at-time<1.15&&name!=='ready'&&name!=='rest'
   const key=name+(soon?'Soon':'')
   if(key===lastCue)return
   lastCue=key
+  const {stages}=song
   const level=count<=stages[0]?1:count<=stages[0]+stages[1]?2:3
   const badge=name==='fast'||name==='sprint'?'2×':pick('第 '+level+' 关','Stage '+level,'ステージ '+level)
   const label=name==='ready'?pick('准备','Get ready','準備'):labels[name]
@@ -356,6 +522,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
  }
  function updateScore(){
   query('.beatScore b').textContent=count
+  const {stages}=song
   let remaining=count
   query('.beatProgress').querySelectorAll('i').forEach((bar,i)=>{
    bar.style.transform='scaleX('+Math.max(0,Math.min(1,remaining/stages[i]))+')'
@@ -375,7 +542,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   position=elapsed()
   audio.schedule()
   if(tapMode)feedback(score.advance(position))
-  if(position>=song.end)return result()
+  if(position>=(song.clearAt??song.end))return result()
   const previous=count
   while(count<song.notes.length&&song.notes[count].at<=position)count++
   if(previous!==count||!lastCue)updateScore()
@@ -383,7 +550,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   const time=fmt(Math.ceil(song.end-Math.max(position,leadIn)))
   if(clock.textContent!==time)clock.textContent=time
   if(position-lastGrade>.42&&grade.textContent)grade.textContent=''
-  if(!fists&&!reduced&&Math.abs(position-lastBody)>.17)drawCoach(position)
+  if(!workout&&!fists&&!reduced&&!scene.classList.contains('spatial')&&Math.abs(position-lastBody)>.17)drawCoach(position)
   drawLanes(position,count)
   cue(position)
   const number=position<leadIn?String(Math.ceil(leadIn-position)):''
@@ -415,13 +582,31 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
    case 'back':state==='playing'?pause():exit();break
    case 'music':case 'effects':toggle(button.dataset.beat);break
    case 'horizontal':case 'vertical':
-    layout(button.dataset.beat)
+    manualLayout=button.dataset.beat
+    layout(manualLayout)
     put('rhythmLayout',button.dataset.beat)
     break
    case 'listen':audition(!listening);break
    case 'leftKey':case 'rightKey':if(!e.detail)hit(button.dataset.beat==='leftKey'?LEFT:RIGHT);break
+   case 'normal':case 'hard':{
+    const hard=button.dataset.beat==='hard'
+    if(track.hard===hard)break
+    const resume=listening
+    if(resume)audition(false)
+    track.hard=hard
+    const url=new URL(location.href)
+    if(hard){
+     track.part=0
+     url.searchParams.delete('part')
+     url.searchParams.set('level','hard')
+    }else url.searchParams.delete('level')
+    history.replaceState(history.state,'',url)
+    audio.fx('select')
+    preview()
+    if(resume)audition(true)
+    break
+   }
    case 'follow':case 'tap':audio.effectsOn(sfx);audio.fx('select');tapMode=button.dataset.beat==='tap';preview();break
-   case '0.5':case '0.75':case '1':audio.effectsOn(sfx);audio.fx('select');speed=Number(button.dataset.beat);preview();if(listening)audition(true);break
    case 'start':start();break
    case 'pause':pause();break
    case 'resume':resume();break
@@ -439,9 +624,30 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   const side={KeyA:LEFT,ArrowLeft:LEFT,KeyD:RIGHT,ArrowRight:RIGHT}[e.code]
   if(side){e.preventDefault();hit(side)}
  })
- listen(document,'visibilitychange',()=>{if(document.hidden){pause();audition(false)}})
+ listen(document,'visibilitychange',()=>{if(document.hidden){
+  pause()
+  audition(false)
+  if(state==='done')audio.stop()
+ }})
  listen(window,'pagehide',()=>{pause();audition(false)})
  music()
  reset()
- return ()=>{controller.abort();release();audio.close();URL.revokeObjectURL(city)}
+ const play=query('[data-beat=start]'),label=play.innerHTML
+ return {
+  showCity:blob=>city.readAsDataURL(blob),
+  loading(percent){
+   if(state!=='loading'){
+    mode('loading')
+    play.disabled=query('[data-beat=listen]').disabled=true
+   }
+   play.style.setProperty('--loaded',percent)
+   play.textContent=pick('音频加载中','Loading audio','音声を読み込み中')+' '+percent
+  },
+  ready(){
+   mode('ready')
+   play.disabled=query('[data-beat=listen]').disabled=false
+   play.innerHTML=label
+  },
+  dispose(){clearTimeout(notice);spatial.close();controller.abort();release();audio.close();city.abort()}
+ }
 }

@@ -1,4 +1,4 @@
-import {readMale,loadGear,templateFor} from '../../mini/characters.js'
+import {kit3D,templateFor} from '../../mini/characters.js'
 
-export const preferences=()=>readMale()?loadGear(true):null
-export const modelPath=kit=>templateFor(kit).model
+export const preferences=()=>kit3D()
+export const modelPath=kit=>kit==='robin'||kit==='boothill'?'./'+kit+'.glb':kit==='phainon'?'./phainon.glb':kit==='nahida'?'./nahida.glb':templateFor(kit).model

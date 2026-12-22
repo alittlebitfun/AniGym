@@ -85,14 +85,18 @@ try{
  assert.equal(Number(await p.inputValue('[data-bpm]')),60)
  await p.click('[data-double]')
  assert.equal(Number(await p.inputValue('[data-bpm]')),120)
+ const viewerRequests=()=>p.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.endsWith('/lab/viewer.js')).length)
+ assert.equal(await viewerRequests(),0)
  for(const [name,buffer] of [['a.vrm',vrm(1)],['b.vrm',vrm(0)],['c.glb',mixamo]]){
   await p.setInputFiles('[data-model]',{name:'local-test-'+name,mimeType:'application/octet-stream',buffer})
   await p.waitForFunction(name=>document.querySelector('[data-model-status]').textContent.includes(name),name)
+  if(name==='a.vrm')await p.waitForFunction(()=>performance.getEntriesByType('resource').some(x=>x.name.endsWith('/lab/viewer.js')))
   await p.click('[data-play]')
   await p.waitForSelector('.spatial canvas[data-move]')
   assert.equal(await p.inputValue('[data-coach3d]'),'local')
   await p.click('[data-beat=back]')
  }
+ assert.equal(await viewerRequests(),1)
  await p.click('[data-clear]')
  assert.ok(await p.isHidden('[data-clear]'))
  assert.deepEqual(errors,[])

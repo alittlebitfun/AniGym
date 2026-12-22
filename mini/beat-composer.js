@@ -159,6 +159,16 @@ export function mountComposer(app,options,openTrack){
    const result=await importModel(f,{signal})
    if(signal.aborted)return
    avatar=result
+   // Warm up only after a valid local model has been selected. No model
+   // data leaves the editor and the home page stays free of 3D downloads.
+   if(!document.head.querySelector('link[data-beat-viewer]')){
+    const link=document.createElement('link')
+    link.dataset.beatViewer=''
+    link.rel='modulepreload'
+    link.href=new URL('./lab/viewer.js',import.meta.url)
+    link.onerror=()=>link.remove()
+    document.head.append(link)
+   }
    modelStatus.textContent='✓ '+avatar.format+' · '+f.name
    $('[data-clear]').hidden=false
   }catch(error){

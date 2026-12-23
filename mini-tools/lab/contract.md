@@ -14,6 +14,7 @@ Each pose is a plain object. All distances metres, angles radians. +Y up, -Z for
  elbows:[[x,y,z],...], // strongly recommended POLE point toward which to bend from shoulder-wrist line.
  hands:[[x,y,z],...], // optional WORLD DIRECTION vectors for fingertips, default continues forearm. length .16
  palms:[[x,y,z],...], // optional WORLD DIRECTION of palm normal, default inward [-s,0,0].
+ punch:[0,1], // optional left and right straight punch extension from guard to contact (0–1).
  curl:0.2, // finger bend radians 0=open 1=closed or pair
  shoulders:[[0,0,0],[0,0,0]], // optional local XYZ displacement per shoulder, small
  chair:[x,y,z,angleY], // optional xyz seat TOP center, by default faces -Z, W .46, depth .44, backrest at local z+.19 up to y+.45

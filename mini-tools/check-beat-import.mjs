@@ -33,6 +33,17 @@ for(const raw of [vrm(1),vrm(0),mixamo])assert.deepEqual((await importModel(new 
 for(const change of [j=>j.images[0].uri='https://example.invalid/t.png',j=>j.skins=[],j=>j.nodes[bones.head].children=[bones.hips]]){
  await assert.rejects(importModel(new Blob([fixture(change)])),/external|skeleton|hierarchy/)
 }
+// Shared hair strand positions are only counted once. Draw budgets still apply.
+const locks=count=>fixture(j=>{
+ const mesh=j.meshes.at(-1)
+ mesh.primitives=Array(count).fill({...mesh.primitives[0],indices:j.meshes[0].primitives[0].indices})
+})
+assert.equal((await importModel(new Blob([locks(110)]))).template,'female')
+await assert.rejects(importModel(new Blob([locks(1025)])),/complexity/)
+for(const paint of [{baseColorFactor:[1,.2,.3,1]},{baseColorTexture:{index:0}}]){
+ const painted=fixture(j=>Object.assign(j.materials.find(m=>m.name.includes('_Body_')).pbrMetallicRoughness,paint))
+ assert.equal((await importModel(new Blob([painted]))).template,undefined)
+}
 const samples=new Float32Array(44100*60),truth=[]
 for(let i=0;i<120;i++){
  const at=.12+i*.5+.042*Math.sin(i*.09)

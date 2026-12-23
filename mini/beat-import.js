@@ -71,14 +71,60 @@ function humanoid(json){
  for(const s of ['left','right']){
   chains.push(['hips',s+'UpperLeg',s+'LowerLeg',s+'Foot'],['spine',s+'UpperArm',s+'LowerArm',s+'Hand'])
  }
+ function descendant(node,parent){
+  for(let p=parents.get(node);p!=null;p=parents.get(p))if(p===parent)return true
+  return false
+ }
  for(const chain of chains)for(let i=1;i<chain.length;i++){
-  let j=ids[chain[i]]
-  while(j!=null&&j!==ids[chain[i-1]])j=parents.get(j)
-  if(j==null)throw Error('hierarchy')
+  if(!descendant(ids[chain[i]],ids[chain[i-1]]))throw Error('hierarchy')
  }
  const skin=new Set(json.skins?.flatMap(s=>s.joints))
  if(!nodes.some(n=>n.skin!=null&&n.mesh!=null)||required.some(k=>!skin.has(ids[k])))throw Error('skeleton')
+
+ // Fingers are optional. Return VRM 1 names even for VRM 0 thumbs, whose
+ // three segments used to be called proximal, intermediate and distal.
+ const used=new Set(Object.values(ids))
+ const segments=['Proximal','Intermediate','Distal']
+ const thumb=['Metacarpal','Proximal','Distal']
+ for(const side of ['left','right'])for(const finger of ['Thumb','Index','Middle','Ring','Little']){
+  const stem=side+finger,part=finger.toLowerCase()
+  const labels=finger==='Thumb'?thumb:segments
+  const legacy=v0?.some(x=>x.bone===stem+'Metacarpal')?labels:segments
+  const named=names.has(side+part+'intermediate')?segments:labels
+  let parent=ids[side+'Hand']
+  for(const [n,label] of labels.entries()){
+   const key=stem+label,number=part+(n+1)
+   const aliases=[side+part+named[n].toLowerCase(),'jbip'+side[0]+number,side+number,side+'hand'+number]
+   if(finger==='Little')aliases.push(side+'handpinky'+(n+1))
+   const node=v1?.[key]?.node??v0?.find(x=>x.bone===stem+legacy[n])?.node
+    ??aliases.map(a=>names.get(a)).find(i=>i>=0)
+   // A bad or incomplete chain must not drive another finger or reject the body.
+   if(!skin.has(node)||used.has(node)||!descendant(node,parent))break
+   ids[key]=node
+   used.add(node)
+   parent=node
+  }
+ }
  return ids
+}
+
+// prepare.py removes the coach outfit maps and merges the clothes into
+// the body. Only restore that kit on the unpainted AniGym exports. An
+// author's own base colour, vertex colours or material always take priority.
+function coachTemplate(json){
+ const source=/^HairSample_(Female|Male) \/ pixiv VRoid Studio - CC0 1\.0; adapted for (?:AniGym|openGym Mini)$/.exec(json.asset.copyright)
+ if(!source||json.asset.generator||json.extensions?.VRM||json.extensions?.VRMC_vrm)return
+ const prim=json.meshes.flatMap(m=>m.primitives)
+ const names=new Set()
+ for(const p of prim){
+  const m=json.materials?.[p.material]
+  const tag=m?.name?.match(/_(Body|Hair|Shoes)_/)?.[1]
+  if(!tag)continue
+  const base=m.pbrMetallicRoughness
+  if(!base||base.baseColorTexture||base.baseColorFactor?.some(x=>x!==1)||p.attributes.COLOR_0!=null||m.extensions)return
+  names.add(tag)
+ }
+ if(names.size===3)return source[1].toLowerCase()
 }
 
 export async function importModel(file,{signal}={}){
@@ -99,11 +145,19 @@ export async function importModel(file,{signal}={}){
  }
  if(!json.nodes.some(n=>n.skin!=null&&json.skins?.[n.skin]&&json.meshes[n.mesh]?.primitives.some(
   p=>p.attributes.JOINTS_0!=null&&p.attributes.WEIGHTS_0!=null)))throw Error('skeleton')
- let vertices=0,pixels=0
+ // VRoid hair strands and garment panels often share one vertex buffer.
+ // Count unique positions once, but still bound draw calls and rendered elements.
+ const positions=new Set()
+ let vertices=0,pixels=0,draws=0,indices=0
  for(const mesh of json.meshes)for(const p of mesh.primitives){
-  vertices+=json.accessors[p.attributes.POSITION].count
+  const pos=p.attributes.POSITION
+  if(!positions.has(pos)){
+   vertices+=json.accessors[pos].count
+   positions.add(pos)
+  }
+  indices+=json.accessors[p.indices??pos].count
+  if(vertices>500000||++draws>1024||indices>3000000)throw Error('complexity')
  }
- if(vertices>500000)throw Error('complexity')
  for(const image of json.images||[]){
   const v=json.bufferViews[image.bufferView]
   if(!v||v.buffer!==0||!['image/png','image/jpeg'].includes(image.mimeType))throw Error('external')
@@ -121,5 +175,5 @@ export async function importModel(file,{signal}={}){
  }
  const bones=humanoid(json)
  const format=json.extensions?.VRMC_vrm?'VRM 1.0':json.extensions?.VRM?'VRM 0.x':'GLB'
- return {version:1,kind:'humanoid',bytes,bones,format}
+ return {version:1,kind:'humanoid',bytes,bones,format,template:coachTemplate(json)}
 }

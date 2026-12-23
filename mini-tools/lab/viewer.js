@@ -4,7 +4,8 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {iceRig} from './ice.js'
 import {importedRig} from './import-rig.js'
-import {rig} from './rig.js'
+import {rig,trainer} from './rig.js'
+import {resolve3D} from '../../mini/characters.js'
 import {nahidaRig,extraPose} from './nahida.js'
 import {outfit,unis} from './fabric.js'
 import {equipment} from './props.js'
@@ -19,6 +20,7 @@ function mirror(p){
   if(p[key])p[key]=p[key].map(v=>v&&reflect(v)).reverse()
  if(p.shoes)p.shoes=p.shoes.map(swap).reverse()
  if(Array.isArray(p.curl))p.curl=p.curl.slice().reverse()
+ if(p.punch)p.punch=p.punch.slice().reverse()
  for(const key of ['hip','target'])if(p[key])p[key]=reflect(p[key])
  for(const key of ['rot','chest','head','spine'])p[key]=swap(p[key])
  for(const key of ['chair','pillow'])if(p[key])p[key]=[...reflect(p[key]),-(p[key][3]||0)]
@@ -116,9 +118,19 @@ loader.register(parser=>({
   model=glb.scene
   scene.add(model)
   if(imported){
-   // Leave the imported base colours intact and avoid clipping highlights.
-   light.intensity=1.45;rim.intensity=1.1
    eyes=[];act=importedRig(glb,packed.bones)
+   if(packed.template){
+    const style=packed.template==='male'?{}:null
+    const {shoes}=resolve3D(style)
+    outfit(model,style)
+    for(const side of [-1,1]){
+     const foot=model.getObjectByName('J_Bip_'+(side<0?'L':'R')+'_Foot')
+     if(foot)trainer(foot,side,shoes)
+    }
+   }else{
+    // Leave embedded colours intact and avoid clipping highlights.
+    light.intensity=1.45;rim.intensity=1.1
+   }
   }
   else if(custom){eyes=[];act=pmx?iceRig(glb,unis,kit):nahidaRig(glb,unis)}
   else {eyes=outfit(model,kit);act=rig(model,kit)}

@@ -149,7 +149,7 @@ export function rig(root,kit){
 }
 
 // Athletic shoe in foot-bone coordinates. The sole rolls about the toes.
-function trainer(foot,s,shoes){
+export function trainer(foot,s,shoes){
  const violet=new T.MeshStandardMaterial({color:shoes.accent})
  const trim=new T.MeshStandardMaterial({color:shoes.trim})
  const base=new T.MeshStandardMaterial({color:0x32274f})

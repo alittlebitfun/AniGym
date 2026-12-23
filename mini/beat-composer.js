@@ -169,7 +169,11 @@ export function mountComposer(app,options,openTrack){
     link.onerror=()=>link.remove()
     document.head.append(link)
    }
-   modelStatus.textContent='✓ '+avatar.format+' · '+f.name
+   const fingers=Object.keys(avatar.bones).filter(k=>k.endsWith('Distal')).length
+   const notes=['✓ '+avatar.format+' · '+f.name]
+   if(avatar.template)notes.push(pick('已还原教练运动服','Coach outfit restored','コーチのウェアを復元しました'))
+   if(fingers<10)notes.push(pick('手指骨骼不全，出拳时可能无法完全握紧。','Some finger joints are missing. Fists may stay partly open.','指のボーンが不足しているため、拳を握りきれない場合があります。'))
+   modelStatus.textContent=notes.join(' · ')
    $('[data-clear]').hidden=false
   }catch(error){
    if(signal.aborted)return

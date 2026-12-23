@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {solve} from './two-link.js'
+import {importHand} from './import-hand.js'
 
 const V=(...args)=>new T.Vector3(...args),Q=()=>new T.Quaternion()
 const world=o=>o.getWorldPosition(V())
@@ -38,17 +39,37 @@ export function importedRig(glb,ids){
    const [u,v]=solve(l1,l2,world(a),V(...goal),bend,fallback)
    orient(a,Q().setFromUnitVectors(one,u.normalize()).multiply(bind.get(a)))
    orient(b,Q().setFromUnitVectors(two,v.normalize()).multiply(bind.get(b)))
+   return v
   }
  }
  const sides=['left','right'].map((side,i)=>{
   const bone=k=>bones[side+k]
   const s=i?1:-1,thigh=bone('UpperLeg'),upper=bone('UpperArm'),foot=bone('Foot')
   const leg=limb(thigh,bone('LowerLeg'),foot)
-  const arm=limb(upper,bone('LowerArm'),bone('Hand'))
+  const fore=bone('LowerArm'),hand=bone('Hand')
+  const arm=limb(upper,fore,hand),grasp=importHand(bone,s)
+  const span=world(upper).distanceTo(world(fore))+world(fore).distanceTo(world(hand))
   return p=>{
    leg(p.feet[i],p.knees?.[i]?V(...p.knees[i]):world(thigh).add(V(s*.12,0,-1)),V(0,0,-1))
    orient(foot,angles(p.shoes?.[i]).multiply(bind.get(foot)))
-   arm(p.wrists[i],p.elbows?.[i]?V(...p.elbows[i]):world(upper).add(V(s*.2,-.3,.5)),V(0,-1,0))
+   const start=world(upper)
+   let goal=p.wrists[i],elbow=p.elbows?.[i]?V(...p.elbows[i]):start.clone().add(V(s*.2,-.3,.5))
+   let palm=p.palms?.[i]?V(...p.palms[i]):V(-s,0,0)
+   if(p.punch){
+    // Reach from this avatar's shoulder. Guard the opposite cheek and
+    // roll the striking palm down in the last half of the extension.
+    const hit=p.punch[i],turn=T.MathUtils.smoothstep(hit,.27,.97)
+    const width=.075+(p.chair?.19:.075)*hit
+    const reach=.46+(.991-.46)*hit
+    goal=start.clone().addScaledVector(V(-s*width,.105-.075*hit,-1).normalize(),span*reach).toArray()
+    elbow=start.clone().add(V(s*(.23+.35*hit),-1,.04))
+    palm.set(-s*(1-turn),-turn,0)
+   }
+   const axis=arm(goal,elbow,V(0,-1,0))
+   if(grasp){
+    const aim=p.hands?.[i]?V(...p.hands[i]).normalize():axis
+    grasp(axis,aim,palm,p.curl?.[i]??p.curl??.14)
+   }
   }
  })
  function tilt(o,r){

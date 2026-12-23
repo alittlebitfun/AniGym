@@ -322,6 +322,7 @@ function extended(id,f){
   p.target=[0,sitting?.845:1.03,0];p.radius=sitting?.94:1.14;p.width=.73
  }
  if(['8424','3531','8618','8633'].includes(id))p.curl=1.2
+ if(id==='3531'||id==='8424')p.punch=pair(active)
  p.palms=pair(s=>[-s,0,0])
  return swing(p,s=>{
   const r=active(s),roll=Array.isArray(p.rot)?p.rot[2]:0

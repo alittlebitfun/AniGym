@@ -21,9 +21,10 @@ export function mountComposer(app,options,openTrack){
    <div class="bmInfo"><small>12 s – 10 min · ≤ 60 MB</small><button data-demo>${pick('试用《脉冲接力》','Try Pulse Relay','サンプルで試す')}</button></div>
    <div role="status"></div>
    <div class="bmAvatar">
-    <input type="file" accept=".vrm,.glb" hidden data-model>
-    <div class="bmInfo"><strong>${pick('3D 教练','3D coach','3Dコーチ')} <small>${pick('可选','optional','任意')}</small></strong><button data-avatar>＋ ${pick('导入模型','Import model','モデル読込')}</button></div>
-    <p>${pick('支持 40 MB 以内、贴图内嵌的 VRM 或 GLB。请用已绑定人形骨骼的站立 T 姿或 A 姿模型，GLB 骨骼用 Mixamo 或 VRoid 命名。长裙、披风可能穿模。','Choose a VRM or GLB up to 40 MB with embedded textures and an upright, rigged T or A pose. Use Mixamo or VRoid bone names for GLB. Long outfits may clip.','40 MB 以下、テクスチャ内蔵の VRM または GLB を選択。直立 T・A ポーズの人型リグが必要です。GLB は Mixamo・VRoid 骨名に対応。長い衣装は貫通する場合があります。')}</p>
+    <input type="file" accept=".vrm,.glb,.zip,.pmx,.gltf,.bin,.png,.jpg,.jpeg,.bmp,.tga,.fbx" multiple hidden data-model>
+    <input type="file" webkitdirectory multiple hidden data-folder>
+    <div class="bmInfo"><strong>${pick('3D 教练','3D coach','3Dコーチ')} <small>${pick('可选','optional','任意')}</small></strong><button data-pick-folder>${pick('选文件夹','Folder','フォルダ')}</button><button data-avatar>＋ ${pick('导入模型','Import model','モデル読込')}</button></div>
+    <p>${pick('可选 VRM、GLB（≤40 MB），或用 ZIP / 文件夹导入 PMX、glTF 或部分 FBX 7.4 及配套贴图（≤80 MB）。有多个 PMX 时默认选最大的文件。需有人形骨架和蒙皮，支持 PNG、JPEG 主贴图。','Pick a VRM or GLB (≤40 MB), or a ZIP / folder with PMX, glTF or supported FBX 7.4 and textures (≤80 MB). The largest PMX is selected. A skinned humanoid and PNG/JPEG diffuse maps are required.','VRM・GLB（40 MB まで）、または PMX・glTF・一部の FBX 7.4 と対応する画像を含む ZIP・フォルダ（80 MB まで）を選択。最大の PMX を使用。人型リグとスキン、PNG・JPEG の基本色画像が必要です。')}</p>
     <div class="bmInfo"><span data-model-status aria-live="polite"></span><button hidden data-clear>${pick('移除','Remove','解除')}</button></div>
    </div>
    <h2>${pick('跟练方式','Style','スタイル')}</h2>
@@ -149,6 +150,11 @@ export function mountComposer(app,options,openTrack){
   $('[data-clear]').hidden=true
   $('[data-play]').disabled=false
  }
+ function chooseModels(files){
+  const list=Array.from(files).filter(f=>!f.name.startsWith('._')&&/\.(vrm|glb|zip|pmx|gltf|bin|png|jpe?g|bmp|tga|fbx|obj|usdz|pmd|blend)$/i.test(f.name))
+  if(!list.length){clearModel();modelStatus.textContent=pick('未找到模型文件。','No model found.','モデルが見つかりません。');return}
+  loadModel(list.length===1?list[0]:list)
+ }
  async function loadModel(f){
   clearModel()
   loadingModel=new AbortController()
@@ -170,26 +176,53 @@ export function mountComposer(app,options,openTrack){
     document.head.append(link)
    }
    const fingers=Object.keys(avatar.bones).filter(k=>k.endsWith('Distal')).length
-   const notes=['✓ '+avatar.format+' · '+f.name]
+   const primary=Array.isArray(f)?f.filter(x=>/\.(pmx|glb|vrm|gltf|fbx)$/i.test(x.name)).sort((a,b)=>b.size-a.size)[0]:f
+   const notes=['✓ '+avatar.format+' · '+(primary?.name||'')]
+   if(avatar.format==='FBX')notes.push(pick('简化骨架 · 固定表情','Simplified rig · static expression','簡易リグ・表情固定'))
    if(avatar.template)notes.push(pick('已还原教练运动服','Coach outfit restored','コーチのウェアを復元しました'))
    if(fingers<10)notes.push(pick('手指骨骼不全，出拳时可能无法完全握紧。','Some finger joints are missing. Fists may stay partly open.','指のボーンが不足しているため、拳を握りきれない場合があります。'))
    modelStatus.textContent=notes.join(' · ')
    $('[data-clear]').hidden=false
   }catch(error){
    if(signal.aborted)return
-   modelStatus.textContent=error.message==='model-size'?pick('模型超过 40 MB','File exceeds 40 MB','40 MB を超えています'):
-    ['skeleton','hierarchy'].includes(error.message)?pick('缺少完整的人形骨骼，请检查脊柱和四肢绑定。','Check the spine and limb bindings.','背骨と四肢の設定を確認してください。'):
-    pick('读取失败，请使用内嵌 PNG 或 JPEG 贴图的未压缩人形模型。','Use an uncompressed rig with embedded PNG or JPEG textures.','PNG・JPEG 内蔵の非圧縮モデルを選んでください。')
+   const messages={
+    'model-size':['单个模型限 40 MB，ZIP 解压前后及文件夹限 80 MB。','Max 40 MB per model, 80 MB per folder or ZIP before and after extraction.','モデルは 40 MB、フォルダと ZIP は展開前後とも 80 MB までです。'],
+    pmx:['无法读取 PMX，请检查文件是否完整。','Check that the PMX file is complete.','PMX ファイルを確認してください。'],
+    'pmx-texture':['PMX 缺少配套贴图，请选原始 ZIP 或包含模型和贴图的整个文件夹。','Missing PMX textures. Select the original ZIP or folder with the model and textures.','PMX のテクスチャがないため、元の ZIP またはフォルダ全体を選択してください。'],
+    'pmx-image':['请将 PMX 的主贴图转换为 PNG 或 JPEG 并更新引用路径。','Convert PMX diffuse maps to PNG or JPEG and update the texture paths.','PMX の基本色画像を PNG または JPEG に変換してパスを更新してください。'],
+    'fbx-texture':['缺少 FBX 贴图，请选含 textures 的原始 ZIP 或整个文件夹。','Select the original ZIP or folder containing the FBX and its textures.','FBX とテクスチャを含む ZIP またはフォルダ全体を選択してください。'],
+    fbx:['暂不支持此 FBX 的骨架结构，请转换为带蒙皮和内嵌贴图的 GLB。','Merge FBX rigs and export a skinned GLB with embedded textures.','FBX の骨格を統合し、スキンと画像付き GLB に変換してください。'],
+    'empty-model':['文件里没有模型网格，请重新导出可见的角色。','No mesh found. Export the visible character again.','メッシュがありません。キャラクターを表示して再出力してください。'],
+    'skeleton-static':['有网格，未找到绑定到网格的骨骼和权重。请导出带蒙皮的人形模型。','No skinned mesh found. Export a humanoid with joints and skin weights.','スキンがありません。人型の骨とウェイトを含めて出力してください。'],
+    skeleton:['有蒙皮，但无法识别完整的人体关节。请检查骨名，或导出已设置人形映射的 VRM。','Skin found. Check joint names or use a mapped humanoid VRM.','人型ボーンを特定できません。骨名を確認するか、人型設定済みの VRM をお使いください。'],
+    hierarchy:['骨骼层级不连贯，请检查髋部、脊柱和四肢的父子关系。','Check the hip, spine and limb hierarchy.','腰・背骨・四肢の親子関係を確認してください。'],
+    external:['请将 glTF、配套 .bin 和 PNG/JPEG 贴图按原路径打包为 ZIP，或内嵌到 GLB。','ZIP the glTF, .bin and PNG/JPEG textures with original paths or embed them in a GLB.','glTF、.bin と PNG/JPEG を元の構成で ZIP にまとめるか GLB に埋め込んでください。'],
+    compressed:['请关闭几何压缩，贴图用 PNG 或 JPEG。','Disable mesh compression and use PNG or JPEG.','メッシュ圧縮を無効にし PNG または JPEG を使用してください。'],
+    complexity:['模型过于复杂，请减少网格或缩小贴图。','Reduce mesh detail or texture size.','メッシュ数や画像サイズを減らしてください。'],
+    'unsupported-model':['请选择 VRM、GLB 或含 PMX、glTF 和贴图的文件夹或 ZIP。','Choose a VRM, GLB or a folder or ZIP containing PMX or glTF and textures.','VRM・GLB、または PMX・glTF と画像の入った ZIP・フォルダを選択してください。'],
+    'multi-model':['每个 ZIP 请只放一个模型及其配套文件。','Include one model per ZIP.','ZIP にはモデルを 1 つだけ入れてください。'],
+    archive:['ZIP 无法读取，请检查目录结构并使用普通无密码 ZIP。','Check paths and use an unencrypted ZIP.','パスを確認し、暗号化なしの ZIP にしてください。']
+   }
+   modelStatus.textContent=pick(...(messages[error.message]||['无法读取模型，请检查文件是否完整。','Cannot read model. Check file integrity.','モデルを読み込めません。ファイルを確認してください。']))
   }finally{if(!signal.aborted)$('[data-play]').disabled=false}
  }
  $('[data-avatar]').onclick=()=>modelFile.click()
- modelFile.onchange=()=>{if(modelFile.files[0])loadModel(modelFile.files[0]);modelFile.value=''}
+ const folder=$('[data-folder]')
+ $('[data-pick-folder]').onclick=()=>folder.click()
+ for(const input of [folder,modelFile])input.onchange=()=>{if(input.files.length)chooseModels(input.files);input.value=''}
  $('[data-clear]').onclick=clearModel
  $('[data-exit]').onclick=exit
  $('.bmFile').onclick=()=>file.click()
  file.onchange=()=>{if(file.files[0])read(file.files[0]);file.value=''}
  root.ondragover=e=>e.preventDefault()
- root.ondrop=e=>{e.preventDefault();for(const f of e.dataTransfer.files)/\.(vrm|glb)$/i.test(f.name)?loadModel(f):read(f)}
+ root.ondrop=e=>{
+  e.preventDefault()
+  const items=Array.from(e.dataTransfer.files)
+  const audio=f=>f.type.startsWith('audio/')||/\.(mp3|m4a|wav|ogg|flac|aac|opus|webm)$/i.test(f.name)
+  const song=items.find(audio),models=items.filter(f=>!audio(f))
+  if(song)read(song)
+  if(models.length)chooseModels(models)
+ }
  $('[data-demo]').onclick=()=>read()
  for(const key of ['style','level']){
   const choices=root.querySelectorAll('[data-'+key+']')

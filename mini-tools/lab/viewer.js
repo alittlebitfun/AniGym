@@ -3,6 +3,8 @@ import {preferences,modelPath} from './coach.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {iceRig} from './ice.js'
+import {fitPose} from './import-fit.js'
+import {importToon} from './import-toon.js'
 import {importedRig} from './import-rig.js'
 import {rig,trainer} from './rig.js'
 import {resolve3D} from '../../mini/characters.js'
@@ -35,7 +37,8 @@ export function pose(id,t,d,flip=false){
 }
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
 export async function createViewer(canvas,onError,onCamera,kit=preferences(),packed){
- const pmx=kit==='robin'||kit==='boothill'||kit==='phainon',custom=kit==='nahida'||pmx
+ if(packed?.profile)kit=packed.profile
+ const pmx=packed?.profile==='tsaritsa'||kit==='robin'||kit==='boothill'||kit==='phainon',custom=kit==='nahida'||pmx
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,25)
  const events=new AbortController(),signal=events.signal
  let lastFlip,yaw=0,pitch=.12,zoom=1,model,act,eyes,p,id,disposed=false,manual=false,prevWidth,prevHeight
@@ -107,7 +110,8 @@ loader.register(parser=>({
    const y=[2,3120,1377,795,8188,5481,10462].includes(region)?.31:[0,1197,9103,9106,9107,3411,791].includes(region)?.80:1.30
    goal.y+=(y-(p.chair&&p.hip[1]<.7?.35:0)-goal.y)*(1-1/zoom)*1.55
   }
-  cam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(4).add(goal)
+  const distance=act?.fit?Math.max(4,act.fit.top+act.fit.width):4
+  cam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(distance).add(goal)
   cam.lookAt(goal)
   renderer.render(scene,cam)
  }
@@ -117,7 +121,7 @@ loader.register(parser=>({
   const glb=packed?await loader.parseAsync(imported?packed.bytes:packed,''):await loader.loadAsync(new URL(modelPath(kit),import.meta.url).href)
   model=glb.scene
   scene.add(model)
-  if(imported){
+  if(imported&&!packed.profile){
    eyes=[];act=importedRig(glb,packed.bones)
    if(packed.template){
     const style=packed.template==='male'?{}:null
@@ -129,6 +133,7 @@ loader.register(parser=>({
     }
    }else{
     // Leave embedded colours intact and avoid clipping highlights.
+    importToon(glb)
     light.intensity=1.45;rim.intensity=1.1
    }
   }
@@ -152,6 +157,7 @@ loader.register(parser=>({
   if(beat?.interval){
    p.yaw=beat.boxing?.78:.26;p.pitch=.1;p.target=[0,.94,0];p.radius=1.125;p.width=.8
   }
+  if(imported&&!packed.profile&&!packed.template)fitPose(p,act.fit)
   base.visible=!p.mat
   unis.exercise.value=Number(code)
   unis.strength.value=lit?.76+.24*phase:0

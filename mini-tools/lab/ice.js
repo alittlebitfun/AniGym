@@ -5,6 +5,7 @@ import {sampleMotion} from '../../mini/keyframes.js'
 import {solve,frame} from './two-link.js'
 import {phainonHands,phainonCloth,boxingPose,boxingArm,stepPose,stepArm} from './phainon.js'
 
+import {makeIceCloth} from './ice-cloth.js'
 import {iceContacts} from './ice-contacts.js'
 import {packCloth,packBody} from './pack-rig.js'
 import {iceSurface} from './ice-surface.js'
@@ -38,7 +39,7 @@ export function iceRig(glb,unis,kit){
   n.quaternion.copy(n.parent.getWorldQuaternion(Q())).invert().multiply(delta).multiply(rest[i].q).normalize()
  }
  const hip=V(),ctx={nodes,root,rest,set,pos,hip,scale}
- const cloth=pack?packCloth(ctx,kit):phainonCloth(ctx)
+ const cloth=pack?packCloth(ctx,kit):ph?phainonCloth(ctx):makeIceCloth(ctx)
  const pivot=rest[body.legs[0]].p.clone().lerp(rest[body.legs[1]].p,.5).add(V(0,modern?.017:.04,-.0035))
  const surface=iceSurface(ctx,unis,modern,kit)
  const limbs=pair(s=>{

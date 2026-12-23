@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {zipSync} from 'three/addons/libs/fflate.module.js'
 import {readFile} from 'node:fs/promises'
 import {importModel} from '../mini/beat-import.js'
 import {analyse} from '../mini/beat-analysis.js'
@@ -33,6 +34,55 @@ for(const raw of [vrm(1),vrm(0),mixamo])assert.deepEqual((await importModel(new 
 for(const change of [j=>j.images[0].uri='https://example.invalid/t.png',j=>j.skins=[],j=>j.nodes[bones.head].children=[bones.hips]]){
  await assert.rejects(importModel(new Blob([fixture(change)])),/external|skeleton|hierarchy/)
 }
+// Sketchfab indices must not shadow literal names or swap Mixamo's Leg.
+const numbered=fixture(j=>{
+ const labels={UpperArm:'arm',LowerArm:'elbow',Hand:'wrist',UpperLeg:'leg',LowerLeg:'knee',Foot:'ankle'}
+ for(const [key,id] of Object.entries(bones)){
+  const side=key.match(/^(left|right)/)?.[0]||'',part=key.slice(side.length)
+  j.nodes[id].name=(labels[part]?side+' '+labels[part]:key)+'_0'+id
+ }
+})
+assert.deepEqual((await importModel(new Blob([numbered]))).bones,bones)
+for(const [change,reason] of [[j=>j.meshes=[],/empty-model/],[j=>j.skins=[],/skeleton-static/],
+ [j=>j.nodes[bones.head].name='unmapped',/^Error: skeleton$/]]){
+ await assert.rejects(importModel(new Blob([fixture(change)])),reason)
+}
+
+// A local glTF with a percent-encoded texture path, in a nested folder.
+const zipped=entries=>importModel(Object.assign(new Blob([zipSync(entries,{level:0})]),{name:'model.zip'}))
+const end=20+base.readUInt32LE(12),j=JSON.parse(base.subarray(20,end))
+const bin=base.subarray(end+8,end+8+j.buffers[0].byteLength)
+const image=j.images[0],view=j.bufferViews[image.bufferView]
+const offset=view.byteOffset||0
+const pack={'model/scene.bin':bin,'model/textures/map 1.png':bin.subarray(offset,offset+view.byteLength)}
+j.buffers[0].uri='scene.bin'
+delete image.bufferView
+const archive=uri=>{
+ image.uri=uri
+ return zipped({...pack,'model/scene.gltf':Buffer.from(JSON.stringify(j))})
+}
+const merged=await archive('textures/map%201.png')
+assert.deepEqual(merged.bones,bones)
+const bytes=Buffer.from(merged.bytes)
+const embedded=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
+assert.equal(embedded.images[0].uri,undefined)
+assert.equal(embedded.buffers[0].uri,undefined)
+for(const uri of ['../scene.bin','https://example.invalid/test.png','missing.png','%2e%2e/test.png']){
+ await assert.rejects(archive(uri),/external/)
+}
+await assert.rejects(zipped({'../file.glb':base}),/archive/)
+await assert.rejects(zipped({'one.glb':base,'two.glb':base}),/multi-model/)
+await assert.rejects(zipped({'model.fbx':new Uint8Array(1)}),/fbx/)
+
+// Folder input is the same in-memory package as a ZIP. No test avatar files required.
+const folderSample=(path,data)=>Object.assign(new Blob([data]),{name:path.split('/').pop(),webkitRelativePath:'local/'+path})
+assert.deepEqual((await importModel([folderSample('rig.glb',numbered)])).bones,bones)
+await assert.rejects(importModel([folderSample('invalid.pmx',new Uint8Array(24))]),/pmx/)
+await assert.rejects(importModel([folderSample('nested/../rig.glb',base)]),/archive/)
+await assert.rejects(importModel([folderSample('rig.glb',base),folderSample('rig.glb',base)]),/archive/)
+await assert.rejects(importModel([folderSample('rig.fbx',new Uint8Array(4))]),/fbx/)
+await assert.rejects(importModel([{size:81000000}]),/model-size/)
+
 // Shared hair strand positions are only counted once. Draw budgets still apply.
 const locks=count=>fixture(j=>{
  const mesh=j.meshes.at(-1)
@@ -98,7 +148,7 @@ try{
  assert.equal(Number(await p.inputValue('[data-bpm]')),120)
  const viewerRequests=()=>p.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.endsWith('/lab/viewer.js')).length)
  assert.equal(await viewerRequests(),0)
- for(const [name,buffer] of [['a.vrm',vrm(1)],['b.vrm',vrm(0)],['c.glb',mixamo]]){
+ for(const [name,buffer] of [['a.vrm',vrm(1)],['b.vrm',vrm(0)],['c.glb',mixamo],['d.zip',Buffer.from(zipSync({'rig.glb':numbered},{level:1}))]]){
   await p.setInputFiles('[data-model]',{name:'local-test-'+name,mimeType:'application/octet-stream',buffer})
   await p.waitForFunction(name=>document.querySelector('[data-model-status]').textContent.includes(name),name)
   if(name==='a.vrm')await p.waitForFunction(()=>performance.getEntriesByType('resource').some(x=>x.name.endsWith('/lab/viewer.js')))

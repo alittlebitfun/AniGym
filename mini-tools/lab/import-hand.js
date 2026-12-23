@@ -39,7 +39,15 @@ export function importHand(bone,s){
    const target=forward.clone().multiplyScalar(x).addScaledVector(normal,y).addScaledVector(across,z).normalize()
    const swing=Q().setFromUnitVectors(from.normalize(),target.applyQuaternion(delta.clone().invert()))
    const closed=rot(o.parent).invert().multiply(swing).multiply(rot(o)).normalize()
-   poses.push({o,open:o.quaternion.clone(),closed,thumb:i===4})
+   const open=o.quaternion.clone()
+   // Some GLB bind poses start with half-curled fingers. Keep the natural
+   // lateral fan but limit resting flexion when opening a hand after a hit.
+   if(i<4&&j===0&&tip&&from.dot(normal)>.15){
+    const straight=from.clone().addScaledVector(normal,.12-from.dot(normal)).normalize()
+    const relax=Q().setFromUnitVectors(from,straight)
+    open.copy(rot(o.parent).invert().multiply(relax).multiply(rot(o))).normalize()
+   }
+   poses.push({o,open,closed,thumb:i===4})
    delta.multiply(swing)
   }
  }

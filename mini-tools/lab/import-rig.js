@@ -1,5 +1,11 @@
 import * as T from 'three'
 import {solve} from './two-link.js'
+import {importFit} from './import-fit.js'
+import {importConstraints} from './import-constraints.js'
+import {importSkirt} from './import-skirt.js'
+import {importSleeve} from './import-sleeve.js'
+import {importHair} from './import-hair.js'
+import {importHem} from './import-hem.js'
 import {importHand} from './import-hand.js'
 
 const V=(...args)=>new T.Vector3(...args),Q=()=>new T.Quaternion()
@@ -28,6 +34,13 @@ export function importedRig(glb,ids){
  root.rotateY(Math.atan2(across.z,across.x))
  root.scale.multiplyScalar(.803/legLength)
  root.updateMatrixWorld(true)
+ const fit=importFit(root,bones)
+ const {broad,footOffset}=fit
+ const constrain=importConstraints(glb,nodes,bones)
+ const skirt=importSkirt(glb,bones)
+ const hair=importHair(glb,nodes,bones)
+ const hem=importHem(glb,bones)
+ importSleeve(glb,bones)
  const bind=new Map(Object.values(bones).map(o=>[o,rotation(o)]))
  const rest=new Map(Object.values(bones).map(o=>[o,o.quaternion.clone()]))
  const limb=(a,b,c)=>{
@@ -50,7 +63,10 @@ export function importedRig(glb,ids){
   const arm=limb(upper,fore,hand),grasp=importHand(bone,s)
   const span=world(upper).distanceTo(world(fore))+world(fore).distanceTo(world(hand))
   return p=>{
-   leg(p.feet[i],p.knees?.[i]?V(...p.knees[i]):world(thigh).add(V(s*.12,0,-1)),V(0,0,-1))
+   const footGoal=V(...p.feet[i]),pole=p.knees?.[i]?V(...p.knees[i]):world(thigh).add(V(s*.12,0,-1))
+   footGoal.x+=s*footOffset
+   pole.x+=s*footOffset
+   leg(footGoal.toArray(),pole,V(0,0,-1))
    orient(foot,angles(p.shoes?.[i]).multiply(bind.get(foot)))
    const start=world(upper)
    let goal=p.wrists[i],elbow=p.elbows?.[i]?V(...p.elbows[i]):start.clone().add(V(s*.2,-.3,.5))
@@ -64,6 +80,21 @@ export function importedRig(glb,ids){
     goal=start.clone().addScaledVector(V(-s*width,.105-.075*hit,-1).normalize(),span*reach).toArray()
     elbow=start.clone().add(V(s*(.23+.35*hit),-1,.04))
     palm.set(-s*(1-turn),-turn,0)
+    if(broad){
+     // Bring the guard outside an oversized chin and punch below its rim.
+     const direction=V(s*(.46-.14*hit),-.72+.43*hit,-1).normalize()
+     const target=start.clone().addScaledVector(direction,span*(.69+.30*hit))
+     goal=V(...goal).lerp(target,broad).toArray()
+    }
+   }else if(broad){
+    // Retarget the shoulder-relative arc, instead of reaching through a
+    // wide torso toward the narrow reference coach's absolute wrists.
+    const from=V(...p.hip).add(V(s*.109,.363,0))
+    const delta=V(...goal).sub(from).multiplyScalar(span/.433)
+    delta.x=s*Math.max(.12*span,1.12*s*delta.x)
+    delta.y=Math.min(delta.y,.08*span)
+    goal=V(...goal).lerp(start.clone().add(delta),broad).toArray()
+    elbow.lerp(start.clone().add(V(s*.35,-.75,.23)),broad)
    }
    const axis=arm(goal,elbow,V(0,-1,0))
    if(grasp){
@@ -78,10 +109,16 @@ export function importedRig(glb,ids){
   const local=parent.clone().invert().multiply(angles(r)).multiply(parent)
   o.quaternion.copy(local.multiply(rest.get(o)))
  }
- return p=>{
+ function show(p){
   hips.position.copy(hips.parent.worldToLocal(V(...p.hip)))
   orient(hips,angles(p.rot).multiply(bind.get(hips)))
   tilt(spine,p.spine);tilt(chest,p.chest);tilt(head,p.head)
   for(const show of sides)show(p)
+  constrain?.()
+  skirt?.(p)
+  hem?.()
+  hair?.()
  }
+ show.fit=fit
+ return show
 }

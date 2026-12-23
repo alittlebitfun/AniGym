@@ -8,6 +8,7 @@ AniGym 参考 [DuarteSantos8/openGym v1.4.7 的动作目录](https://github.com/
 
 ## 3D 渲染与模型
 
+- BEAT 在本地解压模型 ZIP 时按需加载 Three.js 随附的 fflate 0.8.2，保留 [MIT 许可证](mini/lab/FFLATE-LICENSE.txt)。
 - Three.js 0.174.0 和 GLTFLoader 随浏览器包分发，保留 [MIT 许可证](mini/lab/THREE-LICENSE.txt)。
 - 两个模型基于 pixiv 的 VRoid Studio β 版 HairSample 样例改制。参见 [VRoid 官方 CC0 清单](https://vroid.pixiv.help/hc/en-us/articles/4402614652569)。
 - 原始文件来自 [HairSample_Female.vrm](https://github.com/madjin/vrm-samples/blob/master/vroid/beta/HairSample_Female.vrm) 和 [HairSample_Male.vrm](https://github.com/madjin/vrm-samples/blob/master/vroid/beta/HairSample_Male.vrm)。

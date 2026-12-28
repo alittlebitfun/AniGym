@@ -83,6 +83,8 @@ export function labCard(icon){
  return `<section class="labPair" aria-label="${labName()}">
   <h3 class="labName">${labName()} <b>NEW</b></h3>
   <button class="labCreate" data-op="rhythm" data-track="auto">${icon('music',20)} ${pick('用自己的音乐编排跟练','Create with your music','自分の曲で作成')} <span>${pick('本地识别节拍','Local beat detection','端末で拍を検出')} →</span></button>
+  <button class="labPulse" data-op="rhythm" data-track="quad"><strong>${pick('四档律动','Four lanes','4レーン')}</strong><span>${pick('踏步 · 出拳 · 微蹲 · 最长 27 分钟','Step · Punch · Duck · Up to 27 min','ステップ・パンチ・回避・最長27分')} ↗</span></button>
+  <button class="labPulse labLift" data-op="rhythm" data-track="lift"><strong>${pick('提肛音游','Pelvic floor rhythm','骨盤底リズム')}</strong><span>${pick('坐姿 · 轻提放松 · 1 分钟','Seated · 1 minute','座位・1分')} ↗</span></button>
   ${tracks.map(track=>`<button class="courseLab" data-op="rhythm" data-track="${track.id}">
    <span class="labCopy">
     <span class="labName">${track.robin?pick('知更鸟 · 晴歌','Robin · Sunny Song','ロビン・晴歌')+'　0'+(Number(track.number)-4)+'<small class="robinPack">　+ 3D '+packSize('robin')+'</small>':track.id==='remix'?pick('实验 · 自选动作','LAB · Free pick','実験 · 動作を選ぶ'):'TRACK '+track.number+'　'+rhythmLabel()}</span>
@@ -113,7 +115,13 @@ async function optional(read){
  finally{clearTimeout(timer)}
 }
 const storage=()=>optional(()=>caches.open(cacheName))
+function showLabNotes(root,trackId){
+ // Cosmetic only. On a flaky connection keep the built-in artwork and let
+ // downloads, retry controls and the cache check proceed independently.
+ import('./beat-note-picker.js').then(({paintLabNotes})=>paintLabNotes(root,trackId)).catch(()=>{})
+}
 export async function updateLabStatus(pair,icon){
+ showLabNotes(pair)
  if(pair.querySelector('.robinPack'))installed('robin').then(saved=>{if(saved)pair.querySelectorAll('.robinPack').forEach(el=>el.remove())})
  const cache=await storage()
  const keys=cache&&await optional(()=>cache.keys())
@@ -221,11 +229,29 @@ function loadStyles(){
 }
 
 export function enterLab(app,options){
+ if(['quad','lift'].includes(options.trackId)){
+  let closed=false,player
+  app.innerHTML=`<main class="labLoader"><strong>AniGym BEAT</strong><button data-cancel>${pick('返回','Back','戻る')}</button></main>`
+  app.querySelector('[data-cancel]').onclick=options.exit
+  const style=document.createElement('link')
+  style.rel='stylesheet'
+  style.href=new URL('./beat-pulse.css',import.meta.url)
+  const ready=new Promise((ok,fail)=>{style.onload=ok;style.onerror=fail})
+  document.head.append(style)
+  Promise.all([import('./beat-pulse.js'),ready]).then(([mod])=>{
+   if(!closed)player=mod.mountPulse(app,options)
+  }).catch(error=>{
+   console.warn('Pulse stage',error)
+   if(!closed&&app.querySelector('.labLoader strong'))app.querySelector('.labLoader strong').textContent=pick('加载失败，请刷新重试','Reload to retry','再読み込みしてください')
+  })
+  return ()=>{closed=true;player?.dispose();style.remove()}
+ }
  const track={...(tracks.find(t=>t.id===options.trackId)||tracks.find(t=>t.id==='skyline'))}
  if(options.trackId==='auto'){
   let closed=false,dispose
   app.innerHTML=`<main class="labLoader">${labArt()}<strong>AniGym BEAT</strong><button data-cancel>${pick('返回','Back','戻る')}</button></main>`
   app.querySelector('[data-cancel]').onclick=options.exit
+  showLabNotes(app.querySelector('.labLoader'),'auto')
   Promise.all([import('./beat-composer.js'),loadStyles()]).then(([{mountComposer}])=>{
    if(!closed)dispose=mountComposer(app,options,openTrack)
   }).catch(error=>{
@@ -250,6 +276,7 @@ function openTrack(app,options,track){
   <button data-retry hidden>${pick('重试','Retry','再試行')}</button></div>
  </main>`
  const loader=app.querySelector('.labLoader'),progress=loader.querySelector('progress')
+ showLabNotes(loader,track.id)
  const percent=app.querySelector('[role=status] span')
  const retry=app.querySelector('[data-retry]')
  app.querySelector('[data-cancel]').onclick=options.exit

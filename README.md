@@ -10,6 +10,16 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 [在线跟练](https://aibitfun.com/anigym) · [3D 动作室](https://gym.aibitfun.com/mini/lab/) · [3D 模型格式](#3d-模型格式) · [本地运行](#本地运行) · [开发指南](#开发指南) · [与 openGym 的关系](#与-opengym-的关系)
 
+## 先玩一分钟
+
+[四档律动体验](https://gym.aibitfun.com/mini/?view=rhythm&track=quad&utm_source=github) · [9 分钟](https://gym.aibitfun.com/mini/?view=rhythm&track=quad&level=9&utm_source=github) · [18 分钟](https://gym.aibitfun.com/mini/?view=rhythm&track=quad&level=18&utm_source=github) · [27 分钟](https://gym.aibitfun.com/mini/?view=rhythm&track=quad&level=27&utm_source=github) · [提肛音游](https://gym.aibitfun.com/mini/?view=rhythm&track=lift&utm_source=github) · [用自己的音乐跟练](https://gym.aibitfun.com/mini/?view=rhythm&track=auto&utm_source=github)
+
+- **四档律动**　先看脚印，碰到白线时往旁边点一步。跟上节奏后，再加高低拳和微蹲。想挑战手速就切到「打拍」，用 D、F、J、K 或触屏玩。
+- **提肛音游**　坐姿跟练 60 秒，9 次轻提提示，中间留出放松时间。切到「打拍」后只用手指玩，蓝条按住，黄圈轻点。两种玩法都不用摄像头，跟练记时长，打拍只看按键或触屏。
+- **自定义 BEAT**　拖入一首歌，或点「试用《脉冲接力》」。浏览器自动找拍点、排动作。同一首歌可以试试坐姿轻练、全身律动和节奏拳击。音乐和模型都在本机处理，退出编辑器后需重新选择。
+
+双轨音游里可以分别给左右音符换图。在「音符外观」里选 PNG、WebP 或 JPG，每张最多 5 MB，图片保存在当前浏览器。
+
 ![首页展示今日推荐和不同器械、强度的课程](docs/home.png)
 
 ## 从今天想练的一组开始
@@ -35,7 +45,7 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 **我们的愿景是让每个人都能和自己喜欢的角色一起运动。** 公开仓库内置两位教练，2D 模式可以混搭发型、上衣、下装和鞋子，完成训练还能解锁饰品和拍立得。
 
-开发者可以按[角色模板](mini-tools/characters.md)适配原创或已获授权的角色。[自定义 BEAT](https://gym.aibitfun.com/mini/?view=rhythm&track=auto) 支持导入本机音乐和带人形骨骼的 VRM 或 GLB，详见[导入接口与测试](docs/beat-auto.md)。在首页齿轮里切换语言，界面和配音会一起切到中文、英文或日文。
+开发者可以按[角色模板](mini-tools/characters.md)适配原创或已获授权的角色。在[自定义 BEAT](https://gym.aibitfun.com/mini/?view=rhythm&track=auto&utm_source=github)的「3D 教练」里，选一个带骨骼和蒙皮的模型，或直接导入含贴图的 ZIP。
 
 想知道我们为什么做这个？可以看看[从《健身环大冒险》到两分钟打怪课](https://gym.aibitfun.com/mini/blog/zh/anime-fitness-games/)。想给教练换造型，先看[2D 换装能改到哪一步](https://gym.aibitfun.com/mini/blog/zh/avatar-customization/)，再看[同一个动作在 2D 和 3D 里怎么演示](https://gym.aibitfun.com/mini/blog/zh/2d-vs-3d-fitness/)。
 
@@ -45,11 +55,11 @@ AniGym 是一款免费开源的二次元健身应用。给两位动漫教练换�
 
 | 手里的文件 | 接入前要做什么 |
 | --- | --- |
-| 已绑定的 `.glb` | 检查骨骼和蒙皮，核对关节层级、初始姿势、身体比例及材质。 |
-| 静态 `.glb` 或 `.obj` | 先给角色绑骨，再设置蒙皮权重，让手臂、腿和衣物随关节运动。只转换格式不会补齐绑定。 |
-| `.gltf` + `.bin` + 贴图 | 保留整套文件，打包为内嵌贴图的 GLB，检查骨骼和权重是否保留。 |
-| `.vrm` | 可直接导入带人形映射的 VRM 0.x 或 1.0。 |
-| `.fbx`、`.pmx`、`.usdz` | 保留原文件和贴图，先检查绑定，再转换为 GLB 并适配。仓库的[转换脚本](mini-tools/lab/prepare.py)只处理[两个指定的 VRM 样例](NOTICE.md#3d-渲染与模型)。 |
+| 已绑定的 `.glb` 或 `.vrm` | 可直接选文件，最多 40 MB。支持兼容的 Mixamo、VRoid 骨架和带人形映射的 VRM 0.x、1.0。 |
+| `.gltf`、`.pmx` 或部分 `.fbx` | 保留贴图目录，选择整个文件夹或 ZIP。glTF 限一个 `.bin`，PMX 2.0/2.1 读取基础骨架、蒙皮和主贴图，FBX 仅实验支持部分 7.4 二进制模型。 |
+| 静态模型、`.obj`、`.usdz` 或其他 FBX | 检查人形骨骼和蒙皮权重，缺失时先补齐，再导出带内嵌贴图的 GLB。 |
+
+文件夹和 ZIP 最多 512 项，解压后合计不超过 80 MB，转换后的 GLB 不超过 40 MB。详见[模型导入和兼容性说明](docs/beat-auto.md)。
 
 **下载前看什么？** 找标有 **Rigged**（已绑骨）和 **Skinned**（已蒙皮）的版本。比如，仓库里的[女教练](mini/lab/coach.glb)和[男教练](mini/lab/coach-male.glb)都没有预录动画，但都能跟练。发布前请确认作者允许修改和公开分发模型。
 
@@ -67,7 +77,9 @@ AniGym（次元健身房）是受 [DuarteSantos8/openGym](https://github.com/Dua
 
 ## 本地运行
 
-需要 Python 3.10+ 和现代浏览器。仓库包含预构建的前端、模型和语音包，启动时无需安装第三方 Python 包或运行 Node.js。
+需要 Python 3.10+ 和现代浏览器。仓库提供预构建的前端和语音包，启动时无需安装第三方 Python 包或运行 Node.js。
+
+仓库内置两位基础教练、原创练习曲和自定义 BEAT。官网另有独立曲包和角色包，这些资源不随源码分发。
 
 ```sh
 git clone https://github.com/alittlebitfun/AniGym.git
@@ -95,6 +107,18 @@ MINI_ORIGIN=https://fitness.example.org MINI_DB=/var/lib/mini/counters.sqlite py
 
 将示例域名改为实际站点源地址（不含末尾斜杠），提前创建可写的数据目录。服务默认监听 `127.0.0.1:8080`。代理应覆盖 `X-Mini-Client` 为真实客户端地址，供限流使用。仅部署静态目录时可以跟练，收藏与共享计数需要计数服务。发布修改版时，请将首页的源代码链接指向对应版本。
 
+### 音游统计
+
+首页齿轮里的「音游匿名统计」默认开启，可以随时关闭。浏览器发出 GPC 或 Do Not Track 信号时，统计自动关闭。开局和结算时，浏览器会向本站发送随机浏览器编号、随机局号、曲目标识、来源平台、开局时间和事件类型。自选音乐统一记作「自定义 BEAT」，不发送文件、文件名或分数。
+
+自部署时，`beat.sqlite` 默认和 `MINI_DB` 在同一目录，可用 `MINI_BEAT_DB` 另设路径。服务保存编号摘要，写入时清理 120 天窗口以外的记录。两个数据库都应放在公开目录外。要看最近 90 天按北京时间、曲目和来源汇总的开局、完成、复玩和回访数据，在服务器上运行下面的命令，将路径换成实际数据库位置。
+
+```sh
+python3 community/beat_metrics.py report /var/lib/mini/beat.sqlite
+```
+
+人数按浏览器去重，同一个人换设备可能重复计数。同一浏览器也可能玩多首歌，各曲目的玩家数不能直接相加。
+
 ## 开发指南
 
 | 想修改的内容 | 入口 |
@@ -103,7 +127,8 @@ MINI_ORIGIN=https://fitness.example.org MINI_DB=/var/lib/mini/counters.sqlite py
 | 课程与自定义编排 | `mini/courses.js`、`mini/custom.js`、`mini/composer.js` |
 | 角色与 3D 动画 | [角色模板](mini-tools/characters.md) 和 `mini-tools/lab/` |
 | 台词和音频区间 | `mini/lines.js`、`mini/clips.js`、`mini/male-clips.js` 和[英日语音制作说明](mini-tools/voice/README.md) |
-| 预设课统计 | `community/server.py` 和 `community/courses.json` |
+| [两种玩法与判定说明](docs/beat-pulse.md) | `mini/beat-pulse.js`、`mini/beat-pulse-chart.js` |
+| 音游与预设课统计 | `community/beat_metrics.py`、`community/server.py` 和 `community/courses.json` |
 
 使用 Node.js 22 和 npm。修改 3D 源码后重新构建，再提交 `mini/lab/` 的对应产物。
 
@@ -111,11 +136,14 @@ MINI_ORIGIN=https://fitness.example.org MINI_DB=/var/lib/mini/counters.sqlite py
 npm ci
 npm run build
 npm test
+npm run test:stats
 ```
+
+要复测两种玩法和双轨换图，先运行 `npx playwright install chromium`，启动 `python3 dev.py` 后，在另一个终端运行 `npm run test:beat-browser`。浏览器测试拦截统计请求，长课用加速时钟检查结算。
 
 跟练、倍速、计时器、专题和休息间隔可以用 `npm run test:training` 在独立的 Edge 测试窗口验证。先启动本地预览服务，默认端口为 8737。也可以用 `BROWSER_CHANNEL=chrome npm run test:training` 切换到 Chrome。
 
-完整浏览器回归测试使用本机 Google Chrome。测试会操作本机测试数据库中的收藏和练习次数。先关闭已有预览服务，在独立终端中运行 `MINI_DB=test.sqlite python3 dev.py`，再运行 `npm run test:browser`。
+完整浏览器回归测试使用本机 Google Chrome。测试会操作本机测试数据库中的收藏和练习次数。先关闭已有预览服务，在独立终端中运行 `MINI_DB=test.sqlite MINI_BEAT_DB=test-beat.sqlite python3 dev.py`，再运行 `npm run test:browser`。
 
 ### 三语指南和搜索入口
 

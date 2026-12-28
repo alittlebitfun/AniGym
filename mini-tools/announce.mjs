@@ -12,7 +12,7 @@ const item=JSON.parse(readFileSync(source,'utf8'))
 const localised=values=>{
  assert.ok(Array.isArray(values)&&values.length===3&&values.every(v=>typeof v==='string'&&v.trim()),'Supply Chinese, English and Japanese copy')
 }
-const destination=id=>assert.ok(['auto','skyline','fireline','hiit','remix','flare','flare-hard','robin-cosmos','robin-heart','robin-hope','robin-wind','backup','packs'].includes(id),'Unknown destination')
+const destination=id=>assert.ok(['auto','quad','lift','skyline','fireline','hiit','remix','flare','flare-hard','robin-cosmos','robin-heart','robin-hope','robin-wind','backup','packs'].includes(id),'Unknown destination')
 assert.match(item.id,/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/)
 assert.ok(!releases.some(r=>r.id===item.id),'A release with this id already exists')
 assert.ok(item.id.slice(0,10)>=releases[0].id.slice(0,10),'Use the date of this release')

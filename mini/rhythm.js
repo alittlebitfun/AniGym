@@ -7,7 +7,9 @@ import {pick,t} from './i18n.js'
 import {nonce} from './overview.js'
 import {body} from './body.js'
 import {pose} from './poses.js'
-import {comet,rhythmLabel} from './course-lab.js'
+import {rhythmLabel} from './course-lab.js'
+import {bindNotePicker} from './beat-note-picker.js'
+import {beginBeat} from './beat-stats.js'
 import {gear,beatDisplay} from './gear.js'
 import {raisedShoe} from './rhythm-shoes.js'
 import {chart,judge,motionAt,leadIn,travel,LEFT,RIGHT} from './rhythm-chart.js'
@@ -60,7 +62,7 @@ function lane(side,fists){
  const hand=left?pick('左手','Left hand','左手'):pick('右手','Right hand','右手')
  const label=left?pick('左','L','左'):pick('右','R','右')
  return `<div class="beatLane" data-lane="${side}">
-  <div class="beatRail"><div class="beatFall">${('<i>'+comet(left)+'</i>').repeat(8)}</div></div>
+  <div class="beatRail"><div class="beatFall">${'<i></i>'.repeat(8)}</div></div>
   <div class="approach" aria-hidden="true"></div>
   <button class="beatPad" aria-label="${fists?hand:left?pick('左脚','Left','左足'):pick('右脚','Right','右足')}" aria-keyshortcuts="${left?'A ArrowLeft':'D ArrowRight'}">${label}</button>
  </div>`
@@ -107,6 +109,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   <div class="beatTop">
    <button data-beat="back" aria-label="${pick('返回','Back','戻る')}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <div class="beatLogo">AniGym <span>BEAT</span></div>
+   <button data-beat="skins" aria-haspopup="dialog" aria-label="${pick('音符外观','Note style','ノーツの見た目')}"><span class="notePair"></span>${pick('音符','Notes','ノーツ')}</button>
    ${toolbar()}
    <div class="beatLayout" role="group" aria-label="${pick('音轨方向','Lane direction','レーンの向き')}">
     ${action('horizontal',pick('横轨','Across','横'))}${action('vertical',pick('竖轨','Sides','縦'))}
@@ -145,6 +148,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   <div class="beatBottom"></div>
  </main>`
  const root=query('.rhythm'),heading=query('.beatHeading'),bottom=query('.beatBottom')
+ const openNotes=bindNotePicker(root)
  function layout(value){
   root.dataset.layout=value
   for(const b of root.querySelectorAll('.beatLayout button')){
@@ -292,6 +296,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   if(setting==='effects'&&sfx)audio.fx('combo')
  }
  function reset(){
+  finishStats=undefined
   cancelAnimationFrame(frame)
   audio.stop()
   mode('ready')
@@ -380,6 +385,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   lock?.release()
   lock=null
  }
+ let finishStats
  function start(){
   audition(false)
   const {stages,notes}=song,total=notes.length
@@ -398,6 +404,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
     ${tapMode?action('rightKey',sides()[1]+' <kbd>D</kbd>'):''}
    </div>`
   query('.beatPause').setAttribute('aria-label',pick('暂停','Pause','一時停止'))
+  finishStats=beginBeat(track.auto?'auto':flare&&track.part?'flare-'+track.part:track.id)
   resume()
  }
  function resume(){
@@ -422,6 +429,8 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
  function result(){
   release()
   mode('done')
+  finishStats?.()
+  finishStats=undefined
   drawCoach(0,'wink')
   if(!workout)spatial.frame(fists?'8633':'5481',0,1,false,false,moveTitle(),{lifts:[0,0]})
   grade.replaceChildren()
@@ -587,6 +596,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
     put('rhythmLayout',button.dataset.beat)
     break
    case 'listen':audition(!listening);break
+   case 'skins':audition(false);openNotes();break
    case 'leftKey':case 'rightKey':if(!e.detail)hit(button.dataset.beat==='leftKey'?LEFT:RIGHT);break
    case 'normal':case 'hard':{
     const hard=button.dataset.beat==='hard'
@@ -614,7 +624,7 @@ export function mountRhythm(app,{icon,fmt,sound,accessory,recordActivity,exit,as
   }
  })
  listen(window,'keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return
+  if(root.querySelector('.noteDialog[open]')||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return
   if(e.code==='Escape'){state==='playing'?pause():state==='paused'?resume():exit();return}
   if(e.code==='Space'&&['playing','paused'].includes(state)&&e.target===document.body){
    e.preventDefault()

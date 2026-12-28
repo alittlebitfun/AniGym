@@ -1,4 +1,8 @@
 """Anonymous AniGym course counters. No dependency on the OpenGym accounts DB."""
+if __package__:
+    from . import beat_metrics
+else:
+    import beat_metrics
 import hashlib
 import json
 import os
@@ -14,10 +18,12 @@ COURSES = json.loads(Path(__file__).with_name("courses.json").read_text())
 DB = os.getenv("MINI_DB", "counters.sqlite")
 ORIGIN = os.getenv("MINI_ORIGIN", "http://127.0.0.1:8737")
 PATH = "/mini/api/courses"
+BEAT_DB = os.getenv("MINI_BEAT_DB",str(Path(DB).with_name("beat.sqlite")))
 lock = threading.Lock()
 buckets = {}
 
 def initialize():
+    beat_metrics.initialize(BEAT_DB)
     with closing(sqlite3.connect(DB)) as db:
         db.executescript("""
           PRAGMA journal_mode=WAL;
@@ -89,6 +95,9 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if not 1<=length<=256:return self.reply(413)
             item=json.loads(self.rfile.read(length))
+            if isinstance(item,dict) and item.get('action') in ('beat_start','beat_finish'):
+                beat_metrics.record(BEAT_DB,item)
+                return self.reply(200,{'ok':True})
             if not isinstance(item,dict) or set(item)!={'course','action','key'}:return self.reply(400)
             c,action,key=item['course'],item['action'],item['key']
             if c not in COURSES or action not in ('favorite','unfavorite','practice') or not re.fullmatch('[a-f0-9]{32}',key):

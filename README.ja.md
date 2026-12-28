@@ -8,6 +8,16 @@ AniGym（次元健身房）は、ブラウザで使える無料のオープン�
 
 [23のメニュー](https://gym.aibitfun.com/mini/guide/ja/#workouts) · [100種目の図解](https://gym.aibitfun.com/mini/guide/ja/#moves) · [トレーニングを開く](https://aibitfun.com/anigym?lang=ja) · [3Dスタジオ](https://gym.aibitfun.com/mini/lab/) · [3Dモデルの形式](#3dモデルの形式)
 
+## まずは1分、リズムに乗ってみよう
+
+[4レーン体験版](https://gym.aibitfun.com/mini/ja/?view=rhythm&track=quad&utm_source=github) · [9分](https://gym.aibitfun.com/mini/ja/?view=rhythm&track=quad&level=9&utm_source=github) · [18分](https://gym.aibitfun.com/mini/ja/?view=rhythm&track=quad&level=18&utm_source=github) · [27分](https://gym.aibitfun.com/mini/ja/?view=rhythm&track=quad&level=27&utm_source=github) · [骨盤底リズム](https://gym.aibitfun.com/mini/ja/?view=rhythm&track=lift&utm_source=github) · [自分の曲でトレーニング](https://gym.aibitfun.com/mini/ja/?view=rhythm&track=auto&utm_source=github)
+
+- **4レーン**　足跡が白線に来たら、横に一歩。慣れたら上下のパンチや軽いひざ曲げを加えます。「タップ」に切り替えると、D・F・J・K キーか画面のボタンで遊べます。
+- **骨盤底リズム**　「まねる」では、座ったまま60秒間に9回、軽く締めてゆるめる合図が出ます。「タップ」は指だけで遊ぶゲームです。青いバーは長押し、黄色い輪はタップ。カメラは使いません。「まねる」は運動時間を記録し、「タップ」はキーや画面を押したタイミングを採点します。
+- **カスタム BEAT**　手元の曲をドラッグするか、「サンプルで試す」を選ぶと、ブラウザが拍を検出して動きを組み立てます。同じ曲で座ったままの運動、全身運動、ボクシングを試せます。曲と3Dモデルは端末内で処理され、エディターを開き直すと再選択が必要です。
+
+2レーンの音ゲーでは「ノーツの見た目」から左右の画像を別々に設定できます。PNG・WebP・JPG に対応し、各5 MBまで。画像はこのブラウザに保存されます。
+
 ![ランニングトラックに立つAniGymのアニメコーチ](mini/guide/media/share-ja.jpg)
 
 ## 今日のメニューを選ぶ
@@ -27,7 +37,7 @@ AniGym（次元健身房）は、ブラウザで使える無料のオープン�
 
 コーチごとに各言語で249種類の音声ガイドを用意しました。2Dでは髪型、トップス、ボトムス、靴を自由に組み合わせられます。運動を続けるとアクセサリーや記念写真を獲得できます。「カスタム」では種目、順番、時間、セット数を調整できます。
 
-目指すのは、誰もが自分の推しと一緒に運動できる場所です。開発者は[キャラクターテンプレート](mini-tools/characters.md)を使い、オリジナルキャラクターや利用許諾を得たキャラクターを組み込めます。[カスタム BEAT](https://gym.aibitfun.com/mini/?view=rhythm&track=auto) では、端末内の曲と人型リグ付き VRM・GLB を読み込めます。
+[カスタム BEAT](https://gym.aibitfun.com/mini/ja/?view=rhythm&track=auto&utm_source=github) の「3Dコーチ」で、人型リグとウェイトのあるモデル、またはテクスチャをまとめた ZIP を選べます。開発者は[キャラクターテンプレート](mini-tools/characters.md)を使って、オリジナルのキャラクターや利用許諾を得たモデルを組み込めます。
 
 開発のきっかけは[『リングフィット アドベンチャー』から考えた2分間のメニュー](https://gym.aibitfun.com/mini/blog/ja/anime-fitness-games/)で紹介しています。[着せ替えで変えられるところ](https://gym.aibitfun.com/mini/blog/ja/avatar-customization/)や[同じ種目を2Dと3Dで見比べる方法](https://gym.aibitfun.com/mini/blog/ja/2d-vs-3d-fitness/)もご覧ください。
 
@@ -37,10 +47,11 @@ AniGym（次元健身房）は、ブラウザで使える無料のオープン�
 
 | 手元のファイル | 組み込む前の準備 |
 | --- | --- |
-| リグ付きの `.glb` | スキンウェイト、ボーンの親子関係、初期姿勢、体格、マテリアルを確認します。 |
-| 静的な `.glb` や `.obj` | ボーンを入れ、手足や衣装が関節に合わせて動くようにウェイトを設定します。形式を変えるだけではボーンは付きません。 |
-| `.gltf` ＋ `.bin` ＋ テクスチャ | 一式をテクスチャ内蔵の GLB にまとめ、ボーンとウェイトが残っているか確認します。 |
-| `.fbx`、`.pmx`、`.usdz` | 元のファイルとテクスチャを保管し、リグを確認してから GLB に変換して調整します。[変換スクリプト](mini-tools/lab/prepare.py)が扱えるのは[指定の VRM サンプル2点](NOTICE.md#3d-渲染与模型)だけです。 |
+| リグ付きの `.glb` または `.vrm` | 40 MBまでのファイルを選択できます。対応する Mixamo・VRoid の骨格や、ヒューマノイド設定済みの VRM 0.x・1.0 が使えます。 |
+| `.gltf`、`.pmx`、一部の `.fbx` | テクスチャのフォルダ構成を保ったまま、フォルダごと、または ZIP で読み込みます。glTF の `.bin` は1つまで。PMX 2.0・2.1 は基本ボーン、ウェイト、メインテクスチャを読み込みます。バイナリ FBX 7.4 は一部のモデルに試験対応しています。 |
+| 静的モデル、`.obj`、`.usdz`、その他の FBX | 人型ボーンとウェイトを確認し、足りないものを設定してからテクスチャ内蔵の GLB に書き出します。 |
+
+フォルダと ZIP は512項目まで、展開後の合計は80 MBまでです。変換後の GLB は40 MB以内に収めてください。詳しくは[読み込み仕様](docs/beat-auto.md)をご覧ください。
 
 **モデル選びの目安**　**Rigged** と **Skinned** の表示を探してください。付属の[女性コーチ](mini/lab/coach.glb)と[男性コーチ](mini/lab/coach-male.glb)も、アニメーションクリップなしで動きます。公開前にモデルの改変と再配布が許可されているか確認してください。
 
@@ -48,7 +59,9 @@ AniGym（次元健身房）は、ブラウザで使える無料のオープン�
 
 ## ローカルで起動する
 
-Python 3.10以上とブラウザがあれば起動できます。フロントエンド、モデル、音声はリポジトリに含まれています。
+Python 3.10以上とブラウザがあれば起動できます。ビルド済みのフロントエンドと音声をそのまま使えます。
+
+リポジトリには基本コーチ2人、オリジナルの練習曲、カスタム BEAT が含まれます。公式サイトの追加楽曲やキャラクターのパックはソースコードに含まれません。
 
 ```sh
 git clone https://github.com/alittlebitfun/AniGym.git
@@ -60,7 +73,21 @@ python3 dev.py
 
 公開する場合は `mini/` だけを `/mini/` に配置し、`/mini/api/courses` を `community/server.py` に転送します。`MINI_ORIGIN` にサイトのオリジンを指定し、`MINI_DB` は公開ディレクトリの外に置きます。`dev.py` はローカル確認用です。[ガイドの再生成](mini-tools/seo/README.md)の前に `ANIGYM_ORIGIN` を設定してください。
 
-開発にはNode.js 22を使います。`npm ci` の後、`npm run build`、`npm run build:seo`、`npm test`、`npm run test:seo` の順に実行してください。[多言語カタログ（JSON）](https://gym.aibitfun.com/mini/guide/catalog.json)と[サイトマップ](https://gym.aibitfun.com/mini/sitemap.xml)も公開しています。
+## BEAT の統計
+
+ホームの歯車から「BEAT 匿名統計」をいつでもオフにできます。初期設定はオンですが、ブラウザの GPC または Do Not Track が有効な場合は自動でオフになります。開始時と終了時に、イベントの種類、ランダムなブラウザ ID とプレイ ID、曲の ID、流入元の区分、開始時刻が同じサイトに送られます。自分で選んだ曲はカスタム BEAT としてまとめて集計し、ファイル、ファイル名、スコアは送信しません。
+
+自分で運用する場合、`beat.sqlite` は標準で `MINI_DB` と同じディレクトリに置かれます。`MINI_BEAT_DB` で保存先を変更できます。どちらも公開ディレクトリの外に置いてください。サーバーは ID をハッシュ化して保存し、書き込み時に直近120日より古い記録を削除します。最大90日分の開始、完走、同日に複数回遊んだ人数、再訪者数を日別（UTC+8）・曲別・流入元別に見るには、実際のパスに置き換えてサーバーで実行します。
+
+```sh
+python3 community/beat_metrics.py report /var/lib/mini/beat.sqlite
+```
+
+人数はブラウザ単位で数えます。同じ人でも端末を替えると別人として数えられます。複数の曲を遊んだ人は各曲に含まれるため、全体の人数には日別の合計を使ってください。
+
+## 開発
+
+開発にはNode.js 22を使います。`npm ci` の後、`npm run build`、`npm run build:seo`、`npm test`、`npm run test:stats`、`npm run test:seo` の順に実行してください。[多言語カタログ（JSON）](https://gym.aibitfun.com/mini/guide/catalog.json)と[サイトマップ](https://gym.aibitfun.com/mini/sitemap.xml)も公開しています。
 
 ## 謝辞とライセンス
 

@@ -1,4 +1,5 @@
 import {t,pick} from './i18n.js'
+import {metricsOn,setMetrics,privacySignal} from './beat-stats.js'
 import {body} from './body.js'
 import {knot} from './dragon.js'
 import {templates,templateFor,skinFor,slots,readMale,coachKey,loadGear,cleanGear,fittingPose} from './characters.js'
@@ -34,11 +35,20 @@ export function settings(modal,dialog,changed){
   <option value="bottom">${pick('紧凑 · 全底栏','Bottom','下部に集約')}</option>
  </select></label>
  <p id="beatDisplayHelp">${pick('紧凑版放大教练，动作提示放在下方。暂停后可调整视角。','Split and Bottom enlarge the coach and move cues below. Pause to change the view.','通常以外は案内を下に移し、コーチを大きく表示します。視点は一時停止中に変更できます。')}</p>
+ <label class="languagePicker"><span>${pick('音游匿名统计','Anonymous BEAT stats','BEAT 匿名統計')}</span>
+ <input data-beat-metrics type="checkbox" aria-describedby="beatMetricsHelp"></label>
+ <p id="beatMetricsHelp">${pick('用随机浏览器编号统计开局、结算、曲目和来源平台。自选音乐只记为自定义，不上传文件或文件名。','A random browser ID counts plays, finishes, tracks and sources. Custom songs are grouped together. No files or filenames are sent.','ランダムなブラウザ ID で開始、完走、曲、流入元を集計。自分の曲は一括集計し、ファイルや名前は送信しません。')}</p>
  <h3>${t('跟练教练')}</h3><div>${options}</div>
  <p>${t('点击切换教练，分别保留两位教练的搭配。')}</p>
  <button class="soft" data-op="gear">${t('运动装备')}</button>
  <button class="soft" data-op="profile">${t('用户档案')}</button>
  <button class="soft" data-op="backup" aria-haspopup="dialog">${pick('数据备份与恢复','Backup & restore','バックアップと復元')}</button></section>`,'settings')
+ const stats=dialog.querySelector('[data-beat-metrics]')
+ stats.checked=metricsOn()
+ stats.disabled=privacySignal()
+ stats.onchange=()=>{
+  if(!setMetrics(stats.checked))dialog.querySelector('#beatMetricsHelp').textContent=pick('设置仅本页有效','Preference applies to this page only','このページでのみ有効です')
+ }
  const display=dialog.querySelector('[data-beat-display]')
  display.value=beatDisplay()
  display.onchange=()=>{

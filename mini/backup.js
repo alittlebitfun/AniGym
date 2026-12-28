@@ -6,6 +6,7 @@ import {isLocal,validRecipe,compile} from './custom.js'
 import {gifts} from './gifts.js'
 import {studioSpeeds,workoutSpeeds} from './tempo.js'
 import {validTimer} from './activity-timer.js'
+import {validSkins} from './beat-skin-format.js'
 
 // Only import the browser's personal records. In particular, pending practice
 // requests, temporary favorite tokens and other sites' keys must never travel.
@@ -66,6 +67,7 @@ const checks={
  restSeconds:v=>v===null||Number.isInteger(v)&&v>=5&&v<=180,
  rhythmDisplay:v=>['normal','compact','bottom'].includes(v),
  rhythmLayout:v=>['horizontal','vertical'].includes(v),
+ beatSkins:validSkins,
  speed:v=>workoutSpeeds.includes(v),studioSpeed:v=>studioSpeeds.includes(v),
  'gear-v1':gear,'gear-v1.male':gear,'bag-v1':bag,
  'profile-v1':v=>fields(v,['name','weights'])&&text(v.name,24)&&obj(v.weights)&&Object.entries(v.weights).every(weight),
@@ -174,7 +176,7 @@ export function openBackup({modal,pop}){
  function home(){
   el.innerHTML=`<h3>${pick('当前浏览器','This browser','このブラウザ')}</h3>
    <div class="backupStats"></div>
-   <p>${pick('还包括昵称、课程草稿、跟练进度、计时器、道具、装扮和偏好设置。','Also includes your nickname, draft, workout progress, timer, rewards, outfits and preferences.','ニックネーム、下書き、運動の進捗、タイマー、アイテム、着せ替え、設定も含みます。')}</p>
+   <p>${pick('还包括昵称、课程草稿、跟练进度、计时器、道具、装扮、BEAT 自定义贴图和偏好设置。','Also includes your nickname, draft, workout progress, timer, rewards, outfits, custom BEAT images and preferences.','ニックネーム、下書き、運動の進捗、タイマー、アイテム、着せ替え、BEAT のカスタム画像、設定も含みます。')}</p>
    <button class="primary" data-export>${exportLabel()}</button>
    <button class="soft" data-choose>${pick('导入备份文件','Import backup','バックアップを読み込む')}</button>
    <input type="file" hidden data-import accept=".json,application/json">

@@ -457,3 +457,12 @@ html:not(:lang(zh)) .librarySwitch{gap:15px}
  .homeBeams .labArt:after{font-size:14px;text-shadow:62px -20px #fff,83px 36px #fff173}
  .beatHome>strong{font-size:clamp(24px,7.4vw,34px)}
 }
+.labArt i img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.courseLab:is([data-track=fireline],[data-track=remix]) .labArt:has(img){transform:rotate(-10deg)}
+
+/* Two locally synthesized BEAT sessions, independent of song pack downloads. */
+.labPair .labPulse{display:flex;justify-content:space-between;gap:8px;min-width:0;flex-wrap:wrap;padding:16px 18px;border-radius:17px;font-weight:800;color:white;background:linear-gradient(112deg,#272160,#43379a);border:1px solid #9482fe}
+.labPair .labPulse span{font-size:13px;color:#8ef9ef}
+.labPair .labLift{background:linear-gradient(112deg,#252758,#3f5794)}
+.labPair .labLift span{color:#dce6ff}
+.labPair .labPulse:hover{filter:brightness(1.16)}
